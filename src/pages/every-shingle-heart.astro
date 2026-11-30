@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Verified donation milestones. Add an entry only after Every Shingle Heart
-// confirms the total in writing, for example:
-//   { label: '$5,000 donated', date: 'March 2027' }
+// Donation milestones. Add an entry only after an Every Shingle Heart director
+// (not Josh or Miriam McKisic) confirms in writing, from the charity's own bank
+// records, the total Happy Roof has given as of that date. Dollar totals only;
+// never credit customers, sales or specific roofs. For example:
+//   { label: '$5,000', date: 'Given as of March 2027' }
 // The milestones section stays hidden while this list is empty.
 const milestones: { label: string; date: string }[] = [];
 
@@ -33,7 +35,7 @@ const schema = `{
       "@id": "https://everyshingleheart.com/#org",
       "name": "Every Shingle Heart",
       "legalName": "Every Shingle Heart Inc",
-      "description": "An independent Florida nonprofit corporation that provides free roof repairs and replacements for homeowners who can't afford them.",
+      "description": "A separate Florida nonprofit corporation that provides free roof repairs and replacements for homeowners who can't afford them.",
       "url": "https://everyshingleheart.com",
       "foundingDate": "2026",
       "founder": {
@@ -44,14 +46,13 @@ const schema = `{
         "@type": "City",
         "name": "Tampa Bay",
         "addressRegion": "FL"
-      },
-      "sponsor": { "@id": "https://happyroof.com/#business" }
+      }
     },
     {
       "@type": "WebPage",
-      "@id": "https://happyroof.com/foundation",
+      "@id": "https://happyroof.com/every-shingle-heart",
       "name": "Happy Roof, a Proud Supporter of Every Shingle Heart",
-      "url": "https://happyroof.com/foundation",
+      "url": "https://happyroof.com/every-shingle-heart",
       "about": { "@id": "https://everyshingleheart.com/#org" },
       "isPartOf": { "@id": "https://happyroof.com/#business" }
     },
@@ -63,7 +64,7 @@ const schema = `{
           "name": "What is Every Shingle Heart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every Shingle Heart is an independent Florida nonprofit corporation, founded in 2026 by Miriam McKisic, that provides free roof repairs and replacements for homeowners who can't afford them. It has its own board of directors and decides whom it helps."
+            "text": "Every Shingle Heart is a separate Florida nonprofit corporation that provides free roof repairs and replacements for homeowners who can't afford them. Miriam McKisic founded it in 2026. She is married to Happy Roof owner Josh McKisic, who is also one of its officers. It has its own board of directors, which decides whom it helps."
           }
         },
         {
@@ -71,7 +72,7 @@ const schema = `{
           "name": "How does Happy Roof support Every Shingle Heart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations, which means Every Shingle Heart decides how to use them. The donations aren't tied to any roof sale. Happy Roof shares donation milestones once Every Shingle Heart confirms them."
+            "text": "Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations, which means Every Shingle Heart decides how to use them. The donations aren't tied to any roof sale. Happy Roof shares its donation totals once Every Shingle Heart confirms them from its own records."
           }
         },
         {
@@ -90,10 +91,10 @@ const schema = `{
 
 <BaseLayout
   title="Proud Supporter of Every Shingle Heart | Happy Roof"
-  description="Happy Roof is a proud supporter of Every Shingle Heart, an independent Florida nonprofit that provides free roof repairs and replacements for homeowners who can't afford them."
-  canonical="https://happyroof.com/foundation"
+  description="Happy Roof is a proud supporter of Every Shingle Heart, a separate Florida nonprofit providing free roof repairs and replacements for homeowners in need."
+  canonical="https://happyroof.com/every-shingle-heart"
   ogTitle="Proud Supporter of Every Shingle Heart | Happy Roof"
-  ogDescription="Happy Roof supports Every Shingle Heart, an independent Florida nonprofit providing free roofs for homeowners in need, with voluntary donations."
+  ogDescription="Happy Roof makes voluntary donations to Every Shingle Heart, a separate Florida nonprofit that provides free roofs for homeowners in need."
   schema={schema}
 >
 
@@ -101,6 +102,7 @@ const schema = `{
   .gh { background:linear-gradient(135deg,#F87171 0%,#E8415A 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text }
   @keyframes pulse-glow { 0%,100%{box-shadow:0 0 40px -10px rgba(232,65,90,.3)} 50%{box-shadow:0 0 60px -5px rgba(232,65,90,.5)} }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .step-num { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0 }
 </style>
 
 <!-- HERO -->
@@ -129,7 +131,7 @@ const schema = `{
     </h1>
 
     <p style="color:#555555;font-size:1.15rem;line-height:1.8;max-width:560px;margin:0 auto 2.5rem">
-      <strong style="color:#1A1A1A">Every Shingle Heart</strong> is an independent Florida nonprofit that provides free roof repairs and replacements for homeowners who can't afford them. Happy Roof is proud to support its work.
+      <strong style="color:#1A1A1A">Every Shingle Heart</strong> is a separate Florida nonprofit that provides free roof repairs and replacements for homeowners who can't afford them. Happy Roof is proud to support its work.
     </p>
 
     <div class="flex flex-wrap gap-3 justify-center">
@@ -168,10 +170,10 @@ const schema = `{
           WE GIVE.<br/><span class="gh">THEY DECIDE WHERE IT GOES.</span>
         </h2>
         <p style="color:#555555;font-size:1.05rem;line-height:1.8;max-width:640px;margin:0 auto 1.5rem">
-          Happy Roof makes voluntary, unrestricted donations to Every Shingle Heart. Our giving isn't tied to any roof sale, and nothing is added to any customer's price. Every Shingle Heart decides how to use every dollar.
+          Happy Roof makes voluntary, unrestricted donations to Every Shingle Heart. Our giving isn't tied to any roof sale. Every Shingle Heart decides how to use every dollar.
         </p>
         <p style="color:#555555;font-size:1.05rem;line-height:1.8;max-width:640px;margin:0 auto">
-          Because Josh and Miriam believe a safe, dry roof is not a luxury. It is the difference between a family that sleeps easy and one that does not.
+          We give because we believe a safe, dry roof is not a luxury. It is the difference between a family that sleeps easy and one that does not.
         </p>
       </div>
     </div>
@@ -229,14 +231,14 @@ const schema = `{
         <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8415A" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
         <div>
           <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">Not Tied to Sales</h3>
-          <p style="color:#555555;font-size:.95rem;line-height:1.7">Our giving doesn't depend on any roof sale, and nothing is added to any customer's price.</p>
+          <p style="color:#555555;font-size:.95rem;line-height:1.7">Our giving doesn't depend on any roof sale.</p>
         </div>
       </div>
       <div class="scard p-8 flex gap-5">
         <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8415A" stroke-width="2.5"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></div>
         <div>
           <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">Verified Milestones</h3>
-          <p style="color:#555555;font-size:.95rem;line-height:1.7">When Every Shingle Heart confirms a donation milestone, we share it here.</p>
+          <p style="color:#555555;font-size:.95rem;line-height:1.7">When an Every Shingle Heart director confirms our giving total from the charity's records, we share it here.</p>
         </div>
       </div>
     </div>
@@ -273,7 +275,7 @@ const schema = `{
           ))}
         </div>
         <p style="color:rgba(255,255,255,.65);font-size:.9rem;line-height:1.7;max-width:520px;margin:0 auto">
-          Every Shingle Heart confirms each milestone before we share it.
+          Totals Happy Roof has given, each confirmed by an Every Shingle Heart director from the charity's own records.
         </p>
       </div>
     </div>
@@ -297,7 +299,7 @@ const schema = `{
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="faq-answer">
-        <div class="faq-answer-inner">Every Shingle Heart is an independent Florida nonprofit corporation, founded in 2026 by Miriam McKisic, that provides free roof repairs and replacements for homeowners who can't afford them. It has its own board of directors and decides whom it helps.</div>
+        <div class="faq-answer-inner">Every Shingle Heart is a separate Florida nonprofit corporation that provides free roof repairs and replacements for homeowners who can't afford them. Miriam McKisic founded it in 2026. She is married to Happy Roof owner Josh McKisic, who is also one of its officers. It has its own board of directors, which decides whom it helps.</div>
       </div>
     </div>
 
@@ -307,7 +309,7 @@ const schema = `{
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="faq-answer">
-        <div class="faq-answer-inner">Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations, which means Every Shingle Heart decides how to use them. The donations aren't tied to any roof sale. Happy Roof shares donation milestones once Every Shingle Heart confirms them.</div>
+        <div class="faq-answer-inner">Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations, which means Every Shingle Heart decides how to use them. The donations aren't tied to any roof sale. Happy Roof shares its donation totals once Every Shingle Heart confirms them from its own records.</div>
       </div>
     </div>
 
