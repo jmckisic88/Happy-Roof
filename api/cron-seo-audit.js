@@ -39,7 +39,7 @@ export default async function handler(req, res) {
       { path: '/reviews', name: 'Reviews' },
       { path: '/warranties', name: 'Warranties' },
       { path: '/roof-cost-calculator', name: 'Cost Calculator' },
-      { path: '/foundation', name: 'Foundation' },
+      { path: '/every-shingle-heart', name: 'Every Shingle Heart' },
       { path: '/storm-damage-repair', name: 'Storm Damage' },
     ];
 

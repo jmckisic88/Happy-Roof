@@ -1,6 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+// Donation milestones. Add an entry only after an Every Shingle Heart director
+// (not Josh or Miriam McKisic) confirms in writing, from the charity's own bank
+// records, the total Happy Roof has given as of that date. Dollar totals only;
+// never credit customers, sales or specific roofs. For example:
+//   { label: '$5,000', date: 'Given as of March 2027' }
+// The milestones section stays hidden while this list is empty.
+const milestones: { label: string; date: string }[] = [];
+
 const schema = `{
   "@context": "https://schema.org",
   "@graph": [
@@ -20,13 +28,14 @@ const schema = `{
         "addressCountry": "US"
       },
       "hasCredential": "Florida Roofing Contractor License #CCC1337380",
-      "dateModified": "2026-07-29"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "NGO",
       "@id": "https://everyshingleheart.com/#org",
-      "name": "Every Shingle Heart Foundation",
-      "description": "A nonprofit foundation providing free roof replacements to Tampa Bay families in need. Every Shingle Heart is funded in part by Happy Roof LLC, which contributes $100 from every roof replacement.",
+      "name": "Every Shingle Heart",
+      "legalName": "Every Shingle Heart Inc",
+      "description": "A separate Florida nonprofit corporation that provides free roof repairs and replacements for homeowners who can't afford them.",
       "url": "https://everyshingleheart.com",
       "foundingDate": "2026",
       "founder": {
@@ -37,14 +46,13 @@ const schema = `{
         "@type": "City",
         "name": "Tampa Bay",
         "addressRegion": "FL"
-      },
-      "sponsor": { "@id": "https://happyroof.com/#business" }
+      }
     },
     {
       "@type": "WebPage",
-      "@id": "https://happyroof.com/foundation",
-      "name": "Our Commitment to Every Shingle Heart Foundation",
-      "url": "https://happyroof.com/foundation",
+      "@id": "https://happyroof.com/every-shingle-heart",
+      "name": "Happy Roof, a Proud Supporter of Every Shingle Heart",
+      "url": "https://happyroof.com/every-shingle-heart",
       "about": { "@id": "https://everyshingleheart.com/#org" },
       "isPartOf": { "@id": "https://happyroof.com/#business" }
     },
@@ -53,26 +61,26 @@ const schema = `{
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Who is Every Shingle Heart Foundation?",
+          "name": "What is Every Shingle Heart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every Shingle Heart Foundation is a nonprofit founded by Miriam McKisic that provides free roof replacements to Tampa Bay families who cannot afford one. Happy Roof LLC is a founding partner and funder, contributing $100 from every roof replacement it installs."
+            "text": "Every Shingle Heart is a separate Florida nonprofit corporation that provides free roof repairs and replacements for homeowners who can't afford them. Miriam McKisic founded it in 2026. She is married to Happy Roof owner Josh McKisic, who is also one of its officers. It has its own board of directors, which decides whom it helps."
           }
         },
         {
           "@type": "Question",
-          "name": "How does the $100 per roof commitment work?",
+          "name": "How does Happy Roof support Every Shingle Heart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every time Happy Roof completes a roof replacement, $100 from that job is contributed directly to Every Shingle Heart Foundation. The commitment applies to every residential and commercial roof replacement, with no minimum threshold and no cap. Customers do not pay extra. The contribution comes out of Happy Roof's margin."
+            "text": "Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations, which means Every Shingle Heart decides how to use them. The donations aren't tied to any roof sale. Happy Roof shares its donation totals once Every Shingle Heart confirms them from its own records."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I nominate a Tampa Bay family for a free roof?",
+          "name": "How do I nominate a homeowner for a free roof?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nominations are handled by Every Shingle Heart Foundation directly. Visit everyshingleheart.com to learn about eligibility and submit a nomination for a homeowner, veteran, senior, or family in need of a new roof in the Tampa Bay area."
+            "text": "Every Shingle Heart handles nominations directly. Visit everyshingleheart.com to learn about eligibility and nominate a homeowner who needs a new roof."
           }
         }
       ]
@@ -82,11 +90,11 @@ const schema = `{
 ---
 
 <BaseLayout
-  title="Our Commitment to Every Shingle Heart Foundation | Happy Roof"
-  description="Happy Roof is a founding partner of Every Shingle Heart Foundation. $100 from every roof replacement funds free roofs for Tampa Bay families in need."
-  canonical="https://happyroof.com/foundation"
-  ogTitle="Every Roof We Replace Gives Back | Happy Roof + Every Shingle Heart"
-  ogDescription="Founding partner of Every Shingle Heart Foundation. $100 from every roof replacement funds free roofs for Tampa Bay families."
+  title="Proud Supporter of Every Shingle Heart | Happy Roof"
+  description="Happy Roof is a proud supporter of Every Shingle Heart, a separate Florida nonprofit providing free roof repairs and replacements for homeowners in need."
+  canonical="https://happyroof.com/every-shingle-heart"
+  ogTitle="Proud Supporter of Every Shingle Heart | Happy Roof"
+  ogDescription="Happy Roof makes voluntary donations to Every Shingle Heart, a separate Florida nonprofit that provides free roofs for homeowners in need."
   schema={schema}
 >
 
@@ -94,6 +102,7 @@ const schema = `{
   .gh { background:linear-gradient(135deg,#F87171 0%,#E8415A 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text }
   @keyframes pulse-glow { 0%,100%{box-shadow:0 0 40px -10px rgba(232,65,90,.3)} 50%{box-shadow:0 0 60px -5px rgba(232,65,90,.5)} }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .step-num { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0 }
 </style>
 
 <!-- HERO -->
@@ -114,31 +123,23 @@ const schema = `{
       </div>
     </div>
 
-    <p class="sl mb-4" style="color:#E8415A">A Happy Roof Commitment</p>
+    <p class="sl mb-4" style="color:#E8415A">In Our Community</p>
 
     <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.6rem,6.5vw,5rem);line-height:.92;letter-spacing:-.01em;margin-bottom:1.5rem;color:#1A1A1A">
-      EVERY ROOF WE REPLACE<br/>
-      <span class="gh">GIVES BACK.</span>
+      PROUD SUPPORTER OF<br/>
+      <span class="gh">EVERY SHINGLE HEART.</span>
     </h1>
 
-    <p style="color:#555555;font-size:1.15rem;line-height:1.8;max-width:560px;margin:0 auto 1.5rem">
-      Happy Roof is a founding partner of the <strong style="color:#1A1A1A">Every Shingle Heart Foundation</strong>, a Tampa Bay nonprofit putting free roofs over the heads of families who need them most.
+    <p style="color:#555555;font-size:1.15rem;line-height:1.8;max-width:560px;margin:0 auto 2.5rem">
+      <strong style="color:#1A1A1A">Every Shingle Heart</strong> is a separate Florida nonprofit that provides free roof repairs and replacements for homeowners who can't afford them. Happy Roof is proud to support its work.
     </p>
-
-    <div style="display:inline-flex;align-items:center;gap:1rem;background:#fff;border:1.5px solid rgba(232,65,90,.18);box-shadow:0 4px 20px -6px rgba(0,0,0,.06);border-radius:16px;padding:1.25rem 2.5rem;margin-bottom:2.5rem">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="#E8415A"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <div style="text-align:left">
-        <p style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;color:#1A1A1A;line-height:1;letter-spacing:-.01em">$100 per roof</p>
-        <p style="color:#555555;font-size:.8rem;margin-top:.2rem">From every replacement Happy Roof installs</p>
-      </div>
-    </div>
 
     <div class="flex flex-wrap gap-3 justify-center">
       <a href="https://everyshingleheart.com" target="_blank" rel="noopener noreferrer" class="btn-p" style="background:linear-gradient(135deg,#F87171,#E8415A);color:#fff;box-shadow:0 4px 20px -4px rgba(232,65,90,.42);font-size:1.05rem;padding:.9rem 2rem">
         Visit Every Shingle Heart
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
       </a>
-      <a href="#how-it-works" class="btn-o" style="color:#1A1A1A;border-color:rgba(232,65,90,.35)">How It Works</a>
+      <a href="#how-we-help" class="btn-o" style="color:#1A1A1A;border-color:rgba(232,65,90,.35)">How We Help</a>
     </div>
   </div>
 </section>
@@ -158,21 +159,21 @@ const schema = `{
   </div>
 </div>
 
-<!-- THE COMMITMENT -->
+<!-- OUR SUPPORT -->
 <section style="background:#F7F7F7;border-top:1px solid #E0E0E0;padding:5rem 0">
   <div class="max-w-4xl mx-auto px-5">
     <div style="background:#FFFFFF;border:1.5px solid rgba(232,65,90,.18);border-radius:24px;padding:3rem 2.5rem;box-shadow:0 12px 40px -12px rgba(232,65,90,.12);position:relative;overflow:hidden">
       <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(232,65,90,.08) 0%,transparent 70%);pointer-events:none"></div>
       <div style="position:relative;text-align:center">
-        <p class="sl mb-3" style="color:#E8415A">The Commitment</p>
+        <p class="sl mb-3" style="color:#E8415A">Our Support</p>
         <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;letter-spacing:-.01em;color:#1A1A1A;margin-bottom:1.25rem">
-          $100 FROM EVERY ROOF,<br/><span class="gh">GOES TO A FAMILY IN NEED.</span>
+          WE GIVE.<br/><span class="gh">THEY DECIDE WHERE IT GOES.</span>
         </h2>
         <p style="color:#555555;font-size:1.05rem;line-height:1.8;max-width:640px;margin:0 auto 1.5rem">
-          When Happy Roof installs a new roof, $100 of that job goes straight to Every Shingle Heart Foundation. Every residential replacement, every commercial replacement, no minimum threshold, no cap. It comes out of our margin, not the customer's invoice.
+          Happy Roof makes voluntary, unrestricted donations to Every Shingle Heart. Our giving isn't tied to any roof sale. Every Shingle Heart decides how to use every dollar.
         </p>
         <p style="color:#555555;font-size:1.05rem;line-height:1.8;max-width:640px;margin:0 auto">
-          Because Josh and Miriam believe a safe, dry roof is not a luxury. It is the difference between a family that sleeps easy and one that does not.
+          We give because we believe a safe, dry roof is not a luxury. It is the difference between a family that sleeps easy and one that does not.
         </p>
       </div>
     </div>
@@ -185,7 +186,7 @@ const schema = `{
     <div class="grid md:grid-cols-5 gap-8 items-center">
       <div class="md:col-span-2">
         <div style="position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px -12px rgba(232,65,90,.2);aspect-ratio:4/5;background:#F7F7F7">
-          <img src="https://placehold.co/480x600/E8415A/ffffff?text=Miriam+McKisic" alt="Miriam McKisic, founder of Every Shingle Heart Foundation" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <img src="https://placehold.co/480x600/E8415A/ffffff?text=Miriam+McKisic" alt="Miriam McKisic, founder of Every Shingle Heart" style="width:100%;height:100%;object-fit:cover;display:block" />
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(232,65,90,.15) 100%);mix-blend-mode:multiply;pointer-events:none"></div>
         </div>
       </div>
@@ -195,96 +196,92 @@ const schema = `{
           MIRIAM'S<br/><span class="gh">MISSION.</span>
         </h2>
         <p style="color:#555555;font-size:1rem;line-height:1.8;margin-bottom:1rem">
-          Miriam McKisic founded Every Shingle Heart Foundation in 2026 with a simple idea: no Tampa Bay family should have to choose between paying for groceries and paying for a roof that keeps their kids dry.
+          Miriam McKisic founded Every Shingle Heart in 2026 with a simple idea: no Tampa Bay family should have to choose between paying for groceries and paying for a roof that keeps their kids dry.
         </p>
         <p style="color:#555555;font-size:1rem;line-height:1.8;margin-bottom:1rem">
-          After years of watching neighbors patch failing roofs with tarps and prayers, she launched Every Shingle Heart to change that. The foundation partners with local roofing contractors to fund and install free replacements for homeowners in need, veterans, seniors on fixed incomes, and single-parent families who fall through the cracks of insurance and aid programs.
+          After years of watching neighbors patch failing roofs with tarps and prayers, she launched Every Shingle Heart to change that. It works with local roofing contractors to provide free roof repairs and replacements for homeowners in need, including veterans, seniors on fixed incomes, and single-parent families who fall through the cracks of insurance and aid programs.
         </p>
         <p style="color:#555555;font-size:1rem;line-height:1.8">
-          Happy Roof was the first contractor to commit as a founding partner, and it is our privilege to help her build it.
+          Happy Roof is proud to be one of its first supporters.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section id="how-it-works" style="background:#F5F5F5;border-top:1px solid #E5E5E5;padding:5rem 0">
+<!-- HOW WE HELP -->
+<section id="how-we-help" style="background:#F5F5F5;border-top:1px solid #E5E5E5;padding:5rem 0">
   <div class="max-w-6xl mx-auto px-5">
     <div class="text-center mb-12">
-      <p class="sl mb-3" style="color:#E8415A">How It Works</p>
+      <p class="sl mb-3" style="color:#E8415A">How We Help</p>
       <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;letter-spacing:-.01em;color:#1A1A1A">
-        THREE STEPS<br/><span class="gh">FROM ROOF TO ROOF.</span>
+        GIVING THAT<br/><span class="gh">STANDS ON ITS OWN.</span>
       </h2>
     </div>
 
     <div class="grid md:grid-cols-3 gap-5">
       <div class="scard p-8 flex gap-5">
-        <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A">1</div>
+        <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E8415A"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
         <div>
-          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">You Get a New Roof</h3>
-          <p style="color:#555555;font-size:.95rem;line-height:1.7">A homeowner hires Happy Roof for a replacement. Standard pricing, standard workmanship warranty, no upcharge for the give-back.</p>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">Voluntary Donations</h3>
+          <p style="color:#555555;font-size:.95rem;line-height:1.7">Happy Roof donates to Every Shingle Heart by choice. The gifts are unrestricted, so Every Shingle Heart decides how to use them.</p>
         </div>
       </div>
       <div class="scard p-8 flex gap-5">
-        <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A">2</div>
+        <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8415A" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
         <div>
-          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">$100 Is Contributed</h3>
-          <p style="color:#555555;font-size:.95rem;line-height:1.7">Happy Roof sends $100 from that job to Every Shingle Heart Foundation. Every roof, every time.</p>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">Not Tied to Sales</h3>
+          <p style="color:#555555;font-size:.95rem;line-height:1.7">Our giving doesn't depend on any roof sale.</p>
         </div>
       </div>
       <div class="scard p-8 flex gap-5">
-        <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A">3</div>
+        <div class="step-num" style="background:rgba(232,65,90,.1);color:#E8415A" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8415A" stroke-width="2.5"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></div>
         <div>
-          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">A Family Gets One Too</h3>
-          <p style="color:#555555;font-size:.95rem;line-height:1.7">Every Shingle Heart pools contributions from partners like us and funds free roof replacements for Tampa Bay families in need.</p>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;letter-spacing:-.005em;margin-bottom:.6rem">Verified Milestones</h3>
+          <p style="color:#555555;font-size:.95rem;line-height:1.7">When an Every Shingle Heart director confirms our giving total from the charity's records, we share it here.</p>
         </div>
       </div>
     </div>
 
     <div style="text-align:center;margin-top:2.5rem">
       <p style="color:#888888;font-size:.9rem;line-height:1.7;max-width:520px;margin:0 auto">
-        Know a family that needs a roof? Nominations are handled by Every Shingle Heart directly.
+        Know a homeowner who needs a roof? Every Shingle Heart handles nominations directly.
       </p>
       <a href="https://everyshingleheart.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;margin-top:.75rem;color:#E8415A;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid rgba(232,65,90,.3);padding-bottom:.15rem">
-        Nominate a Family at everyshingleheart.com
+        Nominate a Homeowner at everyshingleheart.com
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
       </a>
     </div>
   </div>
 </section>
 
-<!-- IMPACT / STARTING NOW -->
+<!-- DONATION MILESTONES (shown only once Every Shingle Heart has confirmed one; see `milestones` above) -->
+{milestones.length > 0 && (
 <section style="background:#FFFFFF;padding:4rem 0">
   <div class="max-w-4xl mx-auto px-5">
     <div style="background:#1A1A1A;border-radius:24px;padding:3rem 2.5rem;position:relative;overflow:hidden">
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(232,65,90,.15) 0%,transparent 70%);pointer-events:none"></div>
       <div style="position:relative;text-align:center">
-        <p class="sl mb-3" style="color:#E8415A">Our Impact, Starting Now</p>
+        <p class="sl mb-3" style="color:#E8415A">Donation Milestones</p>
         <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95;letter-spacing:-.01em;color:#FFFFFF;margin-bottom:2rem">
-          THE COUNTER STARTS<br/><span class="gh">WITH THIS ROOF.</span>
+          CONFIRMED BY<br/><span class="gh">EVERY SHINGLE HEART.</span>
         </h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4" style="max-width:640px;margin:0 auto 1.5rem">
-          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,65,90,.3);border-radius:14px;padding:1.25rem">
-            <p style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1;color:#F87171;letter-spacing:-.02em">$100</p>
-            <p style="color:rgba(255,255,255,.7);font-size:.78rem;margin-top:.25rem;letter-spacing:.05em;text-transform:uppercase">Per replacement</p>
-          </div>
-          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,65,90,.3);border-radius:14px;padding:1.25rem">
-            <p style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1;color:#F87171;letter-spacing:-.02em">2026</p>
-            <p style="color:rgba(255,255,255,.7);font-size:.78rem;margin-top:.25rem;letter-spacing:.05em;text-transform:uppercase">Partnership year one</p>
-          </div>
-          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,65,90,.3);border-radius:14px;padding:1.25rem;grid-column:span 2 / span 2;" class="md:col-span-1">
-            <p style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1;color:#F87171;letter-spacing:-.02em">100%</p>
-            <p style="color:rgba(255,255,255,.7);font-size:.78rem;margin-top:.25rem;letter-spacing:.05em;text-transform:uppercase">Of replacements count</p>
-          </div>
+        <div class="flex flex-wrap justify-center gap-4" style="max-width:640px;margin:0 auto 1.5rem">
+          {milestones.map((m) => (
+            <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,65,90,.3);border-radius:14px;padding:1.25rem;min-width:180px">
+              <p style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1;color:#F87171;letter-spacing:-.02em">{m.label}</p>
+              <p style="color:rgba(255,255,255,.7);font-size:.78rem;margin-top:.25rem;letter-spacing:.05em;text-transform:uppercase">{m.date}</p>
+            </div>
+          ))}
         </div>
         <p style="color:rgba(255,255,255,.65);font-size:.9rem;line-height:1.7;max-width:520px;margin:0 auto">
-          The bigger the counter grows, the more Tampa Bay families sleep under a roof they can trust. Your next roof adds to it.
+          Totals Happy Roof has given, each confirmed by an Every Shingle Heart director from the charity's own records.
         </p>
       </div>
     </div>
   </div>
 </section>
+)}
 
 <!-- FAQ -->
 <section style="background:#F7F7F7;border-top:1px solid #E5E5E5;padding:5rem 0">
@@ -292,37 +289,37 @@ const schema = `{
     <div class="text-center mb-8">
       <p class="sl mb-3" style="color:#E8415A">Common Questions</p>
       <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95;letter-spacing:-.01em;color:#1A1A1A">
-        ABOUT THE<br/><span class="gh">PARTNERSHIP.</span>
+        ABOUT<br/><span class="gh">EVERY SHINGLE HEART.</span>
       </h2>
     </div>
 
     <div class="faq-item">
       <button class="faq-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');this.nextElementSibling.classList.toggle('open')">
-        Who is Every Shingle Heart Foundation?
+        What is Every Shingle Heart?
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="faq-answer">
-        <div class="faq-answer-inner">Every Shingle Heart Foundation is a nonprofit founded by Miriam McKisic that provides free roof replacements to Tampa Bay families who cannot afford one. Happy Roof LLC is a founding partner and funder, contributing $100 from every roof replacement it installs.</div>
+        <div class="faq-answer-inner">Every Shingle Heart is a separate Florida nonprofit corporation that provides free roof repairs and replacements for homeowners who can't afford them. Miriam McKisic founded it in 2026. She is married to Happy Roof owner Josh McKisic, who is also one of its officers. It has its own board of directors, which decides whom it helps.</div>
       </div>
     </div>
 
     <div class="faq-item">
       <button class="faq-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');this.nextElementSibling.classList.toggle('open')">
-        How does the $100 per roof commitment work?
+        How does Happy Roof support Every Shingle Heart?
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="faq-answer">
-        <div class="faq-answer-inner">Every time Happy Roof completes a roof replacement, $100 from that job is contributed directly to Every Shingle Heart Foundation. The commitment applies to every residential and commercial roof replacement, with no minimum threshold and no cap. Customers do not pay extra. The contribution comes out of Happy Roof's margin.</div>
+        <div class="faq-answer-inner">Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations, which means Every Shingle Heart decides how to use them. The donations aren't tied to any roof sale. Happy Roof shares its donation totals once Every Shingle Heart confirms them from its own records.</div>
       </div>
     </div>
 
     <div class="faq-item">
       <button class="faq-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');this.nextElementSibling.classList.toggle('open')">
-        How do I nominate a Tampa Bay family for a free roof?
+        How do I nominate a homeowner for a free roof?
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="faq-answer">
-        <div class="faq-answer-inner">Nominations are handled by Every Shingle Heart Foundation directly. Visit <a href="https://everyshingleheart.com" target="_blank" rel="noopener noreferrer" style="color:#E8415A;text-decoration:underline">everyshingleheart.com</a> to learn about eligibility and submit a nomination for a homeowner, veteran, senior, or family in need of a new roof in the Tampa Bay area.</div>
+        <div class="faq-answer-inner">Every Shingle Heart handles nominations directly. Visit <a href="https://everyshingleheart.com" target="_blank" rel="noopener noreferrer" style="color:#E8415A;text-decoration:underline">everyshingleheart.com</a> to learn about eligibility and nominate a homeowner who needs a new roof.</div>
       </div>
     </div>
   </div>
@@ -332,10 +329,10 @@ const schema = `{
 <section class="cta-grad relative overflow-hidden py-20" style="background:radial-gradient(ellipse 60% 50% at 50% 80%,rgba(232,65,90,.18) 0%,rgba(26,26,26,.95) 40%,#1A1A1A 100%)">
   <div class="relative z-10 max-w-3xl mx-auto px-5 text-center">
     <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.2rem,5vw,4rem);line-height:.92;letter-spacing:-.01em;color:#FFFFFF;margin-bottom:1rem">
-      YOUR NEW ROOF<br/><span class="gh">HELPS BUILD SOMEONE ELSE'S.</span>
+      NEED A NEW ROOF?<br/><span class="gh">START WITH A FREE ESTIMATE.</span>
     </h2>
     <p style="color:rgba(255,255,255,.8);font-size:1rem;line-height:1.75;margin-bottom:2rem;max-width:560px;margin-left:auto;margin-right:auto">
-      Get a free estimate from the Tampa Bay team that puts $100 from every replacement into a family that needs one. Learn more about our partner at <a href="https://everyshingleheart.com" target="_blank" rel="noopener noreferrer" style="color:#F87171;text-decoration:underline">everyshingleheart.com</a>.
+      Get a free estimate from Happy Roof's Tampa Bay team. To learn about Every Shingle Heart's work, visit <a href="https://everyshingleheart.com" target="_blank" rel="noopener noreferrer" style="color:#F87171;text-decoration:underline">everyshingleheart.com</a>.
     </p>
     <div class="flex flex-wrap gap-3 justify-center">
       <a href="/contact" class="btn-t" style="font-size:1.1rem;padding:1rem 2.5rem">Get My Free Estimate
