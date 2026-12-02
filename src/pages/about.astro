@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pensacolaOfficeSchema } from '../data/offices';
 
 const schema = `{
   "@context": "https://schema.org",
@@ -92,6 +93,7 @@ const schema = `{
       "worstRating": "1"
     }
     },
+    ${JSON.stringify(pensacolaOfficeSchema({ inGraph: true }))},
     {
       "@type": "NGO",
       "@id": "https://everyshingleheart.com/#org",
