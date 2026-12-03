@@ -18,8 +18,10 @@ export interface Office {
   mapsUrl: string;
 }
 
-const mapsUrl = (address: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+// With a Place ID the link opens the Google listing itself, not just a pin.
+const mapsUrl = (address: string, placeId?: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` +
+  (placeId ? `&query_place_id=${placeId}` : '');
 
 export const TAMPA_BAY_OFFICE: Office = {
   name: 'Tampa Bay',
@@ -28,7 +30,7 @@ export const TAMPA_BAY_OFFICE: Office = {
   region: 'FL',
   postalCode: '34677',
   counties: ['Hillsborough', 'Pinellas', 'Pasco'],
-  mapsUrl: mapsUrl('141 Stevens Ave, Oldsmar, FL 34677'),
+  mapsUrl: mapsUrl('141 Stevens Ave, Oldsmar, FL 34677', 'ChIJDeNr86jtwogRkhTNT5PR1Qo'), // same Place ID as api/cron-reviews.js
 };
 
 export const PENSACOLA_OFFICE: Office = {
@@ -43,7 +45,9 @@ export const PENSACOLA_OFFICE: Office = {
 
 export const OFFICES: Office[] = [TAMPA_BAY_OFFICE, PENSACOLA_OFFICE];
 
-export const fullAddress = (o: Office) => `${o.street}, ${o.city}, ${o.region} ${o.postalCode}`;
+// Visible text only: no-break spaces keep "Suite 260G" and "FL 32501" on one line.
+export const fullAddress = (o: Office) =>
+  `${o.street.replace('Suite ', 'Suite\u00a0')}, ${o.city}, ${o.region}\u00a0${o.postalCode}`;
 
 // The Happy Roof LLC business node carries this @id on /, /about and /contact.
 const BUSINESS_ID = 'https://happyroof.com/#business';
@@ -64,8 +68,8 @@ export function pensacolaOfficeSchema({ inGraph = false } = {}) {
     email: 'info@happyroof.com',
     description:
       "Happy Roof's Pensacola office, serving the Pensacola area with roof replacement, roof repair, storm damage repair, and free roof inspections. FL License #CCC1337380.",
-    image: 'https://happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.jpeg',
-    logo: 'https://happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.jpeg',
+    image: 'https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png',
+    logo: 'https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: o.street,

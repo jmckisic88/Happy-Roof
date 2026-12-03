@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { pensacolaOfficeSchema } from '../data/offices';
+import { OFFICES, pensacolaOfficeSchema } from '../data/offices';
 
 const schema = `{
   "@context": "https://schema.org",
@@ -8,13 +8,14 @@ const schema = `{
     {
     "@type": ["LocalBusiness", "RoofingContractor"],
     "@id": "https://happyroof.com/#business",
+    "subOrganization": { "@id": "https://happyroof.com/#pensacola" },
     "name": "Happy Roof LLC",
     "url": "https://happyroof.com",
     "telephone": "+1-813-595-7663",
     "email": "info@happyroof.com",
     "description": "Tampa Bay's trusted roofing contractor, a family-owned, faith-based company specializing in roof replacement, repair, storm damage, inspections, and new construction. Owens Corning Preferred Contractor, BBB Accredited, FL License #CCC1337380.",
-    "image": "/Brand%20Assets/Happy%20Roof%20Logo.jpeg",
-    "logo": "/Brand%20Assets/Happy%20Roof%20Logo.jpeg",
+    "image": "https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png",
+    "logo": "https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "141 Stevens Ave #12","addressLocality": "Oldsmar",
@@ -243,7 +244,7 @@ const schema = `{
         <p style="color:#888888;font-size:.8rem;margin-top:.25rem">Google Rating</p>
       </div>
       <div class="flex flex-col items-center justify-center py-6 px-8 flex-1 min-w-[120px]">
-        <p class="font-display font-black gt" style="font-family:'Barlow Condensed',sans-serif;font-size:2.3rem;line-height:1;letter-spacing:-.01em">3</p>
+        <p class="font-display font-black gt" style="font-family:'Barlow Condensed',sans-serif;font-size:2.3rem;line-height:1;letter-spacing:-.01em">{OFFICES.reduce((n, o) => n + o.counties.length, 0)}</p>
         <p style="color:#888888;font-size:.8rem;margin-top:.25rem">Counties Served</p>
       </div>
     </div>
