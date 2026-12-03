@@ -46,13 +46,14 @@ const schema = `[{
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "RoofingContractor"],
     "@id": "https://happyroof.com/#business",
+    "subOrganization": { "@id": "https://happyroof.com/#pensacola" },
     "name": "Happy Roof LLC",
     "url": "https://happyroof.com",
     "telephone": "+1-813-595-7663",
     "email": "info@happyroof.com",
     "description": "Tampa Bay's trusted roofing contractor, a family-owned, faith-based company specializing in roof replacement, repair, storm damage, inspections, and new construction. Owens Corning Preferred Contractor, BBB Accredited, FL License #CCC1337380.",
-    "image": "/Brand%20Assets/Happy%20Roof%20Logo.jpeg",
-    "logo": "/Brand%20Assets/Happy%20Roof%20Logo.jpeg",
+    "image": "https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png",
+    "logo": "https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "141 Stevens Ave #12","addressLocality": "Oldsmar",
@@ -312,7 +313,7 @@ const schema = `[{
     .pensa-band {
       position:relative;
       padding:7rem 0 1.65rem;
-      background:linear-gradient(135deg,#E8415A 0%,#C13246 60%,#9C2436 100%);
+      background:linear-gradient(135deg,#C8384E 0%,#C13246 60%,#9C2436 100%);
       color:#FFFFFF;
       overflow:hidden;
       border-bottom:1px solid rgba(0,0,0,.12);
@@ -335,7 +336,7 @@ const schema = `[{
     }
     .pensa-eyebrow {
       font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.7rem;
-      letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.9);
+      letter-spacing:.22em;text-transform:uppercase;color:#FFFFFF;
       margin:0 0 .15rem;
     }
     .pensa-title {
@@ -344,7 +345,7 @@ const schema = `[{
       color:#FFFFFF;margin:0;
     }
     .pensa-sub {
-      font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.88);margin:.3rem 0 0;
+      font-size:.9rem;line-height:1.5;color:#FFFFFF;margin:.3rem 0 0;
       max-width:44em;
     }
     .pensa-cta {

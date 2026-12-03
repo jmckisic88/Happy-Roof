@@ -9,13 +9,14 @@ const schema = `[{
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "RoofingContractor"],
     "@id": "https://happyroof.com/#business",
+    "subOrganization": { "@id": "https://happyroof.com/#pensacola" },
     "name": "Happy Roof LLC",
     "url": "https://happyroof.com",
     "telephone": "+1-813-595-7663",
     "email": "info@happyroof.com",
     "description": "Tampa Bay's trusted roofing contractor specializing in roof replacement, repair, storm damage, inspections, and new construction. Licensed & insured. FL License #CCC1337380.",
-    "image": "/Brand%20Assets/Happy%20Roof%20Logo.jpeg",
-    "logo": "/Brand%20Assets/Happy%20Roof%20Logo.jpeg",
+    "image": "https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png",
+    "logo": "https://www.happyroof.com/Brand%20Assets/Happy%20Roof%20Logo.png",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "141 Stevens Ave #12","addressLocality": "Oldsmar",
@@ -110,7 +111,7 @@ const schema = `[{
     .info-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
     .office-addr{display:inline-block;color:#555555;font-size:.82rem;line-height:1.45;margin-top:.1rem;text-decoration:underline;text-decoration-color:rgba(85,85,85,.35);text-underline-offset:3px;transition:color .18s ease,text-decoration-color .18s ease}
     .office-addr:hover{color:#1A1A1A;text-decoration-color:#E6A817}
-    .office-addr:focus-visible{outline:2px solid #3B9FD9;outline-offset:2px;border-radius:2px}
+    .office-addr:focus-visible{outline:2px solid #2B7FB0;outline-offset:2px;border-radius:2px}
     .office-addr:active{opacity:.75}
     /* Service radio cards */
     .service-grid{display:grid;grid-template-columns:1fr;gap:.5rem}
@@ -384,15 +385,15 @@ const schema = `[{
             <div class="info-icon" style="background:rgba(230,168,23,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F0C040" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
             <div>
               <p style="color:#888888;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase">Offices &amp; Service Areas</p>
-              <address style="font-style:normal">
-                {OFFICES.map((o, i) => (
-                  <div style={i > 0 ? 'margin-top:.7rem' : ''}>
+              {OFFICES.map((o, i) => (
+                <div style={i > 0 ? 'margin-top:.7rem' : undefined}>
+                  <address style="font-style:normal">
                     <p class="font-display font-bold" style="font-family:'Barlow Condensed',sans-serif;color:#1A1A1A;font-size:1rem">{o.name}</p>
                     <a class="office-addr" href={o.mapsUrl} target="_blank" rel="noopener">{fullAddress(o)}</a>
-                    <p style="color:#888888;font-size:.78rem;margin-top:.1rem">{o.counties.join(' · ')}</p>
-                  </div>
-                ))}
-              </address>
+                  </address>
+                  <p style="color:#888888;font-size:.78rem;margin-top:.1rem">{o.counties.join(' · ')}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

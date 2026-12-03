@@ -44,8 +44,11 @@
     {
       // Ahead of the services entry on purpose: "Do you serve Pensacola?" would
       // otherwise match its 'do you' and get the generic services list.
-      intents: ['pensacola','escambia','santa rosa county','gulf breeze','navarre','perdido','cantonment','okaloosa','fort walton','destin','niceville','crestview','mary esther','emerald coast','panhandle'],
-      response: `Our **Pensacola office** is open! 🎉\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Estimates are always free.\n\nNot sure if we cover your street? Call us at **(813) 595-7663** and we'll let you know!`,
+      // Leaks, emergencies and storm/insurance questions skip it (unless) and
+      // reach their own answers further down.
+      intents: ['pensacola','pcola','escambia','santa rosa county','gulf breeze','navarre',' milton ',' pace ','warrington','perdido','cantonment','molino','okaloosa','fort walton','destin','niceville','crestview','mary esther','emerald coast','panhandle'],
+      unless: ['leak','emergency','urgent','flooding','asap','right now','storm','hurricane','damage','insurance','claim'],
+      response: `We're in the Panhandle! 🎉 Our **Pensacola office**:\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n📞 Call or text **(813) 595-7663**, Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Estimates are always free.\n\nNot sure if we cover your street? Give us a call and we'll let you know!`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {
@@ -80,7 +83,7 @@
     },
     {
       intents: ['storm','hurricane','wind','hail','damage','insurance','claim','adjuster','deductible'],
-      response: `Storm damage to your roof? We help at every step:\n\n1️⃣ **Free storm damage inspection** — we document everything\n2️⃣ **Work with your adjuster** — we can meet on-site\n3️⃣ **Supplement support** — we make sure you get what you're owed\n4️⃣ **Expert installation** — no shortcuts, all code-compliant\n\nInsurance claims are part of what we do every day in Tampa Bay. Want to schedule a free inspection?`,
+      response: `Storm damage to your roof? We help at every step:\n\n1️⃣ **Free storm damage inspection**: we document everything\n2️⃣ **Work with your adjuster**: we can meet on-site\n3️⃣ **Supplement support**: we make sure you get what you're owed\n4️⃣ **Expert installation**: no shortcuts, all code-compliant\n\nInsurance claims are part of what we do every day in Tampa Bay and the Panhandle. Want to schedule a free inspection?`,
       quick: ['Schedule inspection','Call (813) 595-7663','How long does it take?']
     },
     {
@@ -203,8 +206,10 @@
 
   // ── Helpers ─────────────────────────────────────────────────
   function matchIntent(text) {
-    const t = text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ');
+    // Padded with spaces so a keyword like ' milton ' only matches the whole word.
+    const t = ' ' + text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ') + ' ';
     for (const entry of KB) {
+      if (entry.unless && entry.unless.some(kw => t.includes(kw))) continue;
       if (entry.intents.some(kw => t.includes(kw))) return entry;
     }
     return null;
