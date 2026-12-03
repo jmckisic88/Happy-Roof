@@ -48,7 +48,7 @@
       // reach their own answers further down.
       intents: ['pensacola','pcola','escambia','santa rosa county','gulf breeze','navarre',' milton ',' pace ','warrington','perdido','cantonment','molino','okaloosa','fort walton','destin','niceville','crestview','mary esther','emerald coast','panhandle'],
       unless: ['leak','emergency','urgent','flooding','asap','right now','storm','hurricane','damage','insurance','claim'],
-      response: `We're in the Panhandle! 🎉 Our **Pensacola office**:\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n📞 Call or text **(813) 595-7663**, Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Estimates are always free.\n\nNot sure if we cover your street? Give us a call and we'll let you know!`,
+      response: `We're in the Panhandle! 🎉 Our **Pensacola office**:\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n📞 Call or text **(813) 595-7663**, Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. We come to you, and estimates are always free. Please call before visiting the office.\n\nNot sure if we cover your street? Give us a call and we'll let you know!`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       intents: ['location','where','address','oldsmar','tampa','clearwater','st pete','pinellas','hillsborough','pasco','county','serve','area'],
-      response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL, serving Escambia, Santa Rosa, and Okaloosa counties\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
+      response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL, serving Escambia, Santa Rosa, and Okaloosa counties (please call before visiting)\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {
@@ -113,7 +113,7 @@
     },
     {
       intents: ['contact','phone','call','email','reach','talk','speak','human','person','office','hours'],
-      response: `Here's how to reach the Happy Roof team:\n\n📞 **Phone/Text:** (813) 595-7663\n📧 **Email:** info@happyroof.com\n🕐 **Office Hours:** Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n📍 **Tampa Bay office:** 141 Stevens Ave #12, Oldsmar, FL\n📍 **Pensacola office:** 14 W Jordan St, Suite 260G, Pensacola, FL\n🌐 **Web:** happyroof.com\n\nFor after-hours emergencies, leave a voicemail and we'll respond as soon as possible.`,
+      response: `Here's how to reach the Happy Roof team:\n\n📞 **Phone/Text:** (813) 595-7663\n📧 **Email:** info@happyroof.com\n🕐 **Office Hours:** Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n📍 **Tampa Bay office:** 141 Stevens Ave #12, Oldsmar, FL\n📍 **Pensacola office:** 14 W Jordan St, Suite 260G, Pensacola, FL (please call before visiting)\n🌐 **Web:** happyroof.com\n\nFor after-hours emergencies, leave a voicemail and we'll respond as soon as possible.`,
       quick: ['Request live operator','Send message summary','Other questions']
     },
     {
