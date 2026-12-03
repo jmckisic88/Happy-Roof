@@ -48,7 +48,7 @@
       // reach their own answers further down.
       intents: ['pensacola','pcola','escambia','santa rosa county','gulf breeze','navarre',' milton ',' pace ','warrington','perdido','cantonment','molino','okaloosa','fort walton','destin','niceville','crestview','mary esther','emerald coast','panhandle'],
       unless: ['leak','emergency','urgent','flooding','asap','right now','storm','hurricane','damage','insurance','claim'],
-      response: `We're in the Panhandle! 🎉 Our **Pensacola office**:\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n📞 Call or text **(813) 595-7663**, Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. We come to you, and estimates are always free. Please call before visiting the office.\n\nNot sure if we cover your street? Give us a call and we'll let you know!`,
+      response: `We're in the Panhandle! 🎉 Our **Pensacola office**:\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n📞 Call or text **(813) 595-7663**, Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Estimates are always free. Please call before visiting the office.\n\nNot sure if we cover your street? Give us a call and we'll let you know!`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {

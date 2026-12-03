@@ -44,7 +44,7 @@ export const PENSACOLA_OFFICE: Office = {
   // Not regularly staffed yet (Josh, 2026-12-03), so no Maps link and no
   // invitation to visit. Once it is staffed and has its own Business Profile,
   // add mapsUrl with that listing's Place ID and drop the note.
-  note: 'We come to you. Please call before visiting.',
+  note: 'Please call before visiting.',
 };
 
 export const OFFICES: Office[] = [TAMPA_BAY_OFFICE, PENSACOLA_OFFICE];
