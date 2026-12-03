@@ -42,6 +42,13 @@
       quick: ['Get a rough ballpark estimate','Yes, contact me','What affects roof cost?']
     },
     {
+      // Ahead of the services entry on purpose: "Do you serve Pensacola?" would
+      // otherwise match its 'do you' and get the generic services list.
+      intents: ['pensacola','escambia','santa rosa county','gulf breeze','navarre','perdido','cantonment','panhandle'],
+      response: `Our **Pensacola office** is open! 🎉\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n\nWe serve Pensacola and nearby communities in Escambia and Santa Rosa counties, and estimates are always free.\n\nNot sure if we cover your street? Call us at **(813) 595-7663** and we'll let you know!`,
+      quick: ['Get a quote','Call us','Services offered']
+    },
+    {
       intents: ['service','offer','do you','what do','what can','residential','commercial','repair','replace','replacement','reroof','re-roof'],
       response: `Happy Roof covers everything roofing-related:\n\n🏠 **Residential** — Shingle, tile, metal, flat roof replacements & repairs\n🏢 **Commercial** — Flat, TPO, mod-bit, and low-slope systems\n🔍 **Inspections** — Free roof inspections & storm damage assessments\n⚡ **Emergency** — 48-hr response for active leaks\n🌧️ **Storm Damage** — Insurance claim support\n🏗️ **Gutters** — Installation and repair\n\nAll work managed by our licensed team with quality oversight on every project. What type of project do you have?`,
       quick: ['Roof replacement','Roof repair','Emergency leak','Storm damage']
@@ -83,7 +90,7 @@
     },
     {
       intents: ['location','where','address','oldsmar','tampa','clearwater','st pete','pinellas','hillsborough','pasco','county','serve','area'],
-      response: `Happy Roof is based in **Oldsmar, FL** (141 Stevens Ave) and serves the greater Tampa Bay area:\n\n📍 Hillsborough County\n📍 Pinellas County\n📍 Pasco County\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
+      response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL, serving Escambia and Santa Rosa counties\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {
@@ -103,7 +110,7 @@
     },
     {
       intents: ['contact','phone','call','email','reach','talk','speak','human','person','office','hours'],
-      response: `Here's how to reach the Happy Roof team:\n\n📞 **Phone/Text:** (813) 595-7663\n📧 **Email:** info@happyroof.com\n🕐 **Office Hours:** Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n📍 **Address:** 141 Stevens Ave, Oldsmar, FL\n🌐 **Web:** happyroof.com\n\nFor after-hours emergencies, leave a voicemail and we'll respond as soon as possible.`,
+      response: `Here's how to reach the Happy Roof team:\n\n📞 **Phone/Text:** (813) 595-7663\n📧 **Email:** info@happyroof.com\n🕐 **Office Hours:** Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n📍 **Tampa Bay office:** 141 Stevens Ave #12, Oldsmar, FL\n📍 **Pensacola office:** 14 W Jordan St, Suite 260G, Pensacola, FL\n🌐 **Web:** happyroof.com\n\nFor after-hours emergencies, leave a voicemail and we'll respond as soon as possible.`,
       quick: ['Request live operator','Send message summary','Other questions']
     },
     {
@@ -163,7 +170,7 @@
     },
     {
       intents: ['contractor','choose contractor','hire roofer','pick roofer','red flag','storm chaser','door to door','scam','bad roofer','deductible waiver','waive deductible'],
-      response: `Choosing the right contractor matters as much as the materials. Here's what to look for — and watch out for:\n\n✅ **Green flags:**\n• Licensed and insured — verify at **myfloridalicense.com**\n• Local, established business with verifiable address\n• Written, itemized contract before work starts\n• Pulls permits (required by FL law for most work)\n• Does not demand full payment upfront\n• Manufacturer-certified (Owens Corning, etc.)\n\n🚩 **Red flags:**\n• Out-of-town "storm chasers" showing up right after a hurricane\n• High-pressure tactics to sign immediately\n• Cash-only with no written contract\n• Promises to waive your deductible — *this is insurance fraud*\n• No verifiable local reviews or physical address\n\nHappy Roof is licensed (#CCC1337380), local to Oldsmar, FL, and pulls every required permit. We're here year-round — not just after the next storm.`,
+      response: `Choosing the right contractor matters as much as the materials. Here's what to look for, and what to watch out for:\n\n✅ **Green flags:**\n• Licensed and insured (verify at **myfloridalicense.com**)\n• Local, established business with verifiable address\n• Written, itemized contract before work starts\n• Pulls permits (required by FL law for most work)\n• Does not demand full payment upfront\n• Manufacturer-certified (Owens Corning, etc.)\n\n🚩 **Red flags:**\n• Out-of-town "storm chasers" showing up right after a hurricane\n• High-pressure tactics to sign immediately\n• Cash-only with no written contract\n• Promises to waive your deductible (*this is insurance fraud*)\n• No verifiable local reviews or physical address\n\nHappy Roof is licensed (#CCC1337380), has local offices in Oldsmar and Pensacola, FL, and pulls every required permit. We're here year-round, not just after the next storm.`,
       quick: ['Verify our license','Schedule free estimate','Contact the team']
     },
   ];
@@ -318,7 +325,10 @@
     if (qualifyStep === 3) {
       qualifyData.zip = text;
       qualifyStep = 4; // done — switch to normal chat
-      const inArea = /^3[34]\d{3}$/.test(text.replace(/\s/g, ''));
+      // 33xxx/34xxx: Tampa Bay and the rest of south and central Florida.
+      // 325xx: exactly the 38 USPS ZIPs in Escambia and Santa Rosa counties
+      // (Pensacola office). Okaloosa ZIPs such as Holt 32564 are left out.
+      const inArea = /^(3[34]\d{3}|325(0[1-9]|1[1-46]|2[0-46]|3[0345]|59|6[0-3568]|7[0-27]|83|91))$/.test(text.replace(/\s/g, ''));
       if (inArea) {
         setTimeout(() => {
           addMessage('bot',

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TurnstileWidget from '../components/TurnstileWidget.astro';
+import { PENSACOLA_OFFICE, fullAddress, pensacolaOfficeSchema } from '../data/offices';
 
 /* ── Live Google reviews (build-time fetch from /api/reviews) ──
    Source: api/cron-reviews.js runs daily at 11:00 UTC, caches Google
@@ -44,6 +45,7 @@ const AVATAR_COLORS = [
 const schema = `[{
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "RoofingContractor"],
+    "@id": "https://happyroof.com/#business",
     "name": "Happy Roof LLC",
     "url": "https://happyroof.com",
     "telephone": "+1-813-595-7663",
@@ -150,7 +152,7 @@ const schema = `[{
       {
         "@type": "Question",
         "name": "Who is Happy Roof?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Happy Roof LLC is a locally owned roofing contractor based in Oldsmar, Florida, serving Tampa Bay's Hillsborough, Pinellas, and Pasco counties. Founded in 2025 by a team with 30+ years of combined roofing experience, Happy Roof specializes in residential and commercial roof replacement, repair, storm damage restoration, and inspections. Florida License #CCC1337380." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Happy Roof LLC is a locally owned roofing contractor based in Oldsmar, Florida, serving Tampa Bay's Hillsborough, Pinellas, and Pasco counties, with a second office in Pensacola. Founded in 2025 by a team with 30+ years of combined roofing experience, Happy Roof specializes in residential and commercial roof replacement, repair, storm damage restoration, and inspections. Florida License #CCC1337380." }
       },
       {
         "@type": "Question",
@@ -266,7 +268,7 @@ const schema = `[{
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. Through our partnership with Enhancify, Happy Roof offers flexible financing options including 0% interest plans for qualified customers. Check your rate in 60 seconds at happyroof.com/finance.html." }
     }
   ]
-}]`;
+},${JSON.stringify(pensacolaOfficeSchema())}]`;
 ---
 
 <BaseLayout
@@ -306,7 +308,7 @@ const schema = `[{
     .service-opt:hover{border-color:#3B9FD9;background:#FAFCFE}
     .service-opt input[type=radio]{accent-color:#3B9FD9;width:15px;height:15px;flex-shrink:0;cursor:pointer}
     .service-opt:has(input:checked){border-color:#3B9FD9;background:rgba(59,159,217,.06)}
-    /* Pensacola expansion announcement band (homepage only) */
+    /* Pensacola office announcement band (homepage only) */
     .pensa-band {
       position:relative;
       padding:7rem 0 1.65rem;
@@ -354,6 +356,17 @@ const schema = `[{
       transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .18s ease,color .18s ease;
     }
     .pensa-cta:hover { background:#1A1A1A;color:#FFFFFF;transform:translateY(-2px) }
+    .pensa-cta:focus-visible { outline:3px solid #FFFFFF;outline-offset:3px }
+    .pensa-cta:active { transform:translateY(0) scale(.98) }
+    .pensa-addr {
+      color:#FFFFFF;font-weight:700;text-decoration:underline;
+      text-decoration-color:rgba(255,255,255,.55);text-underline-offset:3px;
+      transition:text-decoration-color .18s ease;
+    }
+    .pensa-addr:hover { text-decoration-color:#FFFFFF }
+    .pensa-addr:focus-visible { outline:2px solid #FFFFFF;outline-offset:2px;border-radius:2px }
+    .pensa-addr:active { opacity:.8 }
+    @media (min-width:721px) { .pensa-addr { white-space:nowrap } }
     @media (max-width:720px) {
       .pensa-band { padding:6.5rem 0 1.25rem }
       .pensa-row { gap:.9rem }
@@ -363,8 +376,8 @@ const schema = `[{
     }
 </style>
 
-<!-- ══════════════════════ PENSACOLA EXPANSION ANNOUNCEMENT ══════════════════════ -->
-<section class="pensa-band" aria-label="Pensacola office expansion announcement">
+<!-- ══════════════════════ PENSACOLA OFFICE ANNOUNCEMENT ══════════════════════ -->
+<section class="pensa-band" aria-label="Pensacola office now open">
   <div class="pensa-inner max-w-7xl mx-auto px-5">
     <div class="pensa-row">
       <div class="pensa-left">
@@ -375,13 +388,13 @@ const schema = `[{
           </svg>
         </div>
         <div>
-          <p class="pensa-eyebrow">Coming Soon &middot; Pensacola</p>
-          <h2 class="pensa-title">We're opening our second Florida office.</h2>
-          <p class="pensa-sub">Happy Roof is bringing honest roofing, locally owned, to the Florida Panhandle. Opening soon.</p>
+          <p class="pensa-eyebrow">Now Open &middot; Pensacola</p>
+          <h2 class="pensa-title">Our Pensacola office is now open.</h2>
+          <p class="pensa-sub">Honest roofing and free estimates, now in the Pensacola area.<br /> Find us at <a class="pensa-addr" href={PENSACOLA_OFFICE.mapsUrl} target="_blank" rel="noopener">{fullAddress(PENSACOLA_OFFICE)}</a>.</p>
         </div>
       </div>
-      <a href="/contact" class="pensa-cta">
-        Get in touch
+      <a href="/contact#estimate-form" class="pensa-cta">
+        Get a free estimate
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>

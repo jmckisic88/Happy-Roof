@@ -1,3 +1,6 @@
+---
+import { OFFICES, fullAddress } from '../data/offices';
+---
 <!-- ══════════════════════ FOOTER ══════════════════════ -->
 <footer>
   <div class="max-w-7xl mx-auto px-5 py-14">
@@ -7,7 +10,11 @@
         <p style="color:#888888;font-size:.88rem;line-height:1.7;max-width:280px;margin-bottom:.5rem">Tampa Bay's trusted roofing experts. Honest work, fair prices, and a smile every time.</p>
         <p style="color:#F0C040;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem">Family-owned &middot; Faith-driven &middot; Rooted in Tampa Bay</p>
         <p style="color:#888888;font-size:.72rem;letter-spacing:.07em">STATE LICENSE #CCC1337380</p>
-        <p style="color:#888888;font-size:.72rem;letter-spacing:.05em;margin-top:.25rem">141 Stevens Ave #12, Oldsmar, FL 34677</p>
+        <address style="font-style:normal">
+          {OFFICES.map((o) => (
+            <p style="color:#888888;font-size:.72rem;letter-spacing:.05em;line-height:1.5;margin-top:.35rem"><span style="color:#BBBBBB;font-weight:700">{o.name}:</span> {fullAddress(o)}</p>
+          ))}
+        </address>
         <p style="color:#888888;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-top:1.25rem;margin-bottom:.6rem">Follow Us</p>
         <div class="flex gap-2">
           <a href="https://www.facebook.com/share/1E27RD4hjZ/?mibextid=wwXIfr" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:#2A2A2A;border:1px solid #333333;transition:background .18s,border-color .18s" aria-label="Facebook" onmouseover="this.style.background='#1877F2';this.style.borderColor='#1877F2'" onmouseout="this.style.background='#2A2A2A';this.style.borderColor='#333333'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
@@ -54,7 +61,7 @@
         <h4 class="font-display font-bold text-sm uppercase tracking-widest mb-4" style="color:#F7F7F7">Contact</h4>
         <a href="tel:8135957663" class="foot-link call-tracking-number" style="color:#3B9FD9">(813) 595-7663</a>
         <a href="https://happyroof.com" class="foot-link">happyroof.com</a>
-        <p class="foot-link" style="cursor:default">Tampa Bay, FL</p>
+        <p class="foot-link" style="cursor:default">Tampa Bay &amp; Pensacola, FL</p>
         <a href="/contact" class="btn-t mt-4" style="font-size:.88rem;padding:.65rem 1.4rem">Free Estimate</a>
       </div>
     </div>
