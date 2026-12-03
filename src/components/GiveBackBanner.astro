@@ -10,6 +10,12 @@ const closures = upcomingClosures();
     #give-back-bar a:first-of-type span { font-size: .82rem; }
   }
 
+  /* Tablets: Hero Discount steps aside so the bar stays on one line (the
+     nav is pinned at top:40px). All three links fit from 1024px up. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #give-back-bar .tablet-hide { display: none !important; }
+  }
+
   /* A showing closure notice leads the bar. Everything after it that would
      push the bar onto a second line steps aside (the nav is pinned at
      top:40px), and comes back once the notice is hidden or removed. */
@@ -46,8 +52,8 @@ const closures = upcomingClosures();
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B9FD9" stroke-width="2.5" style="flex-shrink:0"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span>Earn Up to <strong>$1,000</strong> Per Referral</span>
   </a>
-  <span class="banner-extra holiday-hide" style="color:#444;font-size:1rem;line-height:1">·</span>
-  <a class="banner-extra holiday-hide" href="/#hero-discount" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#E8415A;font-size:.95rem;font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:.02em;transition:opacity .15s ease" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+  <span class="banner-extra holiday-hide tablet-hide" style="color:#444;font-size:1rem;line-height:1">·</span>
+  <a class="banner-extra holiday-hide tablet-hide" href="/#hero-discount" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#E8415A;font-size:.95rem;font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:.02em;transition:opacity .15s ease" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8415A" style="flex-shrink:0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
     Hero Discount
   </a>

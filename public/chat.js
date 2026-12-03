@@ -44,8 +44,8 @@
     {
       // Ahead of the services entry on purpose: "Do you serve Pensacola?" would
       // otherwise match its 'do you' and get the generic services list.
-      intents: ['pensacola','escambia','santa rosa county','gulf breeze','navarre','perdido','cantonment','panhandle'],
-      response: `Our **Pensacola office** is open! 🎉\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n\nWe serve Pensacola and nearby communities in Escambia and Santa Rosa counties, and estimates are always free.\n\nNot sure if we cover your street? Call us at **(813) 595-7663** and we'll let you know!`,
+      intents: ['pensacola','escambia','santa rosa county','gulf breeze','navarre','perdido','cantonment','okaloosa','fort walton','destin','niceville','crestview','mary esther','emerald coast','panhandle'],
+      response: `Our **Pensacola office** is open! 🎉\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Estimates are always free.\n\nNot sure if we cover your street? Call us at **(813) 595-7663** and we'll let you know!`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {
@@ -90,7 +90,7 @@
     },
     {
       intents: ['location','where','address','oldsmar','tampa','clearwater','st pete','pinellas','hillsborough','pasco','county','serve','area'],
-      response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL, serving Escambia and Santa Rosa counties\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
+      response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL, serving Escambia, Santa Rosa, and Okaloosa counties\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {
@@ -326,9 +326,9 @@
       qualifyData.zip = text;
       qualifyStep = 4; // done — switch to normal chat
       // 33xxx/34xxx: Tampa Bay and the rest of south and central Florida.
-      // 325xx: exactly the 38 USPS ZIPs in Escambia and Santa Rosa counties
-      // (Pensacola office). Okaloosa ZIPs such as Holt 32564 are left out.
-      const inArea = /^(3[34]\d{3}|325(0[1-9]|1[1-46]|2[0-46]|3[0345]|59|6[0-3568]|7[0-27]|83|91))$/.test(text.replace(/\s/g, ''));
+      // 325xx: exactly the 56 USPS ZIPs in Escambia, Santa Rosa and Okaloosa
+      // counties (Pensacola office). Walton's 32538 and 32550 are left out.
+      const inArea = /^(3[34]\d{3}|325(0[1-9]|1[1-46]|2[0-46]|3[013-79]|4[0-24789]|59|6\d|7[0-27-9]|8[038]|91))$/.test(text.replace(/\s/g, ''));
       if (inArea) {
         setTimeout(() => {
           addMessage('bot',
