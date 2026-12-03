@@ -1,5 +1,5 @@
-// Happy Roof's offices. The homepage Pensacola band, the footer, the contact
-// page, and the structured data on /, /about and /contact read from here.
+// Happy Roof's offices. The footer, the contact page, the /about county count,
+// and the structured data on /, /about and /contact read from here.
 //
 // Also update by hand when an address changes (they can't import this file):
 //   - public/chat.js (location + contact answers, and the zip check)
@@ -15,7 +15,8 @@ export interface Office {
   region: string;
   postalCode: string;
   counties: string[];
-  mapsUrl: string;
+  mapsUrl?: string; // left out for an office customers shouldn't drive to
+  note?: string;    // shown under the office on /contact
 }
 
 // With a Place ID the link opens the Google listing itself, not just a pin.
@@ -40,7 +41,10 @@ export const PENSACOLA_OFFICE: Office = {
   region: 'FL',
   postalCode: '32501',
   counties: ['Escambia', 'Santa Rosa', 'Okaloosa'],
-  mapsUrl: mapsUrl('14 W Jordan St, Pensacola, FL 32501'),
+  // Not regularly staffed yet (Josh, 2026-12-03), so no Maps link and no
+  // invitation to visit. Once it is staffed and has its own Business Profile,
+  // add mapsUrl with that listing's Place ID and drop the note.
+  note: 'We come to you. Please call before visiting.',
 };
 
 export const OFFICES: Office[] = [TAMPA_BAY_OFFICE, PENSACOLA_OFFICE];

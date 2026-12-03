@@ -113,6 +113,7 @@ const schema = `[{
     .office-addr:hover{color:#1A1A1A;text-decoration-color:#E6A817}
     .office-addr:focus-visible{outline:2px solid #2B7FB0;outline-offset:2px;border-radius:2px}
     .office-addr:active{opacity:.75}
+    .office-addr-text{display:inline-block;color:#555555;font-size:.82rem;line-height:1.45;margin-top:.1rem}
     /* Service radio cards */
     .service-grid{display:grid;grid-template-columns:1fr;gap:.5rem}
     @media (min-width:640px){.service-grid{grid-template-columns:1fr 1fr}}
@@ -389,9 +390,12 @@ const schema = `[{
                 <div style={i > 0 ? 'margin-top:.7rem' : undefined}>
                   <address style="font-style:normal">
                     <p class="font-display font-bold" style="font-family:'Barlow Condensed',sans-serif;color:#1A1A1A;font-size:1rem">{o.name}</p>
-                    <a class="office-addr" href={o.mapsUrl} target="_blank" rel="noopener">{fullAddress(o)}</a>
+                    {o.mapsUrl
+                      ? <a class="office-addr" href={o.mapsUrl} target="_blank" rel="noopener">{fullAddress(o)}</a>
+                      : <span class="office-addr-text">{fullAddress(o)}</span>}
                   </address>
                   <p style="color:#888888;font-size:.78rem;margin-top:.1rem">{o.counties.join(' · ')}</p>
+                  {o.note && <p style="color:#555555;font-size:.78rem;margin-top:.15rem">{o.note}</p>}
                 </div>
               ))}
             </div>
