@@ -37,7 +37,7 @@ export const PENSACOLA_OFFICE: Office = {
   city: 'Pensacola',
   region: 'FL',
   postalCode: '32501',
-  counties: ['Escambia', 'Santa Rosa'],
+  counties: ['Escambia', 'Santa Rosa', 'Okaloosa'],
   mapsUrl: mapsUrl('14 W Jordan St, Pensacola, FL 32501'),
 };
 

@@ -140,6 +140,12 @@ footer { background: #1A1A1A; border-top: 1px solid #2A2A2A }
 .btn-fin { background: #3B9FD9; color: #FFFFFF; border-radius: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; padding: .85rem 1.8rem; transition: background .18s, transform .2s cubic-bezier(.34,1.56,.64,1); display: inline-flex; align-items: center; gap: .45rem; text-decoration: none }
 .btn-fin:hover { background: #6BB5D9; transform: translateY(-2px) }
 
+/* ── Hamburger menu (Nav.astro shows it below 1280px) ── */
+@media (max-width: 1279px) {
+  #mobile-menu .nav-link { color: #555555 !important; font-size: 1rem }
+  #mobile-menu .nav-link:hover { color: #1A1A1A !important }
+}
+
 /* ── Mobile responsive ── */
 @media (max-width: 767px) {
   #give-back-bar { padding: .5rem .75rem; gap: .5rem; flex-wrap: nowrap; min-height: 0; line-height: 1.2 }
@@ -150,8 +156,6 @@ footer { background: #1A1A1A; border-top: 1px solid #2A2A2A }
   nav.nav-wrap .h-16 { height: 3.25rem !important }
   nav.nav-wrap img.h-14 { height: 2.5rem !important }
   nav.nav-wrap .btn-p { font-size: .65rem !important; padding: .4rem .7rem !important; white-space: nowrap; line-height: 1.2 }
-  #mobile-menu .nav-link { color: #555555 !important; font-size: 1rem }
-  #mobile-menu .nav-link:hover { color: #1A1A1A !important }
   section:first-of-type { padding-top: 6.5rem !important }
   .hero-bg { padding-top: 6.5rem !important; padding-bottom: 1.5rem !important }
   html { scroll-padding-top: 110px }
