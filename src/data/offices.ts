@@ -67,7 +67,7 @@ export function pensacolaOfficeSchema({ inGraph = false } = {}) {
     '@id': 'https://happyroof.com/#pensacola',
     name: 'Happy Roof LLC',
     alternateName: 'Happy Roof Pensacola',
-    url: 'https://happyroof.com',
+    url: 'https://happyroof.com/pensacola-roofing',
     telephone: '+1-813-595-7663',
     email: 'info@happyroof.com',
     description:
