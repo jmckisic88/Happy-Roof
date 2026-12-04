@@ -359,6 +359,10 @@ const schema = `[{
     .pensa-cta:hover { background:#1A1A1A;color:#FFFFFF;transform:translateY(-2px) }
     .pensa-cta:focus-visible { outline:3px solid #FFFFFF;outline-offset:3px }
     .pensa-cta:active { transform:translateY(0) scale(.98) }
+    .pensa-link { color:#FFFFFF;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.6);text-underline-offset:3px }
+    .pensa-link:hover { text-decoration-color:#FFFFFF }
+    .pensa-link:focus-visible { outline:2px solid #FFFFFF;outline-offset:2px;border-radius:2px }
+    .pensa-link:active { opacity:.8 }
     @media (max-width:720px) {
       .pensa-band { padding:6.5rem 0 1.25rem }
       .pensa-row { gap:.9rem }
@@ -382,7 +386,7 @@ const schema = `[{
         <div>
           <p class="pensa-eyebrow">Now Open &middot; Pensacola</p>
           <h2 class="pensa-title">Our Pensacola office is now open.</h2>
-          <p class="pensa-sub">Honest roofing and free estimates, now serving Pensacola to Destin.</p>
+          <p class="pensa-sub">Honest roofing and free estimates, now serving <a class="pensa-link" href="/pensacola-roofing">Pensacola to Destin</a>.</p>
         </div>
       </div>
       <a href="/contact#estimate-form" class="pensa-cta">

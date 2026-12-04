@@ -7,7 +7,8 @@ import { PENSACOLA_OFFICE, fullAddress, pensacolaOfficeSchema } from '../data/of
 // a visit, and there is no map. Local facts were checked against the sources
 // listed in the "Sources" note on the page (December 2026). Prices, the Hero
 // Discount, the 48-hour emergency promise and GoNano are left out until Josh
-// confirms they apply in Pensacola.
+// confirms they apply in Pensacola. The storm card avoids claim-handling and
+// supplement language (Florida limits what contractors may do on claims).
 
 // One list feeds both the visible FAQ and the FAQPage JSON-LD, so they always match.
 const faqs = [
@@ -17,7 +18,7 @@ const faqs = [
   },
   {
     q: 'Do I need a permit to replace my roof in Pensacola?',
-    a: "Almost always, yes. Florida law requires a permit to alter or repair a building, and the permit comes from the office that covers your address: the City of Pensacola inside city limits, Escambia County elsewhere in the county, Santa Rosa County (including shingle replacements in Gulf Breeze), Okaloosa County, or a city building department like Fort Walton Beach or Destin. Small repairs can be exempt. Escambia County, for example, generally doesn't require a permit for repairs under 2 squares. We take care of the permit and inspections for your job.",
+    a: "Almost always, yes. Florida law generally requires a permit to alter or repair a building, and the permit comes from the office that covers your address: the City of Pensacola inside city limits, Escambia County elsewhere in the county, Santa Rosa County (including shingle replacements in Gulf Breeze), Okaloosa County, or a city building department like Fort Walton Beach or Destin. Small repairs can be exempt. Escambia County, for example, generally doesn't require a permit for repairs under 2 squares. We take care of the permit and inspections for your job.",
   },
   {
     q: 'What wind speed does a new roof have to meet in the Pensacola area?',
@@ -25,11 +26,11 @@ const faqs = [
   },
   {
     q: 'Does an older home need extra work when it is re-roofed?',
-    a: "Often, yes. If your home was permitted before the Florida Building Code took effect in March 2002 and has a wood roof deck, a tear-off re-roof generally has to include re-nailing the deck to current code and adding a secondary water barrier. In the wind-borne debris region, homes valued at $300,000 or more may also need their roof-to-wall connections improved, with that work capped at 15% of the re-roofing cost. We list what your home needs in the written estimate before any work starts.",
+    a: "Often, yes. If your home was permitted before the Florida Building Code took effect in March 2002 and has a wood roof deck, a tear-off re-roof generally has to include re-nailing the deck to current code and adding a secondary water barrier. In the wind-borne debris region, homes insured for $300,000 or more (or, if uninsured, with a tax-roll just value of $300,000 or more for the building alone) may also need their roof-to-wall connections improved, with that work capped at 15% of the re-roofing cost. We list what your home needs in the written estimate before any work starts.",
   },
   {
     q: 'Can my insurance company drop me because of my roof\'s age?',
-    a: "Florida law says an insurer may not refuse to issue or renew a homeowners policy solely because the roof is less than 15 years old. For a roof 15 years or older, the insurer must let you have it inspected first, and if the inspection shows at least 5 years of useful life left, it may not refuse solely because of the roof's age. Insurers can still decline for other reasons, so ask your agent how this applies to your policy.",
+    a: "Florida law says an insurer may not refuse to issue or renew a homeowners policy solely because the roof is less than 15 years old. For a roof 15 years or older, the insurer must let you have it inspected, at your own expense, by an inspector the insurer approves, before requiring a replacement. If that inspection shows at least 5 years of useful life left, the insurer may not refuse solely because of the roof's age. Insurers can still decline for other reasons, so ask your agent how this applies to your policy.",
   },
 ];
 
@@ -63,6 +64,8 @@ const areas = [
   description="Roof replacement, repair, and storm damage help in Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Licensed statewide. Free estimates."
   canonical="https://happyroof.com/pensacola-roofing"
   ogTitle="Pensacola Roofing Contractor | Happy Roof"
+  geoPlacename="Pensacola, Florida"
+  ogSiteName="Happy Roof"
   ogDescription="Licensed roofer for Escambia, Santa Rosa, and Okaloosa counties. Replacements, repairs, and storm damage. Free estimates. Call (813) 595-7663."
   schema={schema}
 >
@@ -74,10 +77,11 @@ const areas = [
     .pc-h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;color:#1A1A1A;margin-bottom:.75rem}
     .pc-p{color:#555555;font-size:.95rem;line-height:1.7}
     .pc-county{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#1A1A1A;margin-bottom:.75rem}
-    .pc-src a{color:#2B7FB0;text-decoration:underline;text-underline-offset:2px}
+    .pc-src a{color:#26729F;text-decoration:underline;text-underline-offset:2px}
     .pc-src a:hover{color:#1A1A1A}
-    .pc-src a:focus-visible{outline:2px solid #2B7FB0;outline-offset:2px;border-radius:2px}
-    .pc-related{display:block;padding:1rem;border:1px solid #E0E0E0;border-radius:12px;text-decoration:none;background:#F7F7F7;transition:border-color .2s ease,transform .2s cubic-bezier(.34,1.56,.64,1)}
+    .pc-src a:focus-visible{outline:2px solid #26729F;outline-offset:2px;border-radius:2px}
+    .pc-src a:active{color:#1A1A1A;text-decoration-thickness:2px}
+    .pc-related{display:block;padding:1rem;border:1px solid #E0E0E0;border-radius:12px;text-decoration:none;background:#F7F7F7;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
     .pc-related:hover{border-color:#E6A817;transform:translateY(-2px)}
     .pc-related:focus-visible{outline:2px solid #2B7FB0;outline-offset:2px}
     .pc-related:active{transform:translateY(0)}
@@ -89,7 +93,7 @@ const areas = [
   <div class="relative z-10 max-w-7xl mx-auto px-5 text-center">
     <p class="sl gp mb-4">Pensacola Roofing</p>
     <h1 class="font-display font-black tracking-tightest mb-5" style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5.5vw,4.5rem);line-height:.92;letter-spacing:-.01em;color:#1A1A1A">PENSACOLA ROOFING CONTRACTOR<br/><span class="gt">LICENSED & INSURED</span></h1>
-    <p class="max-w-2xl mx-auto" style="color:#555555;font-size:1.05rem;line-height:1.75">From downtown Pensacola and Perdido Key to Gulf Breeze, Navarre, Fort Walton Beach, and Destin, homes along this part of the Gulf Coast are built for serious wind. Florida's building code designs them for roughly 140 to 160 mph, depending on how close you are to the water. Happy Roof now serves homeowners across Escambia, Santa Rosa, and Okaloosa counties with roof replacements, repairs, and storm damage help, with the same written estimates and warranties we offer in Tampa Bay.</p>
+    <p class="max-w-2xl mx-auto" style="color:#555555;font-size:1.05rem;line-height:1.75">From downtown Pensacola and Perdido Key to Gulf Breeze, Navarre, Fort Walton Beach, and Destin, homes along this part of the Gulf Coast face serious wind. Florida's building code sets design wind speeds here of roughly 140 to 160 mph, depending on your address, and a new roof has to meet the speed for yours. Happy Roof now serves homeowners across Escambia, Santa Rosa, and Okaloosa counties with roof replacements, repairs, and storm damage help, with written estimates and a written workmanship warranty.</p>
     <div class="flex flex-wrap gap-3 justify-center mt-8"><a href="/contact#estimate-form" class="btn-t">Get a Free Estimate <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="tel:8135957663" class="btn-o call-tracking-number">Call (813) 595-7663</a></div>
   </div>
 </section>
@@ -103,7 +107,7 @@ const areas = [
         <p class="sl gt mb-3">Why Panhandle homeowners call us</p>
         <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;color:#1A1A1A;letter-spacing:-.01em;margin-bottom:1.5rem">RE-ROOFING IN THE PANHANDLE, DONE BY THE BOOK</h2>
         <p style="color:#555555;font-size:1rem;line-height:1.75;margin-bottom:1.5rem">
-          Re-roofing here comes with rules worth knowing before you sign anything. If your home was permitted before Florida's statewide building code took effect in March 2002 and has a wood roof deck, a tear-off re-roof generally has to include re-nailing the deck to current code and adding a secondary water barrier. Some older homes also need their roof-to-wall connections strengthened, depending on the home's value and location. We spell out what your home needs in a written estimate before any work starts, so there are no surprises halfway through the job.
+          Re-roofing here comes with rules worth knowing before you sign anything. If your home was permitted before Florida's statewide building code took effect in March 2002 and has a wood roof deck, a tear-off re-roof generally has to include re-nailing the deck to current code and adding a secondary water barrier. Some older homes also need their roof-to-wall connections strengthened, depending on the home's value and location. We spell out what your home needs in a written estimate before any work starts. Some problems, like rotted decking, only show up after tear-off, and we'll go over any added work with you.
         </p>
         <p style="color:#555555;font-size:1rem;line-height:1.75;margin-bottom:1.5rem">
           Permits depend on where you live. The City of Pensacola, Escambia County, Santa Rosa County, Okaloosa County, and cities like Fort Walton Beach and Destin each have their own building departments, inspections, and paperwork. We take care of the permit application and inspections for your address, so you don't have to sort out which office handles what.
@@ -122,8 +126,8 @@ const areas = [
   <div class="max-w-7xl mx-auto px-5">
     <div class="text-center mb-14"><p class="sl gt mb-3">Panhandle Weather</p><h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;color:#1A1A1A;letter-spacing:-.01em">WHAT A PENSACOLA ROOF IS UP AGAINST</h2></div>
     <div class="grid md:grid-cols-2 gap-6">
-      <div class="scard p-8"><h3 class="pc-h3">Hurricane-Strength Wind</h3><p class="pc-p">Florida's building code wind maps put most homes in Escambia and Santa Rosa counties between about 140 mph inland and 160 mph at the coast. In Okaloosa County, design speeds run from under 140 mph in the northeast corner to 150 mph or more around Fort Walton Beach, Mary Esther, and Destin. Most of the area is in the code's wind-borne debris region, and the exact design speed depends on your address.</p></div>
-      <div class="scard p-8"><h3 class="pc-h3">A Lot of Rain</h3><p class="pc-p">Pensacola averages about 68 inches of rain a year, and July is the wettest month on average. On April 29, 2014, the city recorded 15.55 inches in a single day, its most on record. Underlayment, flashing, and ventilation matter as much as the shingles you can see.</p></div>
+      <div class="scard p-8"><h3 class="pc-h3">Hurricane-Strength Wind</h3><p class="pc-p">Florida's building code wind maps put most homes in Escambia and Santa Rosa counties between about 140 mph near the Alabama line and about 160 mph at the coast. In Okaloosa County, design speeds run from under 140 mph in the northeast corner to 150 mph or more around Fort Walton Beach, Mary Esther, and Destin. Most of the area is in the code's wind-borne debris region, and the exact design speed depends on your address.</p></div>
+      <div class="scard p-8"><h3 class="pc-h3">A Lot of Rain</h3><p class="pc-p">Pensacola averages about 68 inches of rain a year, and July is the wettest month on average. On April 29, 2014, Pensacola had an estimated 15.55 inches of rain in a single day, its most on record. Underlayment, flashing, and ventilation matter as much as the shingles you can see.</p></div>
       <div class="scard p-8"><h3 class="pc-h3">A Long Hurricane History</h3><p class="pc-p">Opal made landfall at Pensacola Beach in 1995, and Dennis came ashore on Santa Rosa Island in 2005. Ivan in 2004 and Sally in 2020 made landfall near Gulf Shores, Alabama, and both did serious damage here. Sally dropped nearly 25 inches of rain just west of NAS Pensacola.</p></div>
       <div class="scard p-8"><h3 class="pc-h3">Salt Air and Humidity</h3><p class="pc-p">Near the Gulf and the bays, fasteners and metal panels need corrosion-resistant choices, and some metal roofing warranties exclude homes within a set distance of salt water. Warm, humid weather also feeds the dark streaks you see on many roofs, which algae-resistant shingles with copper-lined granules help slow down. We'll check the warranty terms for your location before you choose a product.</p></div>
     </div>
@@ -133,12 +137,12 @@ const areas = [
 <section class="py-20" style="background:#FFFFFF">
   <div class="max-w-7xl mx-auto px-5">
     <div class="text-center mb-14"><p class="sl gt mb-3">Insurance and Code</p><h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;color:#1A1A1A;letter-spacing:-.01em">WHAT FLORIDA LAW SAYS ABOUT YOUR ROOF</h2></div>
-    <div class="grid md:grid-cols-3 gap-8">
-      <div class="scard p-8"><h3 class="pc-h3">Roof Age and Your Policy</h3><p class="pc-p">An insurer may not refuse to issue or renew a homeowners policy solely because the roof is less than 15 years old. For an older roof, the insurer must allow an inspection first, and if it shows at least 5 years of useful life left, the insurer may not refuse solely because of the roof's age.</p></div>
-      <div class="scard p-8"><h3 class="pc-h3">Wind Mitigation Discounts</h3><p class="pc-p">A wind mitigation inspection (Florida form OIR-B1-1802) records features like roof deck attachment, roof-to-wall connections, roof shape, and a sealed roof deck. Florida requires insurers to offer discounts for these features, and a completed form is generally good for up to five years. Savings vary, so ask your agent.</p></div>
-      <div class="scard p-8"><h3 class="pc-h3">The 25% Repair Rule</h3><p class="pc-p">If your roof was built or replaced under the 2007 Florida Building Code or later, only the part being repaired has to meet current code, even when that's 25% or more of the roof. Older roofs generally can't have more than 25% repaired in a 12-month period without bringing the whole roof or roof section up to code.</p></div>
+    <div class="grid lg:grid-cols-3 gap-8">
+      <div class="scard p-8"><h3 class="pc-h3">Roof Age and Your Policy</h3><p class="pc-p">An insurer may not refuse to issue or renew a homeowners policy solely because the roof is less than 15 years old. For an older roof, the insurer must let you get an inspection, at your own expense, from an inspector it approves, before requiring a new roof. If it shows at least 5 years of useful life left, the insurer may not refuse solely because of the roof's age. Insurers can still decline for other lawful reasons.</p></div>
+      <div class="scard p-8"><h3 class="pc-h3">Wind Mitigation Discounts</h3><p class="pc-p">A wind mitigation inspection (Florida form OIR-B1-1802) records features like roof deck attachment, roof-to-wall connections, roof shape, and a sealed roof deck. Florida requires insurers to offer discounts or other credits for these features, and a completed form is generally good for up to five years. Savings vary, so ask your agent.</p></div>
+      <div class="scard p-8"><h3 class="pc-h3">The 25% Repair Rule</h3><p class="pc-p">If your roof was built or replaced under the 2007 Florida Building Code or later, only the part being repaired has to meet current code, even when that's 25% or more of the roof. Older roofs generally can't have more than 25% of the roof, or of a roof section, repaired in any 12-month period without bringing the whole roof or that section up to code.</p></div>
     </div>
-    <p style="color:#888888;font-size:.85rem;line-height:1.6;text-align:center;max-width:46rem;margin:2rem auto 0">This is general information, not legal or insurance advice. Ask your insurance agent how it applies to your policy.</p>
+    <p style="color:#555555;font-size:.85rem;line-height:1.6;text-align:center;max-width:46rem;margin:2rem auto 0">This is general information, not legal or insurance advice. Ask your insurance agent about your policy, and your local building department about code and permits.</p>
   </div>
 </section>
 
@@ -148,7 +152,7 @@ const areas = [
     <div class="grid md:grid-cols-3 gap-8">
       <div class="scard p-8"><div class="pc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3 class="pc-h3">Roof Replacement</h3><p class="pc-p">When repairs stop making sense, we handle the full replacement, from tear-off and deck work through the final inspection. We install Owens Corning shingles, standing seam and exposed-fastener metal, and concrete and clay tile, and we'll walk you through the tradeoffs for your home before you decide.</p></div>
       <div class="scard p-8"><div class="pc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3 class="pc-h3">Roof Repair</h3><p class="pc-p">Leaks, lifted shingles, and flashing that has pulled away from a wall or vent. We find the source and fix it, and we'll tell you honestly when a repair is all your roof needs.</p></div>
-      <div class="scard p-8"><div class="pc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div><h3 class="pc-h3">Storm Damage and Insurance</h3><p class="pc-p">After a storm, documentation matters almost as much as the repair. We document the damage with photos and help you through the insurance claim, including supplements when the first estimate misses something.</p></div>
+      <div class="scard p-8"><div class="pc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div><h3 class="pc-h3">Storm Damage and Insurance</h3><p class="pc-p">After a storm, documentation matters almost as much as the repair. We photograph the damage and give you a detailed written estimate to share with your insurance company. If the adjuster's estimate leaves out work your roof needs, we can explain our estimate to them. Questions about your coverage go to your insurer or agent.</p></div>
     </div>
   </div>
 </section>
@@ -156,7 +160,7 @@ const areas = [
 <section class="py-20" style="background:#FFFFFF">
   <div class="max-w-7xl mx-auto px-5">
     <div class="text-center mb-14"><p class="sl gt mb-3">How It Works</p><h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;color:#1A1A1A;letter-spacing:-.01em">WHAT TO EXPECT WHEN YOU WORK WITH US</h2></div>
-    <div class="grid md:grid-cols-3 gap-6">
+    <div class="grid lg:grid-cols-3 gap-6">
       <div class="scard p-8 flex gap-5"><div class="step-num">1</div><div><h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#1A1A1A;margin-bottom:.5rem">Free Inspection and Estimate</h3><p class="pc-p">We inspect the roof, decking, flashing, and ventilation, then give you a written estimate with your material options and what the code requires for your home.</p></div></div>
       <div class="scard p-8 flex gap-5"><div class="step-num">2</div><div><h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#1A1A1A;margin-bottom:.5rem">Materials and Permit</h3><p class="pc-p">Once you decide, we order materials and file the permit with the office that covers your address, whether that's a city or Escambia, Santa Rosa, or Okaloosa County.</p></div></div>
       <div class="scard p-8 flex gap-5"><div class="step-num">3</div><div><h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#1A1A1A;margin-bottom:.5rem">Installation and Warranty</h3><p class="pc-p">Our crew handles everything from tear-off through cleanup, we schedule the required inspections, and you get your workmanship and manufacturer warranties in writing.</p></div></div>
@@ -170,7 +174,7 @@ const areas = [
     <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
       {areas.map((a) => (
         <div>
-          <p class="pc-county">{a.county}</p>
+          <h3 class="pc-county">{a.county}</h3>
           <div class="flex flex-wrap gap-2">
             {a.places.map((p) => <span class="scard px-4 py-2" style="font-size:.9rem;font-weight:600">{p}</span>)}
           </div>
@@ -187,7 +191,7 @@ const areas = [
     {faqs.map((f) => (
       <div class="faq-item"><button class="faq-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');this.nextElementSibling.classList.toggle('open')">{f.q}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">{f.a}</div></div></div>
     ))}
-    <p class="pc-src" style="color:#888888;font-size:.8rem;line-height:1.7;margin-top:2.5rem">Sources: <a href="https://www.floridabuilding.org/fbc/thecode/2023_Code_Development/2023_Code_Resources/ASCE-7-22_Wind_Loads_Fact_Sheet.pdf" target="_blank" rel="noopener noreferrer">Florida Building Commission wind fact sheet</a>, <a href="https://myokaloosa.com/sites/default/files/Users/gmuser/2026%20Wind%20Zone%20Map.pdf" target="_blank" rel="noopener noreferrer">Okaloosa County wind zone map</a>, <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.844.html" target="_blank" rel="noopener noreferrer">s. 553.844</a>, <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.7011.html" target="_blank" rel="noopener noreferrer">s. 627.7011</a> and <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.0629.html" target="_blank" rel="noopener noreferrer">s. 627.0629</a> Florida Statutes, <a href="https://floir.gov/consumers/wind-mitigation-resources" target="_blank" rel="noopener noreferrer">Florida OIR wind mitigation resources</a>, <a href="https://myescambia.com/our-services/building-services/permitting" target="_blank" rel="noopener noreferrer">Escambia County permitting</a>, <a href="https://www.weather.gov/mob/2014_April29_FlashFlood" target="_blank" rel="noopener noreferrer">NWS Mobile, April 2014 flood</a>, <a href="https://www.weather.gov/mob/sally" target="_blank" rel="noopener noreferrer">NWS Mobile, Hurricane Sally</a>, and NOAA 1991-2020 climate normals.</p>
+    <p class="pc-src" style="color:#555555;font-size:.8rem;line-height:1.7;margin-top:2.5rem">Sources: <a href="https://www.floridabuilding.org/fbc/thecode/2023_Code_Development/2023_Code_Resources/ASCE-7-22_Wind_Loads_Fact_Sheet.pdf" target="_blank" rel="noopener noreferrer">Florida Building Commission wind fact sheet (PDF)</a>, <a href="https://myokaloosa.com/sites/default/files/Users/gmuser/2026%20Wind%20Zone%20Map.pdf" target="_blank" rel="noopener noreferrer">Okaloosa County wind zone map (PDF)</a>, <a href="https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.844.html" target="_blank" rel="noopener noreferrer">s.&nbsp;553.844</a>, <a href="https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.7011.html" target="_blank" rel="noopener noreferrer">s.&nbsp;627.7011</a> and <a href="https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.0629.html" target="_blank" rel="noopener noreferrer">s.&nbsp;627.0629</a> Florida Statutes, <a href="https://floir.gov/consumers/wind-mitigation-resources" target="_blank" rel="noopener noreferrer">Florida OIR wind mitigation resources</a>, <a href="https://myescambia.com/our-services/building-services/permitting" target="_blank" rel="noopener noreferrer">Escambia County permitting</a>, <a href="https://www.weather.gov/mob/2014_April29_FlashFlood" target="_blank" rel="noopener noreferrer">NWS Mobile, April 2014 flood</a>, <a href="https://www.weather.gov/mob/sally" target="_blank" rel="noopener noreferrer">NWS Mobile, Hurricane Sally</a>, and NOAA 1991-2020 climate normals. Links open in a new tab.</p>
   </div>
 </section>
 
