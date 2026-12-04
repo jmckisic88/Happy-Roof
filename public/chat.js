@@ -29,15 +29,23 @@
     ? `\n\nHeads up: we're closed ${HOLIDAY.datesLong} for ${HOLIDAY.occasion}. We'll still check messages, and we'll follow up by ${HOLIDAY.reopens}.`
     : '';
 
+  // GoNano questions often also contain "cost", "do you offer", "warranty",
+  // "help" or "shingle", which the generic entries below would catch first.
+  // Those entries skip any message that names GoNano so it reaches the GoNano answer.
+  const GONANO_WORDS = ['gonano', 'go nano', 'nuroof', 'rejuv'];
+
   // ── Knowledge base ──────────────────────────────────────────
   const KB = [
     {
-      intents: ['hello','hi','hey','howdy','good morning','good afternoon','good evening','start','help'],
+      // Padded so they only match whole words ("hi" was matching "which" and "shingle").
+      intents: [' hello ',' hi ',' hey ',' howdy ','good morning','good afternoon','good evening',' start ',' help '],
+      unless: GONANO_WORDS,
       response: `Hey there! 👋 I'm the Happy Roof assistant. I can answer questions about our roofing services, pricing, warranties, and more.\n\nWhat can I help you with today?`,
       quick: ['Get a free estimate','What services do you offer?','How much does a roof cost?','Emergency repair']
     },
     {
       intents: ['estimate','quote','price','cost','how much','free estimate','free inspection','ballpark','rough estimate'],
+      unless: GONANO_WORDS,
       response: `Great question! We offer **free estimates** with no obligation.\n\n📞 Call or text us at **(813) 595-7663**\n🕐 Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWant a **rough ballpark right now?** I can calculate a price range based on your roof type and home size — just know it's an estimate that needs a real inspection to confirm.\n\nOr fill out the quick estimate form on our home page and we'll get back to you within 1 business day.`,
       quick: ['Get a rough ballpark estimate','Yes, contact me','What affects roof cost?']
     },
@@ -53,23 +61,26 @@
     },
     {
       intents: ['service','offer','do you','what do','what can','residential','commercial','repair','replace','replacement','reroof','re-roof'],
+      unless: GONANO_WORDS,
       response: `Happy Roof covers everything roofing-related:\n\n🏠 **Residential**: Shingle, tile, metal, flat roof replacements & repairs\n🏢 **Commercial**: Flat, TPO, mod-bit, and low-slope systems\n🔍 **Inspections**: Free roof inspections & storm damage assessments\n⚡ **Emergency**: 48-hr response for active leaks in Tampa Bay\n🌧️ **Storm Damage**: Insurance claim support\n🏗️ **Gutters**: Installation and repair\n\nAll work managed by our licensed team with quality oversight on every project. What type of project do you have?`,
       quick: ['Roof replacement','Roof repair','Emergency leak','Storm damage']
     },
     {
       intents: ['warranty','guarantee','how long','15 year','10 year','workmanship'],
+      unless: GONANO_WORDS,
       response: `Happy Roof stands behind its work with industry-leading warranties:\n\n✅ **Up to 15-Year Workmanship Warranty** — Shingle, Metal & Tile roofs\n✅ **10-Year Workmanship Warranty** — Flat roof installations\n✅ **Manufacturer warranties** — Up to lifetime on qualifying Owens Corning shingles (we're an OC Preferred Contractor)\n\nOur workmanship warranty is *in addition* to the manufacturer's material warranty, giving you dual coverage. Any other questions?`,
       quick: ['What brands do you use?','Get a free estimate','Contact the team']
     },
     {
       intents: ['brand','material','owens','corning','tile','shingle','metal','tpo','flat','membrane'],
+      unless: GONANO_WORDS,
       response: `Happy Roof installs the full range of residential roofing systems:\n\n🔶 **Shingles** — Owens Corning Duration, TruDefinition, Oakridge, Berkshire (we're a Preferred Contractor). GAF, Titan, Atlas by request.\n🧱 **Tile** — Concrete and clay in barrel, S-tile, and flat profiles. We source from multiple suppliers (Crown, Eagle, Boral) to match your home.\n⚙️ **Metal** — 24/26 gauge 5V exposed-fastener, standing seam (clip + mechanical-lock), stone-coated steel. TriCounty, ABO, MBCI.\n🏗️ **Flat** — TPO, mod-bit, torch-down for low-slope sections.\n\nWant help choosing the right material?`,
       quick: ['What lasts longest?','Which is most affordable?','Get a quote']
     },
     {
       intents: ['rejuvenation','rejuvinate','rejuvanation','gonano','go nano','nano','nuroof','roof rejuvenation','extend my roof','extend roof','old roof','not ready to replace','not ready for a new roof','life extension','roof life'],
-      response: `Glad you asked. If your roof is **15+ years old but still has life in it**, our **GoNano** structural roof rejuvenation can extend the roof's life without a full replacement.\n\n✨ Nano-penetrating treatment, applied in one day\n🛡️ 5, 10, or 15-year renewable warranty\n💰 Typically a fraction of the cost of replacement\n🏡 Great fit for roofs in the 15–20+ year range\n\nAs a Certified GoNano Contractor, we currently offer GoNano NuRoof in the Tampa Bay area. Want to see if your roof qualifies, or learn more about how it works?`,
-      quick: ['See GoNano details','Schedule a free inspection','How much does GoNano cost?']
+      response: `Glad you asked. As a **Certified GoNano Contractor**, we offer **GoNano NuRoof** Structural Roof Rejuvenation in the Tampa Bay area. If your shingle roof is under 20 years old and still has life in it, it can extend the roof's life without a full replacement.\n\n✨ Nano-penetrating treatment, applied in one day\n🛡️ **GoNano NuRoof Fortify** (roofs 0 to 5 years): 15-year hard warranty\n🛡️ **GoNano NuRoof Revive** (roofs 5 to 20 years): 10-year hard warranty\n💰 Typically a fraction of the cost of replacement\n\nAll assessments are subject to an inspection, so we'll confirm the right fit for your roof before you decide. Want to see if your roof qualifies, or learn more about how it works?`,
+      quick: ['See GoNano details','Schedule a free inspection']
     },
     {
       intents: ['see gonano','gonano details','gonano page','learn about gonano','more about gonano'],
@@ -533,8 +544,10 @@
     if (!text.trim()) return;
     addMessage('user', text, text);
 
-    // Lead qualification flow
-    if (qualifyStep > 0 && qualifyStep < 4) {
+    // Lead qualification flow. "Just have questions" / "Ask a question" skip it
+    // (the skip branch further down was unreachable while this flow was running).
+    const skipsQualify = /just have questions|ask a question/i.test(text);
+    if (qualifyStep > 0 && qualifyStep < 4 && !skipsQualify) {
       handleQualifyStep(text);
       return;
     }
