@@ -42,9 +42,10 @@ export const PENSACOLA_OFFICE: Office = {
   postalCode: '32501',
   counties: ['Escambia', 'Santa Rosa', 'Okaloosa'],
   // Not regularly staffed yet (Josh, 2026-12-03), so no Maps link and no
-  // invitation to visit. Once it is staffed and has its own Business Profile,
-  // add mapsUrl with that listing's Place ID and drop the note.
-  note: 'Please call before visiting.',
+  // invitation to visit. Keep the note low-key (Josh, 2026-12-04: don't make
+  // it obvious). Once it is staffed and has its own Business Profile, add
+  // mapsUrl with that listing's Place ID and drop the note.
+  note: 'By appointment.',
 };
 
 export const OFFICES: Office[] = [TAMPA_BAY_OFFICE, PENSACOLA_OFFICE];
