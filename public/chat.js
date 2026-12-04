@@ -68,7 +68,7 @@
     },
     {
       intents: ['rejuvenation','rejuvinate','rejuvanation','gonano','go nano','nano','nuroof','roof rejuvenation','extend my roof','extend roof','old roof','not ready to replace','not ready for a new roof','life extension','roof life'],
-      response: `Glad you asked. If your roof is **15+ years old but still has life in it**, our **GoNano** structural roof rejuvenation can extend the roof's life without a full replacement.\n\n✨ Nano-penetrating treatment, applied in one day\n🛡️ 5, 10, or 15-year renewable warranty\n💰 Typically a fraction of the cost of replacement\n🏡 Great fit for roofs in the 15–20+ year range\n\nGoNano is currently available in the Tampa Bay area. Want to see if your roof qualifies, or learn more about how it works?`,
+      response: `Glad you asked. If your roof is **15+ years old but still has life in it**, our **GoNano** structural roof rejuvenation can extend the roof's life without a full replacement.\n\n✨ Nano-penetrating treatment, applied in one day\n🛡️ 5, 10, or 15-year renewable warranty\n💰 Typically a fraction of the cost of replacement\n🏡 Great fit for roofs in the 15–20+ year range\n\nAs a Certified GoNano Contractor, we currently offer GoNano NuRoof in the Tampa Bay area. Want to see if your roof qualifies, or learn more about how it works?`,
       quick: ['See GoNano details','Schedule a free inspection','How much does GoNano cost?']
     },
     {
@@ -88,12 +88,12 @@
     },
     {
       intents: ['how long','timeline','days','weeks','project','schedule','how fast','turnaround'],
-      response: `Timelines vary by project type:\n\n🏠 **Residential replacement** — typically 1–2 days once materials arrive\n🔧 **Repair** — often same week, sometimes next day\n🏢 **Commercial** — 2–7 days depending on size\n📋 **Permit & ordering** — 1–2 weeks before install\n\nWe'll give you a specific timeline during your free estimate. Want to get the process started?`,
+      response: `Timelines vary by project type:\n\n🏠 **Residential replacement**: typically 1–2 days once materials arrive\n🔧 **Repair**: in Tampa Bay, often same week, sometimes next day\n🏢 **Commercial**: 2–7 days depending on size\n📋 **Permit & ordering**: 1–2 weeks before install\n\nWe'll give you a specific timeline during your free estimate. Want to get the process started?`,
       quick: ['Schedule estimate','Call us now','More questions']
     },
     {
       intents: ['location','where','address','oldsmar','tampa','clearwater','st pete','pinellas','hillsborough','pasco','county','serve','area'],
-      response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL, serving Escambia, Santa Rosa, and Okaloosa counties (by appointment)\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
+      response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL (by appointment), serving Escambia, Santa Rosa, and Okaloosa counties\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
       quick: ['Get a quote','Call us','Services offered']
     },
     {
@@ -574,7 +574,7 @@
     }
     if (lower.includes('see gonano') || lower.includes('gonano details') || lower.includes('gonano page') || lower.includes('learn about gonano') || lower.includes('more about gonano')) {
       setTimeout(() => {
-        addMessage('bot', 'Heading to the GoNano page — see you there!');
+        addMessage('bot', 'Heading to the GoNano page. See you there!');
         setTimeout(() => window.location.href = '/gonano', 800);
       }, 300);
       return;
