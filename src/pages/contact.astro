@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TurnstileWidget from '../components/TurnstileWidget.astro';
 import { CLOSURE_PHONE_NOTE, closureShowing, upcomingClosures } from '../data/holiday-closure';
 import { OFFICES, fullAddress, pensacolaOfficeSchema } from '../data/offices';
+import ClaimNotice from '../components/ClaimNotice.astro';
 const closures = upcomingClosures();
 
 const schema = `[{
@@ -490,6 +491,9 @@ const schema = `[{
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(3rem,6vw,5rem)" />
 
 <!-- FOOTER -->
 

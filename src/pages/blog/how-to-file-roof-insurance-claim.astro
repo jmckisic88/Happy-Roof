@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClaimNotice from '../../components/ClaimNotice.astro';
 
 const schema = `[{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to File a Roof Insurance Claim in Florida (Step-by-Step)","datePublished":"2026-04-07","author":{"@type":"Organization","name":"Happy Roof Team"},"publisher":{"@type":"Organization","name":"Happy Roof LLC","url":"https://happyroof.com"},"description":"A complete guide to filing a roof insurance claim in Florida for Tampa Bay homeowners."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"How long do I have to file a roof insurance claim in Florida?","acceptedAnswer":{"@type":"Answer","text":"Under Florida law, you generally have 1 year from the date of the loss to file a property insurance claim. However, it is always best to file as soon as possible, ideally within days of discovering damage. Waiting too long can make it harder to prove the damage was storm-related, and some policies have stricter reporting requirements."}},
@@ -40,7 +41,9 @@ const schema = `[{"@context":"https://schema.org","@type":"BlogPosting","headlin
 
     <p>This step-by-step guide walks Tampa Bay homeowners through every stage of the roof insurance claim process, from initial damage discovery to final payment and roof completion. Whether you are dealing with <a href="/storm-damage-repair">hurricane or storm damage</a>, hail, or a fallen tree, the fundamental process is the same.</p>
 
-    <h2>BEFORE YOU START: UNDERSTAND YOUR POLICY</h2>
+    <ClaimNotice variant="inline" max="clamp(2.5rem,5vw,4.5rem)" />
+
+<h2>BEFORE YOU START: UNDERSTAND YOUR POLICY</h2>
 
     <p>Before a storm even hits, it pays to understand what your homeowners insurance policy covers. Most standard Florida homeowners policies cover roof damage caused by the following, but your insurer or agent is the right source for what yours covers:</p>
 

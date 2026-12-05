@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClaimNotice from '../../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -136,7 +137,9 @@ const schema = `[{
 
     <p>Any deviation from this pattern is worth asking about. Not necessarily a scam, but worth an honest conversation before you commit.</p>
 
-    <h2>6. THE PERMIT-PULLED-IN-HOMEOWNER'S-NAME TRAP</h2>
+    <ClaimNotice variant="inline" max="clamp(2.5rem,5vw,4.5rem)" />
+
+<h2>6. THE PERMIT-PULLED-IN-HOMEOWNER'S-NAME TRAP</h2>
 
     <p>Under Florida statute 489.103, only a licensed contractor can pull a building permit for construction work over $1,000, with an exception for owner-builders. Some storm chasers exploit the owner-builder loophole by having the homeowner sign a permit application under their own name, then doing the work as an unlicensed labor subcontractor.</p>
 

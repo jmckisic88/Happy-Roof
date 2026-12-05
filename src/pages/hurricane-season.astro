@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimNotice from '../components/ClaimNotice.astro';
 
 const schema = `[{"@context":"https://schema.org","@type":["LocalBusiness","RoofingContractor"],"name":"Happy Roof LLC","url":"https://happyroof.com","telephone":"+1-813-595-7663","email":"info@happyroof.com","description":"Hurricane season roof preparation in Tampa Bay. Pre-storm inspections and emergency repair services. FL License #CCC1337380.","image":"/Brand%20Assets/Happy%20Roof%20Logo.jpeg","logo":"/Brand%20Assets/Happy%20Roof%20Logo.jpeg","address":{"@type":"PostalAddress","streetAddress":"141 Stevens Ave #12","addressLocality":"Oldsmar","addressRegion":"FL","postalCode":"34677","addressCountry":"US"},"hasCredential":"Florida Roofing Contractor License #CCC1337380","dateModified":"2026-04-21"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"When does hurricane season start in Florida?","acceptedAnswer":{"@type":"Answer","text":"Atlantic hurricane season officially runs from June 1 through November 30. However, storms can form outside this window. We recommend scheduling your pre-hurricane roof inspection in April or May to ensure any repairs are completed before the season begins."}},
@@ -136,6 +137,9 @@ const schema = `[{"@context":"https://schema.org","@type":["LocalBusiness","Roof
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(3rem,6vw,5rem)" />
 
 <!-- EMERGENCY CONTACT -->
 <section class="py-16" style="background:#1A1A1A;border-top:2px solid #E6A817;border-bottom:2px solid #E6A817">

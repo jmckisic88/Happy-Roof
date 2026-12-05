@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClaimNotice from '../../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -142,7 +143,9 @@ const schema = `[{
 
     <p>Important: Most homeowners policies require you to take reasonable steps to prevent further damage (which is what the temporary repairs in Step 3 accomplish). Failing to mitigate damage can be used as grounds to reduce your claim payout. Keep all receipts for materials used in temporary repairs. Ask your insurance company how to submit them with your claim.</p>
 
-    <h2>STEP 6: PREVENT MOLD</h2>
+    <ClaimNotice variant="inline" max="clamp(2.5rem,5vw,4.5rem)" />
+
+<h2>STEP 6: PREVENT MOLD</h2>
 
     <p>In Tampa Bay's warm, humid climate, mold can begin growing on wet surfaces within 24-48 hours. Once the active leak is under control, take these steps to prevent mold growth:</p>
 

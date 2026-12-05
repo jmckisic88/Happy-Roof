@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimNotice from '../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -122,6 +123,9 @@ const schema = `[{
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(2.5rem,5.5vw,4.5rem)" />
 
 <!-- WHAT'S INCLUDED / COMMON REPAIRS / WHAT WE CHECK -->
 <section class="py-20" style="background:#F7F7F7">

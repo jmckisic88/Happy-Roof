@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClaimNotice from '../../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -184,6 +185,8 @@ const schema = `[{
     </ul>
 
     <p>Worried about hail damage from a recent storm? Call Happy Roof at <a href="tel:8135957663" class="call-tracking-number">(813) 595-7663</a> or <a href="/contact">request a free inspection</a>. We'll document everything and give you an honest recommendation. No pressure to file a claim, and no pressure to replace a roof that does not need it.</p>
+
+<ClaimNotice variant="inline" max="clamp(2.5rem,5vw,4.5rem)" />
 
     <!-- FAQ -->
     <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #E0E0E0">

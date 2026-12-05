@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClaimNotice from '../../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -94,7 +95,9 @@ const schema = `[{
       <li><strong>Document any storm damage immediately:</strong> If you suspect storm damage, take photos and contact your roofing contractor and insurance company promptly. Florida has strict deadlines for filing <a href="/blog/how-to-file-roof-insurance-claim">insurance claims</a>, and early documentation strengthens your case.</li>
     </ul>
 
-    <h2>FALL (OCTOBER TO NOVEMBER): POST-STORM ASSESSMENT</h2>
+    <ClaimNotice variant="inline" max="clamp(2.5rem,5vw,4.5rem)" />
+
+<h2>FALL (OCTOBER TO NOVEMBER): POST-STORM ASSESSMENT</h2>
 
     <p>As hurricane season winds down, fall is the time to assess any damage sustained during summer and make repairs before the cooler, drier months. It is also an ideal time for non-emergency roof work because contractor schedules tend to be less packed than during storm season.</p>
 

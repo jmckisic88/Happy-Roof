@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimNotice from '../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -100,7 +101,7 @@ const schema = `[{
       {
         "@type": "Question",
         "name": "Does Happy Roof work on insurance restoration projects after storms?",
-        "acceptedAnswer": { "@type": "Answer", "text": "As insurance restoration specialists, Happy Roof inspects the roof, documents the storm damage with photos, and gives Tampa Bay homeowners a detailed written estimate to share with their insurer. We can also meet the adjuster on-site to explain our estimate, and we coordinate with licensed engineers and other trades when the repair requires it. We do not charge for the initial storm damage inspection." }
+        "acceptedAnswer": { "@type": "Answer", "text": "As insurance restoration specialists, Happy Roof inspects the roof, documents the storm damage with photos, and gives Tampa Bay homeowners a detailed written estimate to share with their insurer. We can also meet the adjuster on-site to explain our estimate, and we coordinate with other licensed trades when the repair requires it. We do not charge for the initial storm damage inspection." }
       },
       {
         "@type": "Question",
@@ -362,7 +363,7 @@ const schema = `[{
       <div id="storm" class="p-7 rounded-2xl flex flex-col gap-4" style="background:#FFFFFF;border:1px solid rgba(59,159,217,.3);box-shadow:0 4px 20px -8px rgba(59,159,217,.15)">
         <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(59,159,217,.1)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B9FD9" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
         <h3 class="font-display font-bold" style="font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;color:#1A1A1A">Storm Damage &amp; Insurance</h3>
-        <p style="color:#555555;font-size:.88rem;line-height:1.65">We've helped hundreds of Tampa Bay homeowners rebuild after hurricanes and tropical storms. As insurance restoration specialists, we document the damage, meet adjusters on-site to explain our estimates, and coordinate with licensed engineers and other trades when a repair requires it.</p>
+        <p style="color:#555555;font-size:.88rem;line-height:1.65">We've helped hundreds of Tampa Bay homeowners rebuild after hurricanes and tropical storms. As insurance restoration specialists, we document the damage, meet adjusters on-site to explain our estimates, and coordinate with other licensed trades when a repair requires it.</p>
         <ul style="color:#555555;font-size:.83rem;line-height:2">
           <li>✓ &nbsp;Storm damage documentation</li>
           <li>✓ &nbsp;On-site adjuster meetings</li>
@@ -426,6 +427,9 @@ const schema = `[{
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(3rem,6vw,5rem)" />
 
 <!-- ══ ROOFING SYSTEMS WE INSTALL ══ -->
 <section style="background:#F7F7F7;border-top:1px solid #E0E0E0;border-bottom:1px solid #E0E0E0;padding:4rem 0">

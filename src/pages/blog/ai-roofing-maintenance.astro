@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClaimNotice from '../../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -90,7 +91,9 @@ const schema = `[{
   </ul>
   <p>The contractors who adopt these tools early tend to deliver faster, more accurate, better-documented estimates. The ones who lean on the tools to replace experience rather than augment it tend to miss things. We use drone imagery, AI-flagged inspection reports, and satellite measurement on every job at Happy Roof — and a licensed roofer reviews every report before it goes to you.</p>
 
-  <h2>What This Means for Tampa Bay Homeowners</h2>
+  <ClaimNotice variant="inline" max="clamp(1.75rem,2.75vw,2.1rem)" />
+
+<h2>What This Means for Tampa Bay Homeowners</h2>
   <p>If you're scheduling an inspection or planning a replacement in 2026, you should expect three things from any contractor you hire:</p>
   <ul>
     <li>A drone or satellite-based measurement report you can keep, not just a verbal estimate.</li>

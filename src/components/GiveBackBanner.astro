@@ -16,6 +16,13 @@ const closures = upcomingClosures();
     #give-back-bar .tablet-hide { display: none !important; }
   }
 
+  /* Insurance limits ride along where the one-line bar has room: from 1280px,
+     or 1366px while a closure notice shows. Narrower screens see the terms when
+     the code is applied (promo-codes.json) and on /terms. */
+  .bar-terms { display: none; font-weight: 500; opacity: .8; }
+  @media (min-width: 1280px) { #give-back-bar .bar-terms { display: inline; } }
+  @media (max-width: 1365px) { #give-back-bar .hr-holiday:not([hidden]) ~ a .bar-terms { display: none; } }
+
   /* A showing closure notice leads the bar. Everything after it that would
      push the bar onto a second line steps aside (the nav is pinned at
      top:40px), and comes back once the notice is hidden or removed. */
@@ -45,12 +52,12 @@ const closures = upcomingClosures();
   {closures.length > 0 && <span class="hr-holiday-sep banner-extra holiday-wide-only" style="color:#444;font-size:1rem;line-height:1">·</span>}
   <a class="holiday-wide-only" href="/contact?promo=POSTCARD26#estimate-form" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#E6A817;font-size:.95rem;font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:.02em;transition:opacity .15s ease" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="2.5" style="flex-shrink:0"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-    <span><strong>10% OFF</strong> Any Roofing Job | Code <strong>POSTCARD26</strong></span>
+    <span><strong>10% OFF</strong> Your Roofing Job | Code <strong>POSTCARD26</strong><span class="bar-terms"> · Excludes insurance work</span></span>
   </a>
   <span class="banner-extra holiday-hide" style="color:#444;font-size:1rem;line-height:1">·</span>
   <a class="banner-extra holiday-hide" href="/referrals" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#3B9FD9;font-size:.95rem;font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:.02em;transition:opacity .15s ease" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B9FD9" stroke-width="2.5" style="flex-shrink:0"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>Earn Up to <strong>$1,000</strong> Per Referral</span>
+    <span>Earn Up to <strong>$1,000</strong> Per Referral<span class="bar-terms"> · Excl. insurance jobs</span></span>
   </a>
   <span class="banner-extra holiday-hide tablet-hide" style="color:#444;font-size:1rem;line-height:1">·</span>
   <a class="banner-extra holiday-hide tablet-hide" href="/#hero-discount" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#E8415A;font-size:.95rem;font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:.02em;transition:opacity .15s ease" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">

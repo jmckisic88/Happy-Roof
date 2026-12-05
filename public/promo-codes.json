@@ -1,14 +1,17 @@
 {
   "POSTCARD26": {
-    "description": "10% OFF Any Roofing Job",
+    "description": "10% OFF Your Roofing Job",
+    "terms": "Applies to a signed contract. Not valid on work paid by insurance; on an insurance claim job, it applies only to upgrades you choose and pay for beyond the claim and never reduces your deductible.",
     "active": true
   },
   "HERO26": {
-    "description": "$500 Heroes Discount — Veterans, First Responders, Teachers & Medical",
+    "description": "$500 Heroes Discount: Veterans, First Responders, Teachers & Medical",
+    "terms": "Applies to a signed contract. Not valid on work paid by insurance; on an insurance claim job, it applies only to upgrades you choose and pay for beyond the claim and never reduces your deductible.",
     "active": true
   },
   "CRUISE26": {
     "description": "Free Royal Caribbean Cruise OR up to $2,500 off your roof replacement",
+    "terms": "Applies to a signed contract. Not valid on work paid by insurance; on an insurance claim job, the cruise is not available, and a cash discount is figured only on upgrades you choose and pay for beyond the claim. Never reduces your deductible.",
     "active": true
   }
 }

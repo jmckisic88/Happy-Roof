@@ -245,6 +245,7 @@ import TurnstileWidget from '../components/TurnstileWidget.astro';
     margin-top:.15rem;
   }
   .why-item-content { flex:1; }
+  .why-item:last-child:nth-child(odd) { grid-column:1 / -1; }
   .why-item-title {
     font-family:'Barlow Condensed',sans-serif;
     font-weight:800;
@@ -604,13 +605,6 @@ import TurnstileWidget from '../components/TurnstileWidget.astro';
         </div>
       </div>
       <div class="why-item">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <div class="why-item-content">
-          <p class="why-item-title">Delta Catastrophe Partner</p>
-          <p class="why-item-desc">Approved vendor for Delta Catastrophe's insurance restoration program. Trusted for quality work on storm and CAT restoration jobs.</p>
-        </div>
-      </div>
-      <div class="why-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         <div class="why-item-content">
           <p class="why-item-title">Skybrooke K-8 Sponsor</p>
@@ -775,7 +769,7 @@ import TurnstileWidget from '../components/TurnstileWidget.astro';
 
   <!-- FINE PRINT -->
   <div class="fineprint">
-    Offer at Happy Roof's discretion for qualifying showcase homes. All bonuses conditional on same-day contract, flexible install scheduling, 30-day yard sign display, social post, and NDA. Solar fan quantity per Florida Building Code ventilation requirements. Warranty upgrades apply only to qualifying installs. Referral bump valid 12 months from install. Hero Discount stacks here but not with other credits. Not transferable. Subject to withdrawal prior to signing.
+    Offer at Happy Roof's discretion for qualifying showcase homes. All bonuses conditional on same-day contract, flexible install scheduling, 30-day yard sign display, social post, and NDA. Solar fan quantity per Florida Building Code ventilation requirements. Warranty upgrades apply only to qualifying installs. Referral bump valid 12 months from install. Hero Discount stacks here but not with other credits. On an insurance claim job, the free upgrades are not included, and the $500 credit and any other program discount apply only to upgrades you choose and pay for beyond the claim, never to work paid by insurance or to your deductible. Referral rewards do not apply to insurance claim jobs. Not transferable. Subject to withdrawal prior to signing.
   </div>
 
 </div>

@@ -34,6 +34,28 @@
   // Those entries skip any message that names GoNano so it reaches the GoNano answer.
   const GONANO_WORDS = ['gonano', 'go nano', 'nuroof', 'rejuv'];
 
+  // Florida s. 489.147(1)(a): a reply that encourages contacting us about a
+  // roof-damage insurance claim (wind or hail) must state these three
+  // sentences at 12pt (16px) or larger AND at least half the largest font in
+  // the message. Bubble text is .88rem, so the notice renders at 16px.
+  // Keep the wording verbatim (same as src/components/ClaimNotice.astro).
+  const FL_NOTICE_MARK = '[[FL_NOTICE]]';
+  const FL_NOTICE = [
+    'The consumer is responsible for payment of any insurance deductible.',
+    'It is insurance fraud punishable as a felony of the third degree for a contractor to knowingly or willfully, and with intent to injure, defraud, or deceive, pay, waive, or rebate all or part of an insurance deductible applicable to payment to the contractor for repairs to a property covered by a property insurance policy.',
+    'It is insurance fraud punishable as a felony of the third degree to intentionally file an insurance claim containing any false, incomplete, or misleading information.'
+  ];
+  const FL_NOTICE_HTML =
+    '<span class="hr-fl-notice" style="display:block;margin-top:.8rem;padding-top:.7rem;border-top:1px solid #3D3D3D;font-size:16px;line-height:1.45;color:#F2F2F2">' +
+    '<span style="display:block;font-size:16px;font-weight:800;margin-bottom:.35rem">Florida law requires us to tell you:</span>' +
+    FL_NOTICE.map((t, i) => '<span style="display:block;font-size:16px;margin-bottom:.4rem">' + (i + 1) + '. ' + t + '</span>').join('') +
+    '</span>';
+
+  // A visitor message about insurance, claims, adjusters or deductibles. It
+  // skips the lead-qualification questions, and whichever entry answers it,
+  // the reply carries the Florida notice above.
+  const CLAIM_RE = /\b(insurance|insurer|adjusters?|deductibles?|claims?)\b/i;
+
   // ── Knowledge base ──────────────────────────────────────────
   const KB = [
     {
@@ -64,9 +86,10 @@
     },
     {
       intents: ['service','offer','do you','what do','what can','residential','commercial','repair','replace','replacement','reroof','re-roof'],
-      // Insurance questions go to the storm answer below, which was legally reviewed.
-      unless: [...GONANO_WORDS, 'insurance', 'claim', 'adjuster', 'deductible'],
-      response: `Happy Roof covers everything roofing-related:\n\n🏠 **Residential**: Shingle, tile, metal, flat roof replacements & repairs\n🏢 **Commercial**: Flat, TPO, mod-bit, and low-slope systems\n🔍 **Inspections**: Free roof inspections & storm damage assessments\n⚡ **Emergency**: 48-hr response for active leaks in Tampa Bay\n🌧️ **Storm Damage**: Insurance restoration and damage documentation\n🏗️ **Gutters**: Installation and repair\n\nAll work managed by our licensed team with quality oversight on every project. What type of project do you have?`,
+      // Insurance and storm questions go to the storm answer below, which was
+      // legally reviewed and carries the Florida claim notice.
+      unless: [...GONANO_WORDS, 'insurance', 'claim', 'adjuster', 'deductible', 'storm', 'hail', ' wind ', ' winds ', 'hurricane'],
+      response: `Happy Roof covers everything roofing-related:\n\n🏠 **Residential**: Shingle, tile, metal, flat roof replacements & repairs\n🏢 **Commercial**: Flat, TPO, mod-bit, and low-slope systems\n🔍 **Inspections**: Free roof inspections & storm damage assessments\n⚡ **Emergency**: 48-hr response for active leaks in Tampa Bay\n🌧️ **Storm Damage**: Wind and hail damage repair, with photo documentation\n🏗️ **Gutters**: Installation and repair\n\nAll work managed by our licensed team with quality oversight on every project. What type of project do you have?`,
       quick: ['Roof replacement','Roof repair','Emergency leak','Storm damage']
     },
     {
@@ -98,7 +121,7 @@
     },
     {
       intents: ['storm','hurricane','wind','hail','damage','insurance','claim','adjuster','deductible'],
-      response: `Storm damage to your roof? Here's how we work as insurance restoration specialists:\n\n1️⃣ **Free storm damage inspection**: we document everything\n2️⃣ **Detailed written estimate**: itemized, so you can share it with your insurance company\n3️⃣ **Meet your adjuster**: we can walk through the damage and our estimate on-site\n4️⃣ **Expert installation**: no shortcuts, all code-compliant\n\nWe coordinate with licensed engineers and other trades when your repair requires it. Questions about your policy or coverage are best answered by your insurer or agent. You are responsible for your deductible, and we never waive, pay or rebate it. Want to schedule a free inspection?`,
+      response: `Storm damage to your roof? Here's how we work as insurance restoration specialists:\n\n1️⃣ **Free storm damage inspection**: we document everything\n2️⃣ **Detailed written estimate**: itemized, so you can share it with your insurance company\n3️⃣ **Meet your adjuster**: we can walk through the damage and our estimate on-site\n4️⃣ **Expert installation**: no shortcuts, all code-compliant\n\nWe coordinate with other licensed trades when your repair requires it. Questions about your policy or coverage are best answered by your insurer or agent. You are responsible for your deductible, and we never waive, pay or rebate it. Want to schedule a free inspection?${FL_NOTICE_MARK}`,
       quick: ['Schedule inspection','Call (813) 595-7663','How long does it take?']
     },
     {
@@ -123,7 +146,7 @@
     },
     {
       intents: ['referral','refer','friend','family','bonus','earn','reward'],
-      response: `🎉 Our referral program pays **up to $1,000 per referral!**\n\n💵 **Tier 1** · Estimate completed: **$50**\n💵 **Tier 2** · Roof replacement up to $13,500: **$100**\n💵 **Tier 3** · Roof replacement up to $27,000: **$200**\n💵 **Tier 4** · Roof replacement up to $40,000: **$300**\n💵 **Tier 5** · Roof replacement $40,000 – $75,000: **$500**\n💵 **Tier 6** · Roof replacement $75,000+: **$1,000**\n\nTiers stack: if your referral completes an estimate *and* closes a job, you earn both payouts. No cap, no expiration. Retail (out-of-pocket) work only: insurance claim jobs are not eligible. Visit our Referrals page to learn more!`,
+      response: `🎉 Our referral program pays **up to $1,000 per referral!**\n\n💵 **Tier 1** · Estimate completed: **$50**\n💵 **Tier 2** · Roof replacement up to $13,500: **$100**\n💵 **Tier 3** · Roof replacement up to $27,000: **$200**\n💵 **Tier 4** · Roof replacement up to $40,000: **$300**\n💵 **Tier 5** · Roof replacement $40,000 – $75,000: **$500**\n💵 **Tier 6** · Roof replacement $75,000+: **$1,000**\n\nTiers stack: if your referral completes an estimate *and* closes a job, you earn both payouts. No cap, no expiration. Retail (out-of-pocket) work only: insurance claim jobs are not eligible, and estimates for work that may be paid by insurance don't earn the $50. Visit our Referrals page to learn more!`,
       quick: ['Go to referral page','How do I get paid?','More questions']
     },
     {
@@ -238,7 +261,8 @@
     return text
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/\n/g, '<br>');
+      .replace(/\n/g, '<br>')
+      .split(FL_NOTICE_MARK).join(FL_NOTICE_HTML);
   }
 
   function timestamp() {
@@ -247,7 +271,7 @@
 
   function buildSummary() {
     return messages
-      .map(m => `[${m.from === 'bot' ? 'Assistant' : 'Visitor'}] ${m.raw}`)
+      .map(m => `[${m.from === 'bot' ? 'Assistant' : 'Visitor'}] ${String(m.raw).split(FL_NOTICE_MARK).join(' [Florida claim notice shown]')}`)
       .join('\n');
   }
 
@@ -381,13 +405,15 @@
     { key: 'email', ask: 'And your email address? (optional — press Enter to skip)' },
   ];
 
-  function startContactFlow(action) {
+  function startContactFlow(action, claimNotice) {
     pendingAction = action;
     awaitingContactInfo = true;
     contactStep = 0;
     tempContact = {};
+    // Started by an insurance/claim message: the first prompt carries the notice.
+    const ask = contactPrompts[0].ask + (claimNotice ? FL_NOTICE_MARK : '');
     setTimeout(() => {
-      addMessage('bot', contactPrompts[0].ask);
+      addMessage('bot', ask, ask);
     }, 300);
   }
 
@@ -554,6 +580,10 @@
 
     // Lead qualification flow. "Just have questions" / "Ask a question" skip it
     // (the skip branch further down was unreachable while this flow was running).
+    // So do insurance/claim questions: they get a real answer with the Florida
+    // claim notice instead of the qualification questions.
+    const claimQuestion = CLAIM_RE.test(text);
+    if (claimQuestion && qualifyStep > 0 && qualifyStep < 4) qualifyStep = 4;
     const skipsQualify = /just have questions|ask a question/i.test(text);
     if (qualifyStep > 0 && qualifyStep < 4 && !skipsQualify) {
       handleQualifyStep(text);
@@ -616,28 +646,33 @@
 
     // Special intents
     if (lower.includes('send summary') || lower.includes('notify team') || lower.includes('email summary') || lower.includes('yes, send')) {
-      startContactFlow('email');
+      startContactFlow('email', claimQuestion);
       return;
     }
     if (lower.includes('live operator') || lower.includes('request live') || lower.includes('text me') || lower.includes('text operator')) {
-      startContactFlow('sms');
+      startContactFlow('sms', claimQuestion);
       return;
     }
     if (lower.includes('talk to the team') || lower.includes('contact me') || lower.includes('yes, contact') || lower.includes('reach out') || lower.includes('schedule a free estimate') || lower.includes('yes, schedule')) {
-      startContactFlow('email');
+      startContactFlow('email', claimQuestion);
       return;
     }
 
-    // KB match
+    // KB match. Any answer to an insurance/claim question carries the Florida
+    // notice, even when an earlier entry (estimate, emergency, warranty...)
+    // is the one that answers it.
     const match = matchIntent(text);
+    const withNotice = (r) => (claimQuestion && r.indexOf(FL_NOTICE_MARK) === -1 ? r + FL_NOTICE_MARK : r);
     if (match) {
       if (match.response === '_send_summary_') {
-        startContactFlow('email');
+        startContactFlow('email', claimQuestion);
       } else {
-        setTimeout(() => addMessage('bot', match.response, match.response, match.quick), 420);
+        const reply = withNotice(match.response);
+        setTimeout(() => addMessage('bot', reply, reply, match.quick), 420);
       }
     } else {
-      setTimeout(() => addMessage('bot', FALLBACK, FALLBACK, ['Send summary to team','Call (813) 595-7663','Keep chatting']), 420);
+      const reply = withNotice(FALLBACK);
+      setTimeout(() => addMessage('bot', reply, reply, ['Send summary to team','Call (813) 595-7663','Keep chatting']), 420);
     }
   }
 

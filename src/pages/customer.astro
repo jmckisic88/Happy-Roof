@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimNotice from '../components/ClaimNotice.astro';
 
 const schema = `{
   "@context": "https://schema.org",
@@ -348,11 +349,14 @@ const schema = `{
       <div class="binder-card"><p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#3B9FD9;margin-bottom:.5rem">Commercial Roofing</p><p style="color:#555;font-size:.98rem;line-height:1.8">Flat, low-slope, and metal systems for commercial properties. On-time delivery with minimal disruption to your business operations.</p></div>
       <div class="binder-card"><p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#E6A817;margin-bottom:.5rem">Roof Repairs</p><p style="color:#555;font-size:.98rem;line-height:1.8">Leak detection, shingle replacement, flashing repairs, and storm damage fixes. Fast response times with lasting results.</p></div>
       <div class="binder-card"><p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#3B9FD9;margin-bottom:.5rem">Roof Inspections</p><p style="color:#555;font-size:.98rem;line-height:1.8">Detailed written reports for buyers, sellers, and insurance documentation. Know exactly what you have before you buy or sell.</p></div>
-      <div class="binder-card"><p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#E6A817;margin-bottom:.5rem">Storm Damage & Insurance Restoration</p><p style="color:#555;font-size:.98rem;line-height:1.8">We document the damage, give you an itemized estimate to share with your insurance company, and can meet your adjuster on-site to explain it. We coordinate with licensed engineers and other trades when your repair requires it.</p></div>
+      <div class="binder-card"><p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#E6A817;margin-bottom:.5rem">Storm Damage & Insurance Restoration</p><p style="color:#555;font-size:.98rem;line-height:1.8">We document the damage, give you an itemized estimate to share with your insurance company, and can meet your adjuster on-site to explain it. We coordinate with other licensed trades when your repair requires it.</p></div>
       <div class="binder-card"><p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#3B9FD9;margin-bottom:.5rem">New Construction</p><p style="color:#555;font-size:.98rem;line-height:1.8">Builder partnerships and new-build roofing for custom homes, developments, and commercial projects throughout Tampa Bay.</p></div>
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(2.8rem,6vw,4.5rem)" />
 
 <!-- ══════ SECTION 5: MATERIALS ══════ -->
 <section id="materials" class="binder-section" style="background:#FFFFFF">
@@ -514,7 +518,7 @@ const schema = `{
     <p class="binder-label">Section 11</p>
     <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4rem);line-height:.92;color:#FFFFFF;margin-bottom:.5rem">$500 OFF</h2>
     <p style="color:#E6A817;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.04em;margin-bottom:1.5rem">For the Heroes of Tampa Bay | Roof Replacements & Major Repairs</p>
-    <p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.8;max-width:500px;margin:0 auto 2rem">At Happy Roof, we're proud to support the people who keep Tampa Bay safe, healthy, and strong. We offer a $500 discount on any roof replacement or major repair for:</p>
+    <p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.8;max-width:500px;margin:0 auto 2rem">At Happy Roof, we're proud to support the people who keep Tampa Bay safe, healthy, and strong. We offer a $500 discount on a roof replacement or major repair for:</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;max-width:600px;margin:0 auto 2rem">
       <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem"><p style="color:#FFFFFF;font-size:.98rem;font-weight:600">Veterans & Active Military</p></div>
       <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem"><p style="color:#FFFFFF;font-size:.98rem;font-weight:600">First Responders</p></div>
@@ -522,6 +526,7 @@ const schema = `{
       <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem"><p style="color:#FFFFFF;font-size:.98rem;font-weight:600">Teachers & School Staff</p></div>
     </div>
     <p style="color:rgba(255,255,255,.5);font-size:.92rem;font-style:italic">To claim your discount, mention it when you call or let your Happy Roof representative know.</p>
+    <p style="color:rgba(255,255,255,.5);font-size:.85rem;font-style:italic;line-height:1.6;max-width:560px;margin:.6rem auto 0">The discount applies to a signed contract and is not valid on work paid by insurance. On an insurance claim job, it applies only to upgrades you choose and pay for beyond the claim, and it never reduces your deductible.</p>
   </div>
 </section>
 
@@ -544,7 +549,7 @@ const schema = `{
       <div class="tier-row"><span style="color:#888">5</span><span>Replacement closed</span><span style="color:#888">$40,000 - $75,000</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;color:#1A1A1A">$500</span></div>
       <div class="tier-row"><span style="color:#888">6</span><span>Replacement closed</span><span style="color:#888">$75,000+</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;color:#E6A817">$1,000</span></div>
     </div>
-    <p style="color:#888;font-size:.85rem;line-height:1.6;margin-bottom:1rem">*The $50 estimate payout requires a legitimate roofing need identified during inspection. This program applies to retail (out-of-pocket) work only. Insurance claim jobs are not eligible.</p>
+    <p style="color:#888;font-size:.85rem;line-height:1.6;margin-bottom:1rem">*The $50 estimate payout requires a legitimate roofing need identified during inspection. This program applies to retail (out-of-pocket) work only. Insurance claim jobs are not eligible, and estimates for work that may be paid by insurance do not earn the $50 payout.</p>
     <a href="/referrals" class="btn-p" style="font-size:.95rem;padding:.7rem 1.5rem">Learn More &amp; Get Your Referral Link</a>
   </div>
 </section>

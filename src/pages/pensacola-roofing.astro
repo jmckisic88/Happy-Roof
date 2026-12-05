@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PENSACOLA_OFFICE, fullAddress, pensacolaOfficeSchema } from '../data/offices';
+import ClaimNotice from '../components/ClaimNotice.astro';
 
 // Location page for the Pensacola office (Escambia, Santa Rosa and Okaloosa
 // counties). The office isn't regularly staffed yet, so nothing here invites
@@ -156,6 +157,9 @@ const areas = [
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(2.5rem,5.5vw,4.5rem)" />
 
 <section class="py-20" style="background:#FFFFFF">
   <div class="max-w-7xl mx-auto px-5">

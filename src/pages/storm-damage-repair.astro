@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimNotice from '../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -30,7 +31,7 @@ const schema = `[{
       {
         "@type": "Question",
         "name": "Does Happy Roof work on insurance restoration projects after storms?",
-        "acceptedAnswer": { "@type": "Answer", "text": "We provide detailed documentation of all storm damage, including photos, measurements, and a written, itemized estimate you can share with your insurance company. We can meet your adjuster on-site to walk through the damage and explain our estimate, and we coordinate with licensed engineers and other trades when your repair requires it. We have extensive insurance restoration experience." }
+        "acceptedAnswer": { "@type": "Answer", "text": "We provide detailed documentation of all storm damage, including photos, measurements, and a written, itemized estimate you can share with your insurance company. We can meet your adjuster on-site to walk through the damage and explain our estimate, and we coordinate with other licensed trades when your repair requires it. We have extensive insurance restoration experience." }
       },
       {
         "@type": "Question",
@@ -261,7 +262,7 @@ const schema = `[{
       <p class="sl gt mb-3">Insurance Restoration</p>
       <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;color:#1A1A1A;letter-spacing:-.01em">OUR INSURANCE RESTORATION PROCESS</h2>
       <p style="color:#555555;font-size:1rem;line-height:1.75;max-width:720px;margin:1.25rem auto 0">
-        We prepare detailed damage reports with photographs and written assessments formatted the way adjusters expect to see them. When your adjuster schedules an on-site inspection, we can be there for that too, to walk them through the affected areas and explain our estimate. Questions about your coverage go to your insurer or agent. We also coordinate with licensed engineers and other trades when your repair requires it.
+        We prepare detailed damage reports with photographs and written assessments formatted the way adjusters expect to see them. When your adjuster schedules an on-site inspection, we can be there for that too, to walk them through the affected areas and explain our estimate. Questions about your coverage go to your insurer or agent. We also coordinate with other licensed trades when your repair requires it.
       </p>
     </div>
     <div class="max-w-3xl mx-auto space-y-8">
@@ -296,6 +297,9 @@ const schema = `[{
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(3rem,6vw,5rem)" />
 
 <!-- WHAT TO DO AFTER A STORM -->
 <section class="py-20" style="background:#F5F5F5;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5">
@@ -420,7 +424,7 @@ const schema = `[{
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-answer">
-          <div class="faq-answer-inner">We provide detailed documentation of all storm damage, including photos, measurements, and a written, itemized estimate you can share with your insurance company. We can meet your adjuster on-site to walk through the damage and explain our estimate, and we coordinate with licensed engineers and other trades when your repair requires it. We have extensive insurance restoration experience.</div>
+          <div class="faq-answer-inner">We provide detailed documentation of all storm damage, including photos, measurements, and a written, itemized estimate you can share with your insurance company. We can meet your adjuster on-site to walk through the damage and explain our estimate, and we coordinate with other licensed trades when your repair requires it. We have extensive insurance restoration experience.</div>
         </div>
       </div>
       <div class="faq-item">
