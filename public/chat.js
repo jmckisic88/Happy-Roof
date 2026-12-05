@@ -39,6 +39,9 @@
     {
       // Padded so they only match whole words ("hi" was matching "which" and "shingle").
       intents: [' hello ',' hi ',' hey ',' howdy ','good morning','good afternoon','good evening',' start ',' help '],
+      // weak: the greeting answers only when no other entry matches, so
+      // "Hey, my roof is leaking" or "Can you help with my claim?" get the real answer.
+      weak: true,
       unless: GONANO_WORDS,
       response: `Hey there! 👋 I'm the Happy Roof assistant. I can answer questions about our roofing services, pricing, warranties, and more.\n\nWhat can I help you with today?`,
       quick: ['Get a free estimate','What services do you offer?','How much does a roof cost?','Emergency repair']
@@ -61,8 +64,9 @@
     },
     {
       intents: ['service','offer','do you','what do','what can','residential','commercial','repair','replace','replacement','reroof','re-roof'],
-      unless: GONANO_WORDS,
-      response: `Happy Roof covers everything roofing-related:\n\n🏠 **Residential**: Shingle, tile, metal, flat roof replacements & repairs\n🏢 **Commercial**: Flat, TPO, mod-bit, and low-slope systems\n🔍 **Inspections**: Free roof inspections & storm damage assessments\n⚡ **Emergency**: 48-hr response for active leaks in Tampa Bay\n🌧️ **Storm Damage**: Insurance claim support\n🏗️ **Gutters**: Installation and repair\n\nAll work managed by our licensed team with quality oversight on every project. What type of project do you have?`,
+      // Insurance questions go to the storm answer below, which was legally reviewed.
+      unless: [...GONANO_WORDS, 'insurance', 'claim', 'adjuster', 'deductible'],
+      response: `Happy Roof covers everything roofing-related:\n\n🏠 **Residential**: Shingle, tile, metal, flat roof replacements & repairs\n🏢 **Commercial**: Flat, TPO, mod-bit, and low-slope systems\n🔍 **Inspections**: Free roof inspections & storm damage assessments\n⚡ **Emergency**: 48-hr response for active leaks in Tampa Bay\n🌧️ **Storm Damage**: Insurance restoration and damage documentation\n🏗️ **Gutters**: Installation and repair\n\nAll work managed by our licensed team with quality oversight on every project. What type of project do you have?`,
       quick: ['Roof replacement','Roof repair','Emergency leak','Storm damage']
     },
     {
@@ -94,7 +98,7 @@
     },
     {
       intents: ['storm','hurricane','wind','hail','damage','insurance','claim','adjuster','deductible'],
-      response: `Storm damage to your roof? We help at every step:\n\n1️⃣ **Free storm damage inspection**: we document everything\n2️⃣ **Work with your adjuster**: we can meet on-site\n3️⃣ **Supplement support**: we make sure you get what you're owed\n4️⃣ **Expert installation**: no shortcuts, all code-compliant\n\nInsurance claims are part of what we do every day in Tampa Bay and the Panhandle. Want to schedule a free inspection?`,
+      response: `Storm damage to your roof? Here's how we work as insurance restoration specialists:\n\n1️⃣ **Free storm damage inspection**: we document everything\n2️⃣ **Detailed written estimate**: itemized, so you can share it with your insurance company\n3️⃣ **Meet your adjuster**: we can walk through the damage and our estimate on-site\n4️⃣ **Expert installation**: no shortcuts, all code-compliant\n\nWe coordinate with licensed engineers and other trades when your repair requires it. Questions about your policy or coverage are best answered by your insurer or agent. You are responsible for your deductible, and we never waive, pay or rebate it. Want to schedule a free inspection?`,
       quick: ['Schedule inspection','Call (813) 595-7663','How long does it take?']
     },
     {
@@ -119,7 +123,7 @@
     },
     {
       intents: ['referral','refer','friend','family','bonus','earn','reward'],
-      response: `🎉 Our referral program pays **up to $1,000 per referral!**\n\n💵 **Tier 1** — Estimate completed: **$50**\n💵 **Tier 2** — Roof replacement up to $13,500: **$100**\n💵 **Tier 3** — Roof replacement up to $27,000: **$200**\n💵 **Tier 4** — Roof replacement up to $40,000: **$300**\n💵 **Tier 5** — Roof replacement $40,000 – $75,000: **$500**\n💵 **Tier 6** — Roof replacement $75,000+: **$1,000**\n\nTiers stack — if your referral completes an estimate *and* closes a job, you earn both payouts. No cap, no expiration. Visit our Referrals page to learn more!`,
+      response: `🎉 Our referral program pays **up to $1,000 per referral!**\n\n💵 **Tier 1** · Estimate completed: **$50**\n💵 **Tier 2** · Roof replacement up to $13,500: **$100**\n💵 **Tier 3** · Roof replacement up to $27,000: **$200**\n💵 **Tier 4** · Roof replacement up to $40,000: **$300**\n💵 **Tier 5** · Roof replacement $40,000 – $75,000: **$500**\n💵 **Tier 6** · Roof replacement $75,000+: **$1,000**\n\nTiers stack: if your referral completes an estimate *and* closes a job, you earn both payouts. No cap, no expiration. Retail (out-of-pocket) work only: insurance claim jobs are not eligible. Visit our Referrals page to learn more!`,
       quick: ['Go to referral page','How do I get paid?','More questions']
     },
     {
@@ -219,11 +223,15 @@
   function matchIntent(text) {
     // Padded with spaces so a keyword like ' milton ' only matches the whole word.
     const t = ' ' + text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ') + ' ';
+    let weakMatch = null;
     for (const entry of KB) {
       if (entry.unless && entry.unless.some(kw => t.includes(kw))) continue;
-      if (entry.intents.some(kw => t.includes(kw))) return entry;
+      if (entry.intents.some(kw => t.includes(kw))) {
+        if (entry.weak) { weakMatch = weakMatch || entry; continue; }
+        return entry;
+      }
     }
-    return null;
+    return weakMatch;
   }
 
   function formatMessage(text) {
