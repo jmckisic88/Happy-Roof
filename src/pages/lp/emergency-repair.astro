@@ -1,6 +1,7 @@
 ---
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import TurnstileWidget from '../../components/TurnstileWidget.astro';
+import ClaimNotice from '../../components/ClaimNotice.astro';
 
 ---
 
@@ -115,7 +116,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.75rem;color:#1A1A1A;margin-bottom:1.5rem">WHY TAMPA BAY TRUSTS HAPPY ROOF</h2>
         <div class="space-y-4">
           <div class="check"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div><strong style="font-family:'Barlow Condensed',sans-serif;font-weight:700">Fast Emergency Response</strong><p style="color:#555555;font-size:.85rem;margin-top:.15rem">We prioritize emergency calls and deploy tarps as quickly as conditions allow - often same day.</p></div></div>
-          <div class="check"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div><strong style="font-family:'Barlow Condensed',sans-serif;font-weight:700">Insurance Restoration Specialists</strong><p style="color:#555555;font-size:.85rem;margin-top:.15rem">We document the damage, meet with your adjuster on-site to explain our estimate, and coordinate with licensed engineers and other trades when your repair requires it.</p></div></div>
+          <div class="check"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div><strong style="font-family:'Barlow Condensed',sans-serif;font-weight:700">Insurance Restoration Specialists</strong><p style="color:#555555;font-size:.85rem;margin-top:.15rem">We document the damage, meet with your adjuster on-site to explain our estimate, and coordinate with other licensed trades when your repair requires it.</p></div></div>
           <div class="check"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div><strong style="font-family:'Barlow Condensed',sans-serif;font-weight:700">Licensed &amp; Insured - FL #CCC1337380</strong><p style="color:#555555;font-size:.85rem;margin-top:.15rem">Full licensing, general liability, and workers' comp. Not a storm chaser.</p></div></div>
           <div class="check"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div><strong style="font-family:'Barlow Condensed',sans-serif;font-weight:700">Up to 15-Year Workmanship Warranty</strong><p style="color:#555555;font-size:.85rem;margin-top:.15rem">Every repair backed in writing. We stand behind our work.</p></div></div>
         </div>
@@ -165,6 +166,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(2.5rem,6vw,4.5rem)" />
 
 <!-- STICKY MOBILE CTA -->
 

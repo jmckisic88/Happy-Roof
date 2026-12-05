@@ -1,0 +1,80 @@
+---
+/**
+ * Florida claim notice, s. 489.147(1)(a), Florida Statutes.
+ *
+ * Any page, chat reply or post that encourages someone to contact us (or a
+ * public adjuster) about a roof-damage insurance claim, wind or hail alike,
+ * must state these three sentences in a font of at least 12pt (16px) AND at
+ * least half the largest font used in that communication. We read "the
+ * communication" as the whole page, so `max` is the page's largest font-size
+ * expression (usually its H1 clamp) and the sentences render at half of it
+ * plus 1px, never below 16px. The wording is the statute's: keep it verbatim.
+ *
+ * If a page's headline sizes change, update its `max` and re-run the notice
+ * font audit (every notice >= 16px and >= half the page's largest font, at
+ * widths from 320px to 2560px).
+ */
+interface Props {
+  /** The page's largest font-size as a CSS expression, e.g. "clamp(3rem,6vw,5rem)". */
+  max: string;
+  /** "band": full-width section between sections. "inline": box inside an article column. */
+  variant?: 'band' | 'inline';
+}
+
+const { max, variant = 'band' } = Astro.props;
+
+// Half the page's largest font plus 1px (rounding headroom), never under 16px.
+const size = `max(16px, calc(${max} * 0.5 + 1px))`;
+
+// Same three sentences as the chat widget's notice in public/chat.js.
+const FL_CLAIM_NOTICE = [
+  'The consumer is responsible for payment of any insurance deductible.',
+  'It is insurance fraud punishable as a felony of the third degree for a contractor to knowingly or willfully, and with intent to injure, defraud, or deceive, pay, waive, or rebate all or part of an insurance deductible applicable to payment to the contractor for repairs to a property covered by a property insurance policy.',
+  'It is insurance fraud punishable as a felony of the third degree to intentionally file an insurance claim containing any false, incomplete, or misleading information.',
+];
+
+const eyebrow = "margin:0 0 .9rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.95rem;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:#7A5600";
+const list = `margin:0;padding:0 0 0 1.35em;list-style:decimal;font-family:'Nunito',sans-serif;font-weight:500;font-size:${size};line-height:1.32;color:#1A1A1A;max-width:34em`;
+const item = `font-size:${size};line-height:1.32;margin:0 0 .55em;padding-left:.15em;color:#1A1A1A`;
+const cite = "margin:.35rem 0 0;font-family:'Nunito',sans-serif;font-size:.8rem;line-height:1.5;color:#6B6257";
+---
+{variant === 'band' ? (
+  <section class="claim-notice claim-notice--band" aria-label="Florida insurance notice">
+    <div class="max-w-7xl mx-auto px-5 claim-notice__pad">
+      <p style={eyebrow}>Florida law requires us to tell you</p>
+      <ol style={list}>
+        {FL_CLAIM_NOTICE.map((t) => <li style={item}>{t}</li>)}
+      </ol>
+      <p style={cite}>Section 489.147(1)(a), Florida Statutes</p>
+    </div>
+  </section>
+) : (
+  <aside class="claim-notice claim-notice--inline" aria-label="Florida insurance notice">
+    <p style={eyebrow}>Florida law requires us to tell you</p>
+    <ol style={list}>
+      {FL_CLAIM_NOTICE.map((t) => <li style={item}>{t}</li>)}
+    </ol>
+    <p style={cite}>Section 489.147(1)(a), Florida Statutes</p>
+  </aside>
+)}
+
+<style>
+  .claim-notice--band {
+    background: #FFF8E6;
+    border-top: 1px solid #F0DFB0;
+    border-bottom: 1px solid #F0DFB0;
+  }
+  .claim-notice__pad { padding-top: 3.5rem; padding-bottom: 3.25rem; }
+  .claim-notice--inline {
+    margin: 2.25rem 0;
+    padding: 1.5rem 1.5rem 1.25rem;
+    background: #FFF8E6;
+    border: 1px solid #F0DFB0;
+    border-radius: 14px;
+  }
+  .claim-notice li::marker { color: #B07D00; font-weight: 800; }
+  @media (max-width: 640px) {
+    .claim-notice__pad { padding-top: 2.5rem; padding-bottom: 2.25rem; }
+    .claim-notice--inline { padding: 1.25rem 1.1rem 1rem; }
+  }
+</style>

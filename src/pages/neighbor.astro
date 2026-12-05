@@ -25,7 +25,7 @@ const schema = `{
     {
       "@type": "Offer",
       "name": "Neighborhood Discount — $500 Per $10,000",
-      "description": "Exclusive neighborhood offer for Tampa Bay homeowners who scanned a Happy Roof yard sign. $500 off for every $10,000 of contract value, up to $2,000 total. Minimum $5,000 project. One per household. Must schedule within 30 days.",
+      "description": "Exclusive neighborhood offer for Tampa Bay homeowners who scanned a Happy Roof yard sign. $500 off for every $10,000 of contract value, up to $2,000 total. Minimum $5,000 project. One per household. Must schedule within 30 days. The discount comes off a signed contract and is not valid on work paid by insurance; on insurance claim jobs it is figured only on upgrades you choose and pay for beyond the claim, and it never reduces your deductible.",
       "url": "https://happyroof.com/neighbor",
       "priceCurrency": "USD",
       "discount": "$500 per $10,000 (max $2,000)",
@@ -159,8 +159,8 @@ const schema = `{
 
       <!-- Success message -->
       <div id="neighbor-success" style="display:none;background:rgba(59,159,217,.06);border:1px solid rgba(59,159,217,.2);border-radius:10px;padding:1rem;margin-bottom:1rem;text-align:center">
-        <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#1A1A1A;margin-bottom:.25rem">You're in! Neighborhood discount reserved.</p>
-        <p style="color:#555555;font-size:.88rem">We'll reach out within 1 business day to schedule your free estimate. Book within 30 days to lock it in.</p>
+        <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#1A1A1A;margin-bottom:.25rem">You're in! Neighborhood offer saved.</p>
+        <p style="color:#555555;font-size:.88rem">We'll reach out within 1 business day to schedule your free estimate. Your discount comes off a signed contract.</p>
       </div>
 
       <!-- SMS Consent (Twilio mixed-use compliance) -->
@@ -188,7 +188,7 @@ const schema = `{
 
     <!-- Fine print -->
     <div style="color:#888888;font-size:.75rem;line-height:1.6;max-width:380px;margin:0 auto">
-      <p>Schedule your free estimate within 30 days to lock in your neighborhood discount. $500 off for every $10,000 of contract value, capped at $2,000. Minimum project $5,000. One per household. Cannot be combined with other discounts. <a href="/terms" style="color:#3B9FD9;text-decoration:underline">Terms apply</a>.</p>
+      <p>Schedule within 30 days to use this offer. The discount comes off the price of a signed contract; the free estimate itself does not earn it. $500 off for every $10,000 of contract value, capped at $2,000. Minimum project $5,000. One per household. Cannot be combined with other discounts. Not valid on work paid by insurance: on an insurance claim job, the discount is figured only on the upgrades you choose and pay for beyond the claim, comes off only those upgrades, and never reduces your deductible. <a href="/terms" style="color:#3B9FD9;text-decoration:underline">Terms apply</a>.</p>
     </div>
 
     <!-- Trust signals -->

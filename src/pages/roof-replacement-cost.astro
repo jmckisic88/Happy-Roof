@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimNotice from '../components/ClaimNotice.astro';
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -299,8 +300,9 @@ const schema = `[{
         <div style="width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(59,159,217,.08);margin-bottom:1rem">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B9FD9" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;color:#1A1A1A;margin-bottom:.5rem">Heroes Discount — $500 Off</h3>
-        <p style="color:#555555;font-size:.9rem;line-height:1.65">Active military, veterans, first responders, teachers, and healthcare workers receive $500 off any roof replacement. Thank you for your service.</p>
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;color:#1A1A1A;margin-bottom:.5rem">Heroes Discount: $500 Off</h3>
+        <p style="color:#555555;font-size:.9rem;line-height:1.65">Active military, veterans, first responders, teachers, and healthcare workers receive $500 off a roof replacement. Thank you for your service.</p>
+        <p style="color:#777777;font-size:.8rem;line-height:1.55;margin-top:.5rem">The discount applies to a signed contract and is not valid on work paid by insurance. On an insurance claim job, it applies only to upgrades you choose and pay for beyond the claim, and it never reduces your deductible.</p>
         <a href="/contact" style="display:inline-block;margin-top:.75rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;color:#3B9FD9;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">Claim Discount →</a>
       </div>
 
@@ -332,6 +334,9 @@ const schema = `[{
     </div>
   </div>
 </section>
+
+<!-- FLORIDA CLAIM NOTICE (s. 489.147) -->
+<ClaimNotice max="clamp(3rem,6vw,5rem)" />
 
 <!-- CTA -->
 <section class="py-16" style="background:#F7F7F7">

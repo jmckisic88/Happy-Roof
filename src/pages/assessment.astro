@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimNotice from '../components/ClaimNotice.astro';
 // TurnstileWidget import removed — the only form that used it (the visualizer
 // post-generation lead form) is gone; lead capture now happens upfront in JS.
 
@@ -243,6 +244,10 @@ const schema = `{
 <section id="results-section" style="display:none;background:#F7F7F7;padding:4rem 0">
   <div class="max-w-2xl mx-auto px-5">
     <div id="result-container"></div>
+    <!-- Florida claim notice (s. 489.147): shown only with the storm/insurance result. -->
+    <div id="assess-claim-notice" hidden>
+      <ClaimNotice variant="inline" max="clamp(2.5rem,6vw,4.5rem)" />
+    </div>
 
     <!-- CTA after results -->
     <div style="text-align:center;margin-top:2rem">
@@ -526,7 +531,10 @@ var RESULT_VARIANTS = {
   'maintain': { title: 'INSPECTION RECOMMENDED', color: '#3B9FD9', icon: '🔍', cls: 'result-maintain', desc: "Your roof appears to be in decent shape, but a professional inspection can catch issues that aren't visible from the ground. A small repair now can prevent a costly replacement later.", tip: "Annual inspections are the best way to extend your roof's lifespan. Most homeowners in Tampa Bay should inspect after every major storm." },
   'good': { title: 'YOUR ROOF IS GOOD. NOW IS THE TIME TO LOCK IT IN.', color: '#8B6914', icon: '🛡️', cls: 'result-gonano', desc: 'Your answers tell us your roof is in strong shape today. That is exactly the window where GoNano NuRoof is at its most powerful. A Structural Roof Rejuvenation treatment applied now locks in the current condition of your roof, earns you the longest warranty tier we offer, and typically pushes the replacement conversation out 10 to 15 years. Protecting a healthy roof always costs less than fixing one that failed.', tip: 'Free GoNano consultation. We walk the roof with you, show you the warranty options side by side, and give you honest numbers. No obligation, no pressure.' },
 
-  'insurance-replace': { title: 'FULL REPLACEMENT RECOMMENDED', color: '#dc2626', icon: '🛡️', cls: 'result-urgent', desc: 'Storm damage and insurance-driven replacements are not a fit for a rejuvenation treatment. A full replacement resets your warranty, restores insurability, and gives us the documentation your carrier will ask for.', tip: 'Bring us your carrier letter and photos. As insurance restoration specialists, we inspect the roof, document the damage, and write a detailed estimate you can share with your insurance company. We coordinate with licensed engineers and other trades when your repair requires it.' },
+  'insurance-replace': { title: 'FULL REPLACEMENT RECOMMENDED', color: '#dc2626', icon: '🛡️', cls: 'result-urgent', notice: true, desc: 'Storm damage is not a fit for a rejuvenation treatment. A full replacement resets your warranty and gives you a new roof system built to current code.', tip: 'Bring us any photos of the damage. As insurance restoration specialists, we inspect the roof, document the damage, and write a detailed estimate you can share with your insurance company. We coordinate with other licensed trades when your repair requires it.' },
+  // Insurer asking for a newer roof, or a premium goal, with no damage reported:
+  // a replacement estimate, not a damage claim (so no claim language, no notice).
+  'insurer-replace': { title: 'FULL REPLACEMENT RECOMMENDED', color: '#dc2626', icon: '🛡️', cls: 'result-urgent', desc: 'When your insurer is asking for a newer roof, or you want lower premiums, a rejuvenation treatment is not the right fit. A full replacement resets your warranty and gives you new-roof paperwork to share with your agent.', tip: 'Bring us the letter from your insurer. We inspect the roof and give you a written replacement estimate. Questions about your policy or premiums are best answered by your insurer or agent.' },
   'structural-replace': { title: 'FULL REPLACEMENT RECOMMENDED', color: '#dc2626', icon: '⚠️', cls: 'result-urgent', desc: 'Active leaks, sagging, or daylight through the deck are structural problems that a rejuvenation treatment cannot address. The safe path is a full tear-off and new roof system so we can inspect the deck, replace any rot, and start the warranty clock over.', tip: 'Move fast. Every rain event compounds interior damage and drywall, insulation, and framing repairs quickly outrun the cost of the roof itself.' },
 
   'gonano-fortify': { title: 'LOCK IN YOUR ROOF WITH GONANO NUROOF FORTIFY', color: '#8B6914', icon: '🌱', cls: 'result-gonano', desc: 'Your roof is still young, which means you are in the ideal window for GoNano NuRoof Fortify. It is our top-tier Structural Roof Rejuvenation treatment, and because your shingles still have their original integrity, we can apply it now and lock in the current condition of your roof for the longest warranty we offer.', tip: 'GoNano NuRoof Fortify at year 0-5 is the smartest preventative play in roofing. You get a 15-year hard warranty, you protect the roof you already paid for, and you push the replacement conversation out by a decade or more.' },
@@ -550,7 +558,8 @@ function pickRecommendation(a) {
 
   // Hard overrides apply to every material
   if (structuralFailure) return { variant: 'structural-replace' };
-  if (stormDamage || insuranceDriven) return { variant: 'insurance-replace' };
+  if (stormDamage) return { variant: 'insurance-replace' };
+  if (insuranceDriven) return { variant: 'insurer-replace' };
 
   // Non-shingle paths fall back to the legacy score tiers. GoNano NuRoof is a
   // shingle treatment, so a metal/tile/flat roof in good shape gets the
@@ -703,6 +712,9 @@ function showResults() {
   html += '<p style="color:#888;font-size:.82rem;margin-top:1rem;line-height:1.6;text-align:center">All assessments are subject to an inspection.</p>';
 
   document.getElementById('result-container').innerHTML = html;
+  // Storm/insurance results invite a claim conversation, so Florida's
+  // s. 489.147 notice shows with them (see ClaimNotice.astro).
+  document.getElementById('assess-claim-notice').hidden = !result.notice;
   document.getElementById('quiz').style.display = 'none';
   document.getElementById('results-section').style.display = 'block';
   document.getElementById('progress-fill').style.width = '100%';

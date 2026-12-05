@@ -183,6 +183,13 @@ const {
             status.style.color = '#16a34a';
             status.style.display = 'block';
             msg.textContent = promo.description;
+            // Offer terms (e.g. not valid on work paid by insurance) under the code.
+            if (promo.terms) {
+              var terms = document.createElement('span');
+              terms.style.cssText = 'display:block;margin-top:.2rem;color:#555555;font-size:.72rem;line-height:1.45';
+              terms.textContent = promo.terms;
+              msg.appendChild(terms);
+            }
             msg.style.color = '#16a34a';
             msg.style.display = 'block';
             input.style.borderColor = '#16a34a';
