@@ -12,7 +12,9 @@
     { "source": "/blog/how-to-find-and-fix-a-roof-leak-in-summer", "destination": "/blog/emergency-roof-repair-what-to-do", "permanent": true },
     { "source": "/blog/energy-efficient-roofing-options-florida", "destination": "/blog/how-heat-affects-roofs-florida", "permanent": true },
     { "source": "/foundation", "destination": "/every-shingle-heart", "permanent": true },
-    { "source": "/foundation/", "destination": "/every-shingle-heart", "permanent": true }
+    { "source": "/foundation/", "destination": "/every-shingle-heart", "permanent": true },
+    { "source": "/cruise", "destination": "/contact", "permanent": false },
+    { "source": "/cruise/", "destination": "/contact", "permanent": false }
   ],
   "crons": [
     { "path": "/api/cron-referral-report", "schedule": "0 12 * * 0" },
