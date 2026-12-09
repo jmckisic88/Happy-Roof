@@ -12,6 +12,6 @@
   "CRUISE26": {
     "description": "Free Royal Caribbean Cruise OR up to $2,500 off your roof replacement",
     "terms": "Applies to a signed contract. Not valid on work paid by insurance; on an insurance claim job, the cruise is not available, and a cash discount is figured only on upgrades you choose and pay for beyond the claim. Never reduces your deductible.",
-    "active": true
+    "active": false
   }
 }

@@ -50,18 +50,26 @@ const schema = `[{
   schema={schema}
 >
 
-<!-- HERO START -->
-<section class="hero">
-  <div class="container">
-    <h1>The Importance of Roof Ventilation in Tampa Bay: Keeping Your Home Cool and Dry</h1>
-    <p class="meta">Education | September 23, 2026 | By Happy Roof Team</p>
+<!-- HERO -->
+<section class="pt-32 pb-20 relative overflow-hidden" style="background:#F5F5F5;border-bottom:1px solid #E5E5E5">
+  <div class="hero-photo-bg" style="background-image:url('/Brand%20Assets/Photos/architectural-shingle-roof-tampa-bay.jpg')"></div>
+  <div class="hero-photo-overlay"></div>
+  <div class="relative z-10 max-w-4xl mx-auto px-5">
+    <a href="/blog" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;color:#3B9FD9;text-decoration:none;letter-spacing:.08em;text-transform:uppercase">&larr; Back to Blog</a>
+    <div style="margin-top:1.5rem;margin-bottom:1rem">
+      <span class="blog-tag" style="background:rgba(230,168,23,.1);color:#E6A817">Education</span>
+      <span style="color:#888888;font-size:.85rem;margin-left:.75rem">September 23, 2026</span>
+      <span style="color:#888888;font-size:.85rem;margin-left:.75rem">By Happy Roof Team</span>
+    </div>
+    <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4rem);line-height:.95;color:#1A1A1A;letter-spacing:-.01em">
+      THE IMPORTANCE OF ROOF VENTILATION IN TAMPA BAY: KEEPING YOUR HOME COOL AND DRY
+    </h1>
   </div>
 </section>
-<!-- HERO END -->
 
-<!-- ARTICLE START -->
-<section class="article">
-  <div class="container">
+<!-- ARTICLE -->
+<article class="py-16">
+  <div class="max-w-3xl mx-auto px-5 blog-content">
 
     <p>Tampa Bay homeowners know that our weather can feel like a rollercoaster ride with its high heat, humidity, and stormy months. With such varying conditions, it's essential to ensure your roof is properly ventilated. This not only keeps your home cool and comfortable but also dry and energy-efficient. So, why the fuss about ventilation? Let's break it down.</p>
 
@@ -111,38 +119,58 @@ const schema = `[{
     <p>Proper maintenance saves you from expensive repairs and maintains your home's comfort and efficiency. Explore our <a href="/roof-maintenance">roof maintenance</a> services for more guidance.</p>
 
   </div>
-</section>
-<!-- ARTICLE END -->
+</article>
 
-<!-- FAQ START -->
-<section class="faq">
-  <div class="container">
-    <h2>Frequently Asked Questions</h2>
-    <ul>
-      <li>
-        <h3>What types of roof ventilation are recommended in Tampa Bay?</h3>
-        <p>In Tampa Bay, ridge vents, soffit vents, and solar attic fans are commonly recommended roof ventilation systems. These options provide effective airflow in our warm and humid climate and work well with various roof types, including those covered with products from Owens Corning, GAF, and Gulf Coast Supply, and especially those with tile like the ones from Verea.</p>
-      </li>
-      <li>
-        <h3>How does roof ventilation impact energy efficiency?</h3>
-        <p>Proper roof ventilation significantly impacts energy efficiency by reducing cooling costs. It allows hot air to escape and cooler air to circulate, which can lessen the load on air conditioning systems, keeping your home comfortable and your energy bills from skyrocketing.</p>
-      </li>
-      <li>
-        <h3>Can improper roof ventilation lead to mold issues?</h3>
-        <p>Yes, poor roof ventilation can create an environment conducive to mold growth by trapping moisture in your attic space. This can lead to mold issues that not only affect the structural integrity of your home but also the health of its occupants.</p>
-      </li>
-    </ul>
+<!-- FAQ -->
+<section class="py-16" style="background:#F7F7F7;border-top:1px solid #E0E0E0">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="text-center mb-10">
+      <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#3B9FD9;margin:0 0 .35rem">Common Questions</p>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.75rem,3.25vw,2.5rem);line-height:1;color:#1A1A1A;letter-spacing:-.01em;margin:0">FREQUENTLY ASKED QUESTIONS</h2>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');this.nextElementSibling.classList.toggle('open')">
+        What types of roof ventilation are recommended in Tampa Bay?
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">In Tampa Bay, ridge vents, soffit vents, and solar attic fans are commonly recommended roof ventilation systems. These options provide effective airflow in our warm and humid climate and work well with various roof types, including those covered with products from Owens Corning, GAF, and Gulf Coast Supply, and especially those with tile like the ones from Verea.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');this.nextElementSibling.classList.toggle('open')">
+        How does roof ventilation impact energy efficiency?
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Proper roof ventilation significantly impacts energy efficiency by reducing cooling costs. It allows hot air to escape and cooler air to circulate, which can lessen the load on air conditioning systems, keeping your home comfortable and your energy bills from skyrocketing.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');this.nextElementSibling.classList.toggle('open')">
+        Can improper roof ventilation lead to mold issues?
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Yes, poor roof ventilation can create an environment conducive to mold growth by trapping moisture in your attic space. This can lead to mold issues that not only affect the structural integrity of your home but also the health of its occupants.</div>
+      </div>
+    </div>
   </div>
 </section>
-<!-- FAQ END -->
 
-<!-- CTA START -->
-<section class="cta">
-  <div class="container">
-    <p>Need expert advice on your roof's ventilation or suspect any issues? <a href="/contact">Get in touch</a> with us at Happy Roof. Our experienced team is ready to help with all your roofing needs, whether it's an inspection, repair, or installation.</p>
-    <p>Call us today at <strong>(813) 595-7663</strong> or visit our <a href="/contact">contact page</a> to schedule a consultation.</p>
+<!-- CTA -->
+<section class="cta-grad relative overflow-hidden py-20">
+  <div class="relative z-10 max-w-3xl mx-auto px-5 text-center">
+    <h2 class="font-display font-black tracking-tightest mb-4" style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.92;letter-spacing:-.01em">
+      NEED EXPERT ADVICE ON YOUR ROOF'S VENTILATION OR SUSPECT ANY ISSUES<span style="color:#F0C040">?</span>
+    </h2>
+    <p style="color:rgba(255,248,240,.85);font-size:1rem;line-height:1.75;margin-bottom:1rem"><a href="/contact" style="color:#F0C040;text-decoration:underline;text-underline-offset:2px">Get in touch</a> with us at Happy Roof. Our experienced team is ready to help with all your roofing needs, whether it's an inspection, repair, or installation.</p>
+    <p style="color:rgba(255,248,240,.85);font-size:1rem;line-height:1.75;margin-bottom:2rem">Call us today at <strong>(813) 595-7663</strong> or visit our <a href="/contact" style="color:#F0C040;text-decoration:underline;text-underline-offset:2px">contact page</a> to schedule a consultation.</p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="/contact" class="btn-t" style="font-size:1.15rem;padding:1rem 2.5rem">Book My Free Inspection <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a href="tel:8135957663" class="btn-o call-tracking-number" style="font-size:1.05rem;padding:1rem 2.5rem">Call (813) 595-7663</a>
+    </div>
   </div>
 </section>
-<!-- CTA END -->
 
 </BaseLayout>
