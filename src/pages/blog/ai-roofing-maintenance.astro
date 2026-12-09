@@ -19,7 +19,7 @@ const schema = `[{
         "name": "How does AI improve roof inspections?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "AI improves roof inspections in three ways: drone-captured imagery is analyzed by computer-vision models that detect granule loss, lifted shingles, hail bruising, and flashing damage in seconds; satellite-based measurement tools generate accurate roof area, pitch, and material breakdowns without anyone climbing a ladder; and predictive models combine roof age, material type, and local weather history to estimate remaining service life. The result is faster, more consistent inspections and earlier detection of issues the human eye can miss from the ground."
+          "text": "AI improves roof inspections in three ways: drone-captured imagery is analyzed by computer-vision models that detect granule loss, lifted shingles, hail impact marks, and flashing damage in seconds; satellite-based measurement tools generate accurate roof area, pitch, and material breakdowns without anyone climbing a ladder; and predictive models combine roof age, material type, and local weather history to estimate remaining service life. The result is faster, more consistent inspections and earlier detection of issues the human eye can miss from the ground."
         }
       },
       {
@@ -27,7 +27,7 @@ const schema = `[{
         "name": "Are drone roof inspections more accurate than manual inspections?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Drone inspections paired with AI image analysis are generally more thorough than walking the roof, especially on steep-pitch, tile, or storm-damaged roofs where access is unsafe. Drones capture every square foot at high resolution, the imagery is timestamped and stored for homeowners and insurance carriers, and AI flags anomalies that a contractor reviews before issuing the report. For complex insurance claims, the combined drone-plus-human approach typically produces more defensible documentation than visual-only inspections."
+          "text": "Drone inspections paired with AI image analysis can be more thorough than walking the roof, especially on steep-pitch, tile, or storm-damaged roofs where access is unsafe. Drones capture every square foot at high resolution, the imagery is timestamped and stored for homeowners and insurance carriers, and AI flags anomalies that a contractor reviews before issuing the report. For complex insurance claims, the combined drone-plus-human approach typically produces clearer documentation than visual-only inspections."
         }
       },
       {
@@ -71,7 +71,7 @@ const schema = `[{
 <!-- ARTICLE -->
 <article class="py-16">
   <div class="max-w-3xl mx-auto px-5 blog-content">
-  <p>If you booked a roof inspection a decade ago, you got a contractor with a ladder, a notepad, and an honest guess. In 2026, that same inspection often starts with a drone, ends with a computer-vision report, and includes a predictive estimate of how many storm seasons your roof has left. AI hasn't replaced the contractor. It's quietly changed almost everything around the contractor. Here's what's actually shipped, what it means for Tampa Bay homeowners, and how we use these tools at Happy Roof.</p>
+  <p>If you booked a roof inspection a decade ago, you got a contractor with a ladder, a notepad, and an honest guess. In 2026, that same inspection often starts with a drone, ends with a computer-vision report, and includes a predictive estimate of how many storm seasons your roof has left. AI hasn't replaced the contractor. It's quietly changed almost everything around the contractor. Here's what's actually shipped, what it means for Tampa Bay homeowners, and which of these tools we use at Happy Roof.</p>
 
   <h2>Drone Inspections + Computer Vision</h2>
   <p>The biggest visible change is the drone. Commercial inspection drones now capture every square foot of a roof in 4K, autonomously following a flight plan that maps the surface in 5–10 minutes. The real upgrade isn't the drone itself. It's what happens to the imagery afterward.</p>
@@ -80,10 +80,10 @@ const schema = `[{
 
   <h2>Predictive Analytics: How Long Does Your Roof Actually Have?</h2>
   <p>Traditional roof life estimates rely on the contractor's gut and the material's nominal lifespan ("architectural shingles last 25 years"). Predictive models do something more useful: they combine your roof's age, material, pitch, orientation, and the specific weather it's been exposed to (wind events, UV hours, hail frequency, temperature swings) and produce a probabilistic estimate of remaining service life.</p>
-  <p>That matters because nominal lifespans assume average conditions, and Florida isn't average. A 15-year-old shingle roof that's been through two hurricanes and a hail event has a very different actual lifespan than the same roof in coastal Carolina. Predictive models surface that difference. For homeowners, the practical use is timing: knowing whether you should budget for a replacement in 2 years or 7 years changes financial planning meaningfully.</p>
+  <p>That matters because nominal lifespans assume average conditions, and Florida isn't average. A 15-year-old shingle roof that's been through two hurricanes and a hail event has a very different actual lifespan than the same roof in a milder climate. Predictive models surface that difference. For homeowners, the practical use is timing: knowing whether you should budget for a replacement in 2 years or 7 years changes financial planning meaningfully.</p>
 
   <h2>Satellite Measurement and AI-Assisted Estimates</h2>
-  <p>Before a contractor even visits, AI-powered measurement tools (EagleView, Hover, and similar platforms) can pull recent aerial or satellite imagery of your home and generate a precise roof report: square footage, pitch, facets, ridges, valleys, hips, and material identification. What used to take a contractor 30 minutes on a ladder with a tape measure now takes about 30 seconds.</p>
+  <p>Before a contractor even visits, AI-powered measurement tools (EagleView and similar platforms) can pull recent aerial or satellite imagery of your home and generate a precise roof report: square footage, pitch, facets, ridges, valleys, hips, and material identification. What used to take a contractor 30 minutes on a ladder with a tape measure now happens without anyone climbing the roof.</p>
   <p>For you, that means:</p>
   <ul>
     <li><strong>Faster quotes.</strong> A reputable contractor can have a complete material list and estimate to you within a day, not a week.</li>
@@ -98,7 +98,7 @@ const schema = `[{
     <li><strong>Adjuster meetings.</strong> Insurance adjusters work from documentation and the scope of work, not from AI reports alone. The contractor who can stand on the roof with the adjuster and walk through the damage is still hard to replace.</li>
     <li><strong>Workmanship.</strong> Installing the roof correctly (proper nail patterns, flashing details, ventilation balance, drip edge) is craft. No model installs a roof.</li>
   </ul>
-  <p>The contractors who adopt these tools early tend to deliver faster, more accurate, better-documented estimates. The ones who lean on the tools to replace experience rather than augment it tend to miss things. We use drone imagery, AI-flagged inspection reports, and satellite measurement on every job at Happy Roof, and a licensed roofer reviews every report before it goes to you.</p>
+  <p>The contractors who adopt these tools early tend to deliver faster, more accurate, better-documented estimates. The ones who lean on the tools to replace experience rather than augment it tend to miss things. We use drone imagery and satellite measurement at Happy Roof, and our team reviews every report before it goes to you.</p>
 
   <ClaimNotice variant="inline" max="clamp(2.5rem,5vw,4.5rem)" />
 
@@ -126,7 +126,7 @@ const schema = `[{
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="faq-answer">
-        <div class="faq-answer-inner">AI improves roof inspections in three ways: drone-captured imagery is analyzed by computer-vision models that detect granule loss, lifted shingles, hail bruising, and flashing damage in seconds; satellite-based measurement tools generate accurate roof area, pitch, and material breakdowns without anyone climbing a ladder; and predictive models combine roof age, material type, and local weather history to estimate remaining service life. The result is faster, more consistent inspections and earlier detection of issues the human eye can miss from the ground.</div>
+        <div class="faq-answer-inner">AI improves roof inspections in three ways: drone-captured imagery is analyzed by computer-vision models that detect granule loss, lifted shingles, hail impact marks, and flashing damage in seconds; satellite-based measurement tools generate accurate roof area, pitch, and material breakdowns without anyone climbing a ladder; and predictive models combine roof age, material type, and local weather history to estimate remaining service life. The result is faster, more consistent inspections and earlier detection of issues the human eye can miss from the ground.</div>
       </div>
     </div>
     <div class="faq-item">
@@ -135,7 +135,7 @@ const schema = `[{
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="faq-answer">
-        <div class="faq-answer-inner">Drone inspections paired with AI image analysis are generally more thorough than walking the roof, especially on steep-pitch, tile, or storm-damaged roofs where access is unsafe. Drones capture every square foot at high resolution, the imagery is timestamped and stored for homeowners and insurance carriers, and AI flags anomalies that a contractor reviews before issuing the report. For complex insurance claims, the combined drone-plus-human approach typically produces more defensible documentation than visual-only inspections.</div>
+        <div class="faq-answer-inner">Drone inspections paired with AI image analysis can be more thorough than walking the roof, especially on steep-pitch, tile, or storm-damaged roofs where access is unsafe. Drones capture every square foot at high resolution, the imagery is timestamped and stored for homeowners and insurance carriers, and AI flags anomalies that a contractor reviews before issuing the report. For complex insurance claims, the combined drone-plus-human approach typically produces clearer documentation than visual-only inspections.</div>
       </div>
     </div>
     <div class="faq-item">
@@ -182,9 +182,9 @@ const schema = `[{
 <section class="cta-grad relative overflow-hidden py-20">
   <div class="relative z-10 max-w-3xl mx-auto px-5 text-center">
     <h2 class="font-display font-black tracking-tightest mb-4" style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.92;letter-spacing:-.01em">
-      CURIOUS WHAT AN AI-ASSISTED ROOF INSPECTION LOOKS LIKE IN PRACTICE<span style="color:#F0C040">?</span>
+      CURIOUS WHAT A MODERN ROOF INSPECTION LOOKS LIKE IN PRACTICE<span style="color:#F0C040">?</span>
     </h2>
-    <p style="color:rgba(255,248,240,.85);font-size:1rem;line-height:1.75;margin-bottom:2rem">Happy Roof uses drone imagery, computer-vision damage reports, and satellite-based measurement on every estimate, reviewed by a licensed roofer before it reaches you. Call us at (813) 595-7663 or <a href="/contact" style="color:#F0C040;text-decoration:underline;text-underline-offset:2px">contact us online</a> for a free inspection.</p>
+    <p style="color:rgba(255,248,240,.85);font-size:1rem;line-height:1.75;margin-bottom:2rem">Happy Roof uses drone imagery and satellite-based measurement, reviewed by our team before it reaches you. Call us at (813) 595-7663 or <a href="/contact" style="color:#F0C040;text-decoration:underline;text-underline-offset:2px">contact us online</a> for a free inspection.</p>
     <div class="flex flex-wrap gap-3 justify-center">
       <a href="/contact" class="btn-t" style="font-size:1.15rem;padding:1rem 2.5rem">Book My Free Inspection <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a href="tel:8135957663" class="btn-o call-tracking-number" style="font-size:1.05rem;padding:1rem 2.5rem">Call (813) 595-7663</a>
