@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGoogleReviews } from '../data/google-reviews';
 import TurnstileWidget from '../components/TurnstileWidget.astro';
 
+const googleReviews = await getGoogleReviews(); /* live Google rating + count, see src/data/google-reviews.ts */
 const schema = `[{
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "RoofingContractor"],
@@ -79,8 +81,8 @@ const schema = `[{
     "hasCredential": "Florida Roofing Contractor License #CCC1337380",
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "6",
+      "ratingValue": "${googleReviews.ratingText}",
+      "reviewCount": "${googleReviews.reviewCount}",
       "bestRating": "5",
       "worstRating": "1"
     }

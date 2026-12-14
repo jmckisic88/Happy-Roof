@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGoogleReviews } from '../data/google-reviews';
 import { OFFICES, pensacolaOfficeSchema } from '../data/offices';
 
+const googleReviews = await getGoogleReviews(); /* live Google rating + count, see src/data/google-reviews.ts */
 const schema = `{
   "@context": "https://schema.org",
   "@graph": [
@@ -88,8 +90,8 @@ const schema = `{
     ],
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "6",
+      "ratingValue": "${googleReviews.ratingText}",
+      "reviewCount": "${googleReviews.reviewCount}",
       "bestRating": "5",
       "worstRating": "1"
     }

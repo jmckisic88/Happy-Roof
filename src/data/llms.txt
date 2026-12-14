@@ -37,7 +37,7 @@ Florida law (s. 489.147(1)(a), Florida Statutes) requires us to state:
 - Fully Insured and Bonded
 - Owens Corning Installer
 - Up to 15-Year Workmanship Warranty
-- 5.0 Star Google Rating (5 verified reviews)
+- {{GOOGLE_RATING}} Star Google Rating ({{GOOGLE_REVIEW_COUNT}} verified reviews)
 - Serving Tampa Bay since July 2025
 - 30+ years combined team roofing experience
 
