@@ -3,7 +3,7 @@
 //
 // Also update by hand when an address changes (they can't import this file):
 //   - public/chat.js (location + contact answers, and the zip check)
-//   - public/llms.txt
+//   - src/data/llms.txt (served as /llms.txt)
 //   - the FAQ answer "What areas does Happy Roof serve?" on /faq
 // The Oldsmar address is also written into the LocalBusiness JSON-LD on most
 // city and service pages; those describe the Tampa Bay office.

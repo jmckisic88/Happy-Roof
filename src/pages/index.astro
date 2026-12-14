@@ -3,39 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TurnstileWidget from '../components/TurnstileWidget.astro';
 import { pensacolaOfficeSchema } from '../data/offices';
 import ClaimNotice from '../components/ClaimNotice.astro';
+import { getGoogleReviews } from '../data/google-reviews';
 
-/* ── Live Google reviews (build-time fetch from /api/reviews) ──
-   Source: api/cron-reviews.js runs daily at 11:00 UTC, caches Google
-   Places API data to Vercel Blob. api/reviews.js serves the cached
-   payload. We fetch at build so reviews are statically rendered (good
-   for SEO) and refresh on every site rebuild. */
-const FALLBACK_REVIEWS = [
-  { author: 'Charlie Gaither', rating: 5, text: 'Awesome company..easy to work with, fast response and quality work...highly recommend', date: '2026-06-05T01:47:16Z', photoUri: null },
-  { author: 'Phil Joseph',     rating: 5, text: 'Great experience all around. The team went above and beyond to cover every detail. Highly recommend.', date: '2026-06-04T20:03:29Z', photoUri: null },
-  { author: 'Chase Hild',      rating: 5, text: '⭐⭐⭐⭐⭐ 5/5 — I Would Let these men Roof My Soul, best people , best quality', date: '2026-06-01T12:48:03Z', photoUri: null },
-  { author: 'Cesar',           rating: 5, text: 'Had a great experience with Happy roof. Had a very fair quote and gutter installed within a day. Glad with my choice!', date: '2026-05-29T21:25:44Z', photoUri: null },
-  { author: 'Eileen zoe',      rating: 5, text: 'I cannot recommend Happy Roof more emphatically or with more confidence. They are efficient, honest, transparent and professional. I was kept in the loop every step of the way from beginning to end, including progression pictures and updates. Their attention to detail is incredible and impressed even someone as picky as myself.', date: '2026-05-15T19:56:17Z', photoUri: null },
-];
-let reviewsRaw = FALLBACK_REVIEWS;
-let reviewCount = 13;
-let reviewRating = 5.0;
-try {
-  const r = await fetch('https://www.happyroof.com/api/reviews', {
-    headers: { 'Origin': 'https://www.happyroof.com' },
-  });
-  if (r.ok) {
-    const data = await r.json();
-    if (Array.isArray(data?.reviews) && data.reviews.length > 0) {
-      reviewsRaw = data.reviews;
-      reviewCount = data.reviewCount || reviewCount;
-      reviewRating = data.rating || reviewRating;
-    }
-  }
-} catch (e) {
-  console.warn('[index.astro] Reviews fetch failed at build:', e.message);
-}
+/* ── Live Google reviews (src/data/google-reviews.ts) ──
+   api/cron-reviews.js syncs Google daily at 11:00 UTC; the build reads that
+   copy once, so reviews are statically rendered (good for SEO) and the count
+   matches /reviews and every other page. */
+const googleReviews = await getGoogleReviews();
+const reviewCount = googleReviews.reviewCount;
+const reviewRating = googleReviews.rating;
 /* Sort newest first (Google usually returns this way, but make it explicit) */
-const reviews = [...reviewsRaw].sort((a, b) => new Date(b.date) - new Date(a.date));
+const reviews = [...googleReviews.reviews].sort((a, b) => new Date(b.date) - new Date(a.date));
 /* Avatar background color cycle to match existing visual rhythm */
 const AVATAR_COLORS = [
   { bg: 'rgba(26,26,26,.1)',     fg: '#1A1A1A' },

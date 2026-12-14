@@ -1,5 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGoogleReviews } from '../data/google-reviews';
+
+/* Live Google rating, count and reviews (src/data/google-reviews.ts). The cards
+   and the review markup below show the same reviews the browser script loads. */
+const googleReviews = await getGoogleReviews();
+const STAR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+const CARD_COLORS = ['#E6A817','#3B9FD9','#1A1A1A','#F5B800','#555555','#3B9FD9'];
+const reviewLd = JSON.stringify(googleReviews.reviews.map((r) => ({
+  "@type": "Review",
+  "author": { "@type": "Person", "name": r.author },
+  "reviewRating": { "@type": "Rating", "ratingValue": String(r.rating || 5), "bestRating": "5" },
+  ...(r.date ? { "datePublished": r.date.slice(0, 10) } : {}),
+  "reviewBody": r.text,
+  "publisher": { "@type": "Organization", "name": "Google" },
+}))).replace(/</g, '\\u003c');
 
 const schema = `[{
     "@context": "https://schema.org",
@@ -66,59 +81,12 @@ const schema = `[{
     "hasCredential": "Florida Roofing Contractor License #CCC1337380",
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "6",
+      "ratingValue": "${googleReviews.ratingText}",
+      "reviewCount": "${googleReviews.reviewCount}",
       "bestRating": "5",
       "worstRating": "1"
     },
-    "review": [
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Matthew M." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "datePublished": "2026-04-22",
-        "reviewBody": "Great attention to detail. Amazing work!",
-        "publisher": { "@type": "Organization", "name": "Google" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Kathleen P." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Happy Roof did an amazing job on our roof replacement. From the initial inspection to the final cleanup, everything was handled professionally. The crew was on time, respectful of our property, and the new roof looks fantastic. Highly recommend!",
-        "publisher": { "@type": "Organization", "name": "Google" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Evan B." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Great experience from start to finish. Nate was upfront about pricing, walked me through everything, and the crew knocked it out in two days. The 15-year warranty sealed the deal for me. Would absolutely use them again.",
-        "publisher": { "@type": "Organization", "name": "Google" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Andre L." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "datePublished": "2026-04-18",
-        "reviewBody": "Easy to work with, good communication, and they got the work done on time.",
-        "publisher": { "@type": "Organization", "name": "Google" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Richard H." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "datePublished": "2026-04-16",
-        "reviewBody": "Had a porch roof replaced, used TPO instead of rolled asphalt shingle. Looks much better. Work was completed within budget. Thanks for a job well done. Thanks to the very friendly and talented workers.",
-        "publisher": { "@type": "Organization", "name": "Google" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Andrew R." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "datePublished": "2026-04-14",
-        "reviewBody": "We had a small roof leak and couldn't get the original company to come back out no matter how many times we tried. Frustrated, we decided to call Happy Roof and we're so glad we did. They showed up quickly, took the time to actually inspect everything, and found that the issue was something minor that should have been handled properly the first time. What really stood out is they didn't try to upsell us or turn it into a big job. They fixed it on the spot and didn't even charge us because it was such a simple repair. It's rare to find a company that genuinely cares more about doing the right thing than squeezing every dollar out of a situation. If you want honest people who prioritize customers and do things right, these are the ones to call.",
-        "publisher": { "@type": "Organization", "name": "Google" }
-      }
-    ]
+    "review": ${reviewLd}
   },{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://happyroof.com/index.html"},{"@type":"ListItem","position":2,"name":"Reviews","item":"https://happyroof.com/reviews.html"}]}]`;
 ---
 
@@ -127,7 +95,7 @@ const schema = `[{
   description="Wondering what home and business owners are saying about our work? Read real Google reviews from our customers in the Tampa Bay area here."
   canonical="https://happyroof.com/reviews"
   ogTitle="Customer Reviews | Happy Roof Tampa Bay"
-  ogDescription="Read real Google reviews from Happy Roof customers. 5.0-star rating. Tampa Bay's trusted roofing contractor."
+  ogDescription={`Read real Google reviews from Happy Roof customers. ${googleReviews.ratingText}-star rating. Tampa Bay's trusted roofing contractor.`}
   schema={schema}
 >
 
@@ -161,7 +129,7 @@ const schema = `[{
   <div class="max-w-4xl mx-auto px-5">
     <div class="grid grid-cols-3 gap-6 text-center">
       <div>
-        <p style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3.5rem);color:#F5B800;line-height:1">5.0</p>
+        <p style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3.5rem);color:#F5B800;line-height:1">{googleReviews.ratingText}</p>
         <div class="flex justify-center gap-1 mt-2 mb-1">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -172,7 +140,7 @@ const schema = `[{
         <p style="color:#888888;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600">Star Rating</p>
       </div>
       <div>
-        <p id="review-count-stat" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3.5rem);color:#F5B800;line-height:1">6</p>
+        <p id="review-count-stat" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3.5rem);color:#F5B800;line-height:1">{googleReviews.reviewCount}</p>
         <p style="color:#888888;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-top:.75rem">Google Reviews</p>
       </div>
       <div>
@@ -193,162 +161,29 @@ const schema = `[{
       </h2>
     </div>
     <div id="reviews-grid" class="grid md:grid-cols-2 gap-8">
-      <!-- Dynamic reviews load here via JS. Static fallback below for SEO crawlers. -->
-      <!-- Review: Matthew M. -->
-      <div class="review-card">
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem">
-          <div style="width:48px;height:48px;border-radius:50%;background:#1A1A1A;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#E6A817">M</span>
-          </div>
-          <div>
-            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">Matthew M.</p>
-            <div style="display:flex;align-items:center;gap:.5rem">
-              <div style="display:flex;gap:2px">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <!-- Google reviews as of the last deploy (src/data/google-reviews.ts); the script at the bottom refreshes them from /api/reviews. -->
+      {googleReviews.reviews.map((r, i) => {
+        const bg = CARD_COLORS[i % CARD_COLORS.length];
+        const fg = bg === '#E6A817' || bg === '#F5B800' ? '#1A1A1A' : '#FFFFFF';
+        return (
+          <div class="review-card">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem">
+              <div style={`width:48px;height:48px;border-radius:50%;background:${bg};display:flex;align-items:center;justify-content:center;flex-shrink:0`}>
+                <span style={`font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:${fg}`}>{(r.author || 'A').charAt(0).toUpperCase()}</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">{r.author}</p>
+                <div style="display:flex;gap:2px">{Array.from({ length: r.rating || 5 }, () => <Fragment set:html={STAR} />)}</div>
               </div>
             </div>
-          </div>
-        </div>
-        <p style="color:#555555;font-size:.95rem;line-height:1.75;margin-bottom:1.2rem">"Great attention to detail. Amazing work!"</p>
-        <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.18);border-radius:100px">
-          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-          <span style="font-size:.72rem;font-weight:600;color:#4285F4;letter-spacing:.04em">Posted on Google</span>
-        </div>
-      </div>
-
-      <!-- Review 1: Kathleen P. -->
-      <div class="review-card">
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem">
-          <div style="width:48px;height:48px;border-radius:50%;background:#F5B800;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#1A1A1A">K</span>
-          </div>
-          <div>
-            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">Kathleen P.</p>
-            <div style="display:flex;align-items:center;gap:.5rem">
-              <div style="display:flex;gap:2px">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </div>
+            <p style="color:#555555;font-size:.95rem;line-height:1.75;margin-bottom:1.2rem">"{r.text}"</p>
+            <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.18);border-radius:100px">
+              <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              <span style="font-size:.72rem;font-weight:600;color:#4285F4;letter-spacing:.04em">Posted on Google</span>
             </div>
           </div>
-        </div>
-        <p style="color:#555555;font-size:.95rem;line-height:1.75;margin-bottom:1.2rem">"Happy Roof did an amazing job on our roof replacement. From the initial inspection to the final cleanup, everything was handled professionally. The crew was on time, respectful of our property, and the new roof looks fantastic. Highly recommend!"</p>
-        <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.18);border-radius:100px">
-          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-          <span style="font-size:.72rem;font-weight:600;color:#4285F4;letter-spacing:.04em">Posted on Google</span>
-        </div>
-      </div>
-
-      <!-- Review 2: Evan B. -->
-      <div class="review-card">
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem">
-          <div style="width:48px;height:48px;border-radius:50%;background:#3B9FD9;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#FFFFFF">E</span>
-          </div>
-          <div>
-            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">Evan B.</p>
-            <div style="display:flex;align-items:center;gap:.5rem">
-              <div style="display:flex;gap:2px">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p style="color:#555555;font-size:.95rem;line-height:1.75;margin-bottom:1.2rem">"Great experience from start to finish. Nate was upfront about pricing, walked me through everything, and the crew knocked it out in two days. The 15-year warranty sealed the deal for me. Would absolutely use them again."</p>
-        <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.18);border-radius:100px">
-          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-          <span style="font-size:.72rem;font-weight:600;color:#4285F4;letter-spacing:.04em">Posted on Google</span>
-        </div>
-      </div>
-
-      <!-- Review 3: Andre L. -->
-      <div class="review-card">
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem">
-          <div style="width:48px;height:48px;border-radius:50%;background:#3B9FD9;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#FFFFFF">A</span>
-          </div>
-          <div>
-            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">Andre L.</p>
-            <div style="display:flex;align-items:center;gap:.5rem">
-              <div style="display:flex;gap:2px">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p style="color:#555555;font-size:.95rem;line-height:1.75;margin-bottom:1.2rem">"Easy to work with, good communication, and they got the work done on time."</p>
-        <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.18);border-radius:100px">
-          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-          <span style="font-size:.72rem;font-weight:600;color:#4285F4;letter-spacing:.04em">Posted on Google</span>
-        </div>
-      </div>
-
-      <!-- Review 4: Richard H. -->
-      <div class="review-card">
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem">
-          <div style="width:48px;height:48px;border-radius:50%;background:#1A1A1A;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#E6A817">R</span>
-          </div>
-          <div>
-            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">Richard H.</p>
-            <div style="display:flex;align-items:center;gap:.5rem">
-              <div style="display:flex;gap:2px">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p style="color:#555555;font-size:.95rem;line-height:1.75;margin-bottom:1.2rem">"Had a porch roof replaced, used TPO instead of rolled asphalt shingle. Looks much better. Work was completed within budget. Thanks for a job well done. Thanks to the very friendly and talented workers."</p>
-        <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.18);border-radius:100px">
-          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-          <span style="font-size:.72rem;font-weight:600;color:#4285F4;letter-spacing:.04em">Posted on Google</span>
-        </div>
-      </div>
-
-      <!-- Review 4: Andrew R. -->
-      <div class="review-card">
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem">
-          <div style="width:48px;height:48px;border-radius:50%;background:#E6A817;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#1A1A1A">A</span>
-          </div>
-          <div>
-            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">Andrew R.</p>
-            <div style="display:flex;align-items:center;gap:.5rem">
-              <div style="display:flex;gap:2px">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p style="color:#555555;font-size:.95rem;line-height:1.75;margin-bottom:1.2rem">"We had a small roof leak and couldn't get the original company to come back out no matter how many times we tried. Frustrated, we decided to call Happy Roof… and we're so glad we did. They showed up quickly, took the time to actually inspect everything, and found that the issue was something minor that should have been handled properly the first time. What really stood out is they didn't try to upsell us or turn it into a big job. They fixed it on the spot and didn't even charge us because it was such a simple repair. It's rare to find a company that genuinely cares more about doing the right thing than squeezing every dollar out of a situation. You can tell they take pride in their work and stand behind it. If you want honest people who prioritize customers and do things right, these are the ones to call."</p>
-        <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.18);border-radius:100px">
-          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-          <span style="font-size:.72rem;font-weight:600;color:#4285F4;letter-spacing:.04em">Posted on Google</span>
-        </div>
-      </div>
+        );
+      })}
     </div>
   </div>
 </section>
@@ -425,7 +260,7 @@ const schema = `[{
             <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:${textColor}">${initial}</span>
           </div>
           <div>
-            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">${r.author}</p>
+            <p style="font-weight:700;font-size:.95rem;color:#1A1A1A">${(r.author || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
             <div style="display:flex;gap:2px">${stars}</div>
           </div>
         </div>
