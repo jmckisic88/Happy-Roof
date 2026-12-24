@@ -16,7 +16,8 @@ interface Props {
 }
 const { variant = 'band' } = Astro.props;
 const closures = upcomingClosures();
-const messageHref = '/contact#estimate-form';
+// The office line takes texts; during a closure texting is the way in (Josh, 2026-12-24).
+const textHref = 'sms:+18135957663';
 ---
 {closures.map((c, i) => {
   const titleId = `hn-title-${variant}-${i}`;
@@ -37,16 +38,16 @@ const messageHref = '/contact#estimate-form';
         </span>
         <div>
           <p class="hn-label">Phone calls</p>
-          <p class="hn-text">No one will be answering calls until <span class="hn-nowrap">{c.reopens}</span>.</p>
+          <p class="hn-text">No one is answering calls live until <span class="hn-nowrap">{c.reopens}</span>, but we're checking voicemail.</p>
         </div>
       </li>
     </ul>
   );
   const ctas = (
     <div class="hn-ctas">
-      <a class="hn-btn hn-btn-primary" href={messageHref}>
-        <span class="hn-msg-long">Get a free estimate</span><span class="hn-msg-short">Free estimate</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <a class="hn-btn hn-btn-primary" href={textHref}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="hn-msg-long">Text (813) 595-7663</span><span class="hn-msg-short">Text us</span>
       </a>
       <a class="hn-btn hn-btn-ghost" href="mailto:info@happyroof.com"><span class="hn-email-long">Email info@happyroof.com</span><span class="hn-email-short">Email us</span></a>
     </div>

@@ -37,11 +37,12 @@ export const CLOSURES: Closure[] = [
   },
 ];
 
-// During closures the office checks email, texts and website messages, but
-// no one answers the phone (Josh, 2026-12-24).
-export const CLOSURE_PHONE_NOTE = "We're checking email and messages throughout the break, but no one will be answering phone calls.";
+// During closures the office checks email, texts, website messages and
+// voicemail, but no one answers calls live; call buttons to the office line
+// become text buttons (Josh, 2026-12-24; see components/HolidayClosure.astro).
+export const CLOSURE_PHONE_NOTE = "We're checking email, texts and voicemail throughout the break, but no one will be answering calls live.";
 // Short form for the one-line top bar on wide screens.
-export const CLOSURE_BAR_NOTE = 'Checking email and messages, not answering calls.';
+export const CLOSURE_BAR_NOTE = 'Text or email anytime. No one is answering calls live.';
 
 export function upcomingClosures(now: number = Date.now()): Closure[] {
   return CLOSURES.filter((c) => now < Date.parse(c.endsAt));

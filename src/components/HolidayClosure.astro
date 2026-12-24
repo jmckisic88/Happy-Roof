@@ -42,6 +42,58 @@ const forClient = closures.map((c) => ({ ...c, phoneNote: CLOSURE_PHONE_NOTE }))
       window.HR_SWEEP = sweep;
       sweep();
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+
+      // While a closure shows, call links to the office line become text links
+      // (Josh, 2026-12-24): tel: to sms:, "Call" in the link's own label reads
+      // "Text", and the phone icon becomes a message icon. Page copy outside the
+      // links stays. Links added later (chat bar) are caught by the observer.
+      var OFFICE = '8135957663';
+      function showingNow() {
+        var now = Date.now();
+        for (var i = 0; i < hrClosures.length; i++) {
+          if (now >= Date.parse(hrClosures[i].showFrom) && now < Date.parse(hrClosures[i].endsAt)) return true;
+        }
+        return false;
+      }
+      function asText(sample) {
+        if (sample === sample.toUpperCase()) return 'TEXT';
+        return sample.charAt(0) === sample.charAt(0).toUpperCase() ? 'Text' : 'text';
+      }
+      function swapWords(t) {
+        return t.replace(/\bcall(\s*(or|\/|&)\s*text)\b/gi, function (m) { return asText(m.slice(0, 4)); })
+                .replace(/\bcall\b/gi, function (m) { return asText(m); });
+      }
+      function textify(a) {
+        var href = a.getAttribute('href') || '';
+        if (!/^tel:/i.test(href) || href.replace(/\D/g, '').slice(-10) !== OFFICE) return;
+        a.setAttribute('href', 'sms:+1' + OFFICE);
+        var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), node;
+        while ((node = walker.nextNode())) { if (/\bcall\b/i.test(node.nodeValue)) node.nodeValue = swapWords(node.nodeValue); }
+        ['aria-label', 'title'].forEach(function (k) { var v = a.getAttribute(k); if (v && /\bcall\b/i.test(v)) a.setAttribute(k, swapWords(v)); });
+        var paths = a.querySelectorAll('svg path');
+        for (var i = 0; i < paths.length; i++) {
+          if (/^M22 16\.92/.test(paths[i].getAttribute('d') || '')) paths[i].setAttribute('d', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z');
+        }
+      }
+      function textifyIn(root) {
+        if (!root || root.nodeType !== 1) return;
+        if (root.matches('a[href^="tel:"]')) textify(root);
+        var links = root.querySelectorAll('a[href^="tel:"]');
+        for (var i = 0; i < links.length; i++) textify(links[i]);
+      }
+      if (showingNow()) {
+        var startTexting = function () {
+          textifyIn(document.body);
+          new MutationObserver(function (records) {
+            records.forEach(function (r) {
+              if (r.type === 'attributes') textifyIn(r.target);
+              else for (var i = 0; i < r.addedNodes.length; i++) textifyIn(r.addedNodes[i]);
+            });
+          }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startTexting);
+        else startTexting();
+      }
     })();
   </script>
 )}

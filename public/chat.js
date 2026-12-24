@@ -28,6 +28,9 @@
   const HOLIDAY_FOLLOWUP = HOLIDAY
     ? `\n\nHeads up: we're closed ${HOLIDAY.datesLong} for ${HOLIDAY.occasion}. We'll still check messages, and we'll follow up by ${HOLIDAY.reopens}.`
     : '';
+  // While closed, the chat points people to text or email instead of calling
+  // (Josh, 2026-12-24). The office line takes texts; voicemail is still checked.
+  const PHONE_VERB = HOLIDAY ? 'Text' : 'Call';
 
   // GoNano questions often also contain "cost", "do you offer", "warranty",
   // "help" or "shingle", which the generic entries below would catch first.
@@ -71,7 +74,7 @@
     {
       intents: ['estimate','quote','price','cost','how much','free estimate','free inspection','ballpark','rough estimate'],
       unless: GONANO_WORDS,
-      response: `Great question! We offer **free estimates** with no obligation.\n\n📞 Call or text us at **(813) 595-7663**\n🕐 Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWant a **rough ballpark right now?** I can calculate a price range based on your roof type and home size — just know it's an estimate that needs a real inspection to confirm.\n\nOr fill out the quick estimate form on our home page and we'll get back to you within 1 business day.`,
+      response: `Great question! We offer **free estimates** with no obligation.\n\n${HOLIDAY ? '📱 Text us at' : '📞 Call or text us at'} **(813) 595-7663**\n🕐 Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWant a **rough ballpark right now?** I can calculate a price range based on your roof type and home size — just know it's an estimate that needs a real inspection to confirm.\n\nOr fill out the quick estimate form on our home page and we'll get back to you within 1 business day.`,
       quick: ['Get a rough ballpark estimate','Yes, contact me','What affects roof cost?']
     },
     {
@@ -81,8 +84,8 @@
       // reach their own answers further down.
       intents: ['pensacola','pcola','escambia','santa rosa county','gulf breeze','navarre',' milton ',' pace ','warrington','perdido','cantonment','molino','okaloosa','fort walton','destin','niceville','crestview','mary esther','emerald coast','panhandle'],
       unless: ['leak','emergency','urgent','flooding','asap','right now','storm','hurricane','damage','insurance','claim'],
-      response: `We're in the Panhandle! 🎉 Our **Pensacola office**:\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL (by appointment)\n📞 Call or text **(813) 595-7663**, Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Estimates are always free.\n\nNot sure if we cover your street? Give us a call and we'll let you know!`,
-      quick: ['Get a quote','Call us','Services offered']
+      response: `We're in the Panhandle! 🎉 Our **Pensacola office**:\n\n📍 14 W Jordan St, Suite 260G, Pensacola, FL (by appointment)\n${HOLIDAY ? '📱 Text' : '📞 Call or text'} **(813) 595-7663**, Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nWe serve Escambia, Santa Rosa, and Okaloosa counties, including Pensacola, Gulf Breeze, Navarre, Fort Walton Beach, and Destin. Estimates are always free.\n\nNot sure if we cover your street? Give us a call and we'll let you know!`,
+      quick: ['Get a quote',`${PHONE_VERB} us`,'Services offered']
     },
     {
       intents: ['service','offer','do you','what do','what can','residential','commercial','repair','replace','replacement','reroof','re-roof'],
@@ -116,23 +119,23 @@
     },
     {
       intents: ['emergency','leak','urgent','active leak','flooding','water','storm hit','night','weekend','asap','right now'],
-      response: `⚡ **Emergency roofing situation? Call us directly:**\n\n📞 **(813) 595-7663**${HOLIDAY_EMERGENCY}\n\nIn the Tampa Bay area, we offer **48-hour emergency response** for active leaks and storm damage. For after-hours emergencies, leave a voicemail with your name, address, and situation and we'll call back as soon as possible.\n\nStay safe and avoid the affected area if possible. Is there anything else I can help with?`,
+      response: `⚡ **Emergency roofing situation? ${HOLIDAY ? 'Text us:' : 'Call us directly:'}**\n\n${HOLIDAY ? '📱' : '📞'} **(813) 595-7663**${HOLIDAY_EMERGENCY}\n\nIn the Tampa Bay area, we offer **48-hour emergency response** for active leaks and storm damage. For after-hours emergencies, leave a voicemail with your name, address, and situation and we'll call back as soon as possible.\n\nStay safe and avoid the affected area if possible. Is there anything else I can help with?`,
       quick: ['Contact the team','Storm damage help','Insurance questions']
     },
     {
       intents: ['storm','hurricane','wind','hail','damage','insurance','claim','adjuster','deductible'],
       response: `Storm damage to your roof? Here's how we work as insurance restoration specialists:\n\n1️⃣ **Free storm damage inspection**: we document everything\n2️⃣ **Detailed written estimate**: itemized, so you can share it with your insurance company\n3️⃣ **Meet your adjuster**: we can walk through the damage and our estimate on-site\n4️⃣ **Expert installation**: no shortcuts, all code-compliant\n\nWe coordinate with other licensed trades when your repair requires it. Questions about your policy or coverage are best answered by your insurer or agent. You are responsible for your deductible, and we never waive, pay or rebate it. Want to schedule a free inspection?${FL_NOTICE_MARK}`,
-      quick: ['Schedule inspection','Call (813) 595-7663','How long does it take?']
+      quick: ['Schedule inspection',`${PHONE_VERB} (813) 595-7663`,'How long does it take?']
     },
     {
       intents: ['how long','timeline','days','weeks','project','schedule','how fast','turnaround'],
       response: `Timelines vary by project type:\n\n🏠 **Residential replacement**: typically 1–2 days once materials arrive\n🔧 **Repair**: in Tampa Bay, often same week, sometimes next day\n🏢 **Commercial**: 2–7 days depending on size\n📋 **Permit & ordering**: 1–2 weeks before install\n\nWe'll give you a specific timeline during your free estimate. Want to get the process started?`,
-      quick: ['Schedule estimate','Call us now','More questions']
+      quick: ['Schedule estimate',`${PHONE_VERB} us now`,'More questions']
     },
     {
       intents: ['location','where','address','oldsmar','tampa','clearwater','st pete','pinellas','hillsborough','pasco','county','serve','area'],
       response: `Happy Roof has two offices:\n\n📍 **Tampa Bay:** 141 Stevens Ave #12, Oldsmar, FL, serving Hillsborough, Pinellas, and Pasco counties\n📍 **Pensacola:** 14 W Jordan St, Suite 260G, Pensacola, FL (by appointment), serving Escambia, Santa Rosa, and Okaloosa counties\n\nIf you're not sure if we serve your area, just call us at **(813) 595-7663** and we'll let you know!\n\nAnything else I can help with?`,
-      quick: ['Get a quote','Call us','Services offered']
+      quick: ['Get a quote',`${PHONE_VERB} us`,'Services offered']
     },
     {
       intents: ['license','licensed','insured','bonded','certified','credential','ccc'],
@@ -142,7 +145,7 @@
     {
       intents: ['pay','payment','finance','financing','credit','deposit','cash','check','down payment'],
       response: `We accept multiple payment methods including check, credit card, and ACH bank transfer. Financing options may be available — ask your project manager during your estimate appointment.\n\nWe typically collect a deposit at signing and final payment upon job completion. No payment is due until you're satisfied with the work.\n\nWant to get an estimate started?`,
-      quick: ['Schedule estimate','Call (813) 595-7663','Other questions']
+      quick: ['Schedule estimate',`${PHONE_VERB} (813) 595-7663`,'Other questions']
     },
     {
       intents: ['referral','refer','friend','family','bonus','earn','reward'],
@@ -151,13 +154,13 @@
     },
     {
       intents: ['contact','phone','call','email','reach','talk','speak','human','person','office','hours'],
-      response: `Here's how to reach the Happy Roof team:\n\n📞 **Phone/Text:** (813) 595-7663\n📧 **Email:** info@happyroof.com\n🕐 **Office Hours:** Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n📍 **Tampa Bay office:** 141 Stevens Ave #12, Oldsmar, FL\n📍 **Pensacola office:** 14 W Jordan St, Suite 260G, Pensacola, FL (by appointment)\n🌐 **Web:** happyroof.com\n\nFor after-hours emergencies, leave a voicemail and we'll respond as soon as possible.`,
+      response: `Here's how to reach the Happy Roof team:\n\n${HOLIDAY ? '📱 **Text:**' : '📞 **Phone/Text:**'} (813) 595-7663\n📧 **Email:** info@happyroof.com\n🕐 **Office Hours:** Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n📍 **Tampa Bay office:** 141 Stevens Ave #12, Oldsmar, FL\n📍 **Pensacola office:** 14 W Jordan St, Suite 260G, Pensacola, FL (by appointment)\n🌐 **Web:** happyroof.com\n\nFor after-hours emergencies, leave a voicemail and we'll respond as soon as possible.`,
       quick: ['Request live operator','Send message summary','Other questions']
     },
     {
       intents: ['operator','agent','human','live','real person','talk to someone','representative'],
-      response: `I'll connect you with a live team member! 🔗\n\nThe fastest way to reach us:\n📞 **Call/Text:** (813) 595-7663\n📧 **Email:** info@happyroof.com\n\nOr I can **send a summary of our conversation** to our team so they have full context when they reach out to you. Would you like me to do that?`,
-      quick: ['Yes, send summary to team','Call (813) 595-7663','Keep chatting']
+      response: `I'll connect you with a live team member! 🔗\n\nThe fastest way to reach us:\n${HOLIDAY ? '📱 **Text:**' : '📞 **Call/Text:**'} (813) 595-7663\n📧 **Email:** info@happyroof.com${HOLIDAY_HOURS}\n\nOr I can **send a summary of our conversation** to our team so they have full context when they reach out to you. Would you like me to do that?`,
+      quick: ['Yes, send summary to team',`${PHONE_VERB} (813) 595-7663`,'Keep chatting']
     },
     {
       intents: ['send summary','email summary','summarize','send chat','forward conversation','notify team'],
@@ -166,7 +169,7 @@
     },
     {
       intents: ['thank','thanks','thank you','appreciate','helpful','great','awesome','perfect'],
-      response: `Happy to help! 😊 That's what we're here for.\n\nIf you ever need a free roof estimate or have more questions, don't hesitate to reach out:\n\n📞 **(813) 595-7663**\n🌐 **happyroof.com**\n\nHave a great day!`,
+      response: `Happy to help! 😊 That's what we're here for.\n\nIf you ever need a free roof estimate or have more questions, don't hesitate to reach out:\n\n${HOLIDAY ? '📱' : '📞'} **(813) 595-7663**\n🌐 **happyroof.com**\n\nHave a great day!`,
       quick: ['Get a free estimate','Visit referral program']
     },
     {
@@ -216,7 +219,7 @@
     },
   ];
 
-  const FALLBACK = `Hmm, I'm not sure I have a great answer for that specific question! 🤔\n\nThe best next step would be to speak directly with our team:\n\n📞 **(813) 595-7663** — call or text\n📧 **info@happyroof.com**\n🕐 Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nOr I can send a summary of our chat to the team so they can follow up with you. Want me to do that?`;
+  const FALLBACK = `Hmm, I'm not sure I have a great answer for that specific question! 🤔\n\nThe best next step would be to speak directly with our team:\n\n${HOLIDAY ? '📱 **(813) 595-7663**, text us' : '📞 **(813) 595-7663**, call or text'}\n📧 **info@happyroof.com**\n🕐 Mon–Fri 9am–5pm${HOLIDAY_HOURS}\n\nOr I can send a summary of our chat to the team so they can follow up with you. Want me to do that?`;
 
   // ── Pricing data (per roofing square = 100 sq ft of roof) ───
   const PRICING = {
@@ -388,9 +391,9 @@
       } else {
         setTimeout(() => {
           addMessage('bot',
-            `Thanks! I'm not 100% sure if **${text}** is in our service area, but let's find out.\n\n📞 Give us a quick call at **(813) 595-7663** and we'll confirm right away. Or keep chatting — I'm happy to answer any roofing questions in the meantime!`,
+            `Thanks! I'm not 100% sure if **${text}** is in our service area, but let's find out.\n\n${HOLIDAY ? `📱 Send us a quick text at **(813) 595-7663** and we'll confirm.` : `📞 Give us a quick call at **(813) 595-7663** and we'll confirm right away.`} Or keep chatting — I'm happy to answer any roofing questions in the meantime!`,
             null,
-            ['Get a free estimate', 'Call (813) 595-7663', 'Ask a question']
+            ['Get a free estimate', `${PHONE_VERB} (813) 595-7663`, 'Ask a question']
           );
         }, 400);
       }
@@ -438,7 +441,7 @@
         }, 400);
       } else if (pendingAction === 'sms') {
         setTimeout(() => {
-          addMessage('bot', `✅ Thanks, **${tempContact.name}**! A live team member will text **${tempContact.phone}** as soon as possible during business hours (Mon–Fri 9am–5pm).${HOLIDAY_FOLLOWUP}\n\nFor urgent issues, please call **(813) 595-7663** directly.`);
+          addMessage('bot', `✅ Thanks, **${tempContact.name}**! A live team member will text **${tempContact.phone}** as soon as possible during business hours (Mon–Fri 9am–5pm).${HOLIDAY_FOLLOWUP}\n\n${HOLIDAY ? 'For urgent issues, text **(813) 595-7663**.' : 'For urgent issues, please call **(813) 595-7663** directly.'}`);
         }, 400);
       }
       pendingAction = null;
@@ -566,7 +569,7 @@
         addMessage('bot',
           `Here's your rough ballpark estimate:\n\n🏠 **${product.label}**\n📐 ~${num.toLocaleString()} sq ft home\n\n💰 **Estimated range: ${fmt(lower)} – ${fmt(upper)}**\n\n⚠️ *This is a rough range only.* Actual pricing depends on your roof pitch, number of layers, deck condition, flashing work, and other factors — all things we assess during a free in-person or virtual estimate.\n\nWant us to come out and give you an accurate number?`,
           null,
-          ['Yes, schedule a free estimate','Call (813) 595-7663','Run another estimate']
+          ['Yes, schedule a free estimate',`${PHONE_VERB} (813) 595-7663`,'Run another estimate']
         );
       }, 500);
       return;
@@ -630,10 +633,13 @@
       }, 300);
       return;
     }
-    if (lower.includes('call (813)') || lower.includes('call us now') || lower.includes('call us')) {
+    const wantsText = lower === 'text us' || lower === 'text us now' || lower.startsWith('text (813)');
+    if (wantsText || lower.includes('call (813)') || lower.includes('call us now') || lower.includes('call us')) {
+      // While closed, asking to call opens texting too (no one is answering live).
+      const viaText = wantsText || HOLIDAY;
       setTimeout(() => {
-        addMessage('bot', 'Connecting you now!');
-        setTimeout(() => window.location.href = 'tel:8135957663', 600);
+        addMessage('bot', viaText ? 'Opening your messages app. Text us at **(813) 595-7663**.' : 'Connecting you now!');
+        setTimeout(() => window.location.href = viaText ? 'sms:+18135957663' : 'tel:8135957663', 600);
       }, 300);
       return;
     }
@@ -672,7 +678,7 @@
       }
     } else {
       const reply = withNotice(FALLBACK);
-      setTimeout(() => addMessage('bot', reply, reply, ['Send summary to team','Call (813) 595-7663','Keep chatting']), 420);
+      setTimeout(() => addMessage('bot', reply, reply, ['Send summary to team',`${PHONE_VERB} (813) 595-7663`,'Keep chatting']), 420);
     }
   }
 
