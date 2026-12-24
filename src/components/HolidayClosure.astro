@@ -30,7 +30,16 @@ const forClient = closures.map((c) => ({ ...c, phoneNote: CLOSURE_PHONE_NOTE }))
             el.setAttribute('hidden', '');
           }
         }
+        // The top bar's closure link targets #holiday-hours: keep that id on a notice that is still here.
+        if (!document.getElementById('holiday-hours')) {
+          var hn = document.querySelector('.hn:not([hidden])');
+          if (hn) hn.id = 'holiday-hours';
+        }
       }
+      // Notices further down the page (HolidayNotice) call this right after their
+      // markup, so a page built before or during a closure never paints them in
+      // the wrong state while the rest of the page loads.
+      window.HR_SWEEP = sweep;
       sweep();
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
     })();
@@ -39,6 +48,10 @@ const forClient = closures.map((c) => ({ ...c, phoneNote: CLOSURE_PHONE_NOTE }))
 
 <style is:global>
   [data-hr-until][hidden] { display: none !important; }
+  /* Anything marked .holiday-hide steps aside while an earlier sibling closure
+     notice shows (the promo bar links, the homepage Pensacola band, and the
+     "we'll call you" line on form success messages, see ClosureFollowup.astro). */
+  [data-hr-until]:not([hidden]) ~ .holiday-hide { display: none !important; }
   .hr-holiday-strip {
     background: #F5B800;
     color: #1A1A1A;
@@ -50,6 +63,7 @@ const forClient = closures.map((c) => ({ ...c, phoneNote: CLOSURE_PHONE_NOTE }))
     font-weight: 600;
     line-height: 1.55;
     letter-spacing: .01em;
+    text-wrap: pretty;
   }
   .hr-holiday-strip-icon { display: inline-block; vertical-align: -2px; margin-right: .4rem; }
   .hr-holiday-strip-lead { font-weight: 800; }

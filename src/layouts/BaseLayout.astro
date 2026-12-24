@@ -216,7 +216,9 @@ const {
     function scrollToHash() {
       var el = document.querySelector(window.location.hash);
       if (!el) return;
-      var top = el.getBoundingClientRect().top + window.scrollY - 90;
+      var nav = document.querySelector('nav.nav-wrap');
+      var offset = (nav ? nav.getBoundingClientRect().bottom : 90) + 16;
+      var top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: top, behavior: 'smooth' });
     }
     if (document.readyState === 'complete') { setTimeout(scrollToHash, 100); }

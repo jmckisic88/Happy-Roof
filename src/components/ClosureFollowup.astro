@@ -1,0 +1,17 @@
+---
+/* Form success messages promise "Josh will call you within 5 min." During an
+   office closure this line shows instead: put it right BEFORE that line and
+   give that line class="holiday-hide" (the rule lives in HolidayClosure.astro).
+   Wording matches the chat's closure follow-up. Dates: src/data/holiday-closure.ts. */
+import { closureShowing, upcomingClosures } from '../data/holiday-closure';
+
+interface Props {
+  style?: string;
+  class?: string;
+}
+const { style, class: cls } = Astro.props;
+const closures = upcomingClosures();
+---
+{closures.map((c) => (
+  <p class={cls} style={style} data-hr-from={c.showFrom} data-hr-until={c.endsAt} hidden={!closureShowing(c)}>We're closed {c.datesLong} for {c.occasion}. We'll still check messages, and we'll follow up by <span style="white-space:nowrap">{c.reopens}</span>.</p>
+))}
