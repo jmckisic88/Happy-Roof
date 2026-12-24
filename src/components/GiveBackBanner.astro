@@ -59,6 +59,10 @@ const detailsHref = Astro.url.pathname === '/' ? '#holiday-hours' : '/contact#ho
   #give-back-bar:has(> .hr-holiday:not([hidden])) .hrh-dates { background: #1A1A1A; color: #F5B800; }
   /* global.css shrinks every bar link to .68rem on phones; the closure notice keeps its size. */
   @media (max-width: 767px) { #give-back-bar a.hr-holiday { font-size: .82rem !important; } }
+  /* The nav is pinned at top:38px on phones and 40px above; the bar fills that
+     space exactly so no sliver of page shows between them. */
+  @media (max-width: 767px) { #give-back-bar { min-height: 38px !important; } }
+  @media (min-width: 768px) { #give-back-bar { min-height: 40px; } }
 </style>
 <div id="give-back-bar" style="background:#1A1A1A;border-bottom:1px solid #333;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;position:fixed;top:0;left:0;right:0;z-index:60">
   {closures.map((c) => (

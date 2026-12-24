@@ -967,6 +967,12 @@
         input, select, textarea { font-size:16px !important; }
       }
 
+      /* The chat container spans the screen on small phones (below), so only its
+         children (the round button and the open window) take taps; whatever
+         sits behind the empty part stays tappable. */
+      #hr-chat-wrap { pointer-events:none; }
+      #hr-chat-wrap > * { pointer-events:auto; }
+
       /* Chat window full-width on small screens */
       @media (max-width:420px) {
         #hr-chat-wrap { right:.75rem; left:.75rem; }

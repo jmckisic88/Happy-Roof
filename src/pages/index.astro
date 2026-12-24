@@ -4,6 +4,7 @@ import TurnstileWidget from '../components/TurnstileWidget.astro';
 import { pensacolaOfficeSchema } from '../data/offices';
 import ClaimNotice from '../components/ClaimNotice.astro';
 import HolidayNotice from '../components/HolidayNotice.astro';
+import ClosureFollowup from '../components/ClosureFollowup.astro';
 import { getGoogleReviews } from '../data/google-reviews';
 
 /* ── Live Google reviews (src/data/google-reviews.ts) ──
@@ -292,7 +293,9 @@ const schema = `[{
     /* Pensacola office announcement band (homepage only) */
     .pensa-band {
       position:relative;
-      padding:7rem 0 1.65rem;
+      /* Same top padding as global.css section:first-of-type, so the band sits
+         the same when a hidden holiday band comes before it. */
+      padding:8.5rem 0 1.65rem;
       background:linear-gradient(135deg,#C8384E 0%,#C13246 60%,#9C2436 100%);
       color:#FFFFFF;
       overflow:hidden;
@@ -343,6 +346,7 @@ const schema = `[{
     .pensa-link:hover { text-decoration-color:#FFFFFF }
     .pensa-link:focus-visible { outline:2px solid #FFFFFF;outline-offset:2px;border-radius:2px }
     .pensa-link:active { opacity:.8 }
+    @media (max-width:767px) { .pensa-band { padding-top:6.5rem } }
     @media (max-width:720px) {
       .pensa-band { padding:6.5rem 0 1.25rem }
       .pensa-row { gap:.9rem }
@@ -501,7 +505,8 @@ const schema = `[{
             </div>
           </div>
           <div id="hero-success" style="display:none;background:rgba(59,159,217,.08);border:1px solid rgba(59,159,217,.25);border-radius:10px;padding:.875rem 1rem;margin-bottom:1rem;text-align:center">
-            <p style="color:#3B9FD9;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem">Josh will call you within 5 min.</p>
+            <ClosureFollowup style="color:#3B9FD9;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem" />
+            <p class="holiday-hide" style="color:#3B9FD9;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem">Josh will call you within 5 min.</p>
           </div>
           <!-- Cloudflare Turnstile bot protection -->
           <TurnstileWidget formId="hero-form" />

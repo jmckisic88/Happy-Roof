@@ -45,7 +45,7 @@ const messageHref = '/contact#estimate-form';
   const ctas = (
     <div class="hn-ctas">
       <a class="hn-btn hn-btn-primary" href={messageHref}>
-        <span class="hn-msg-long">Send us a message</span><span class="hn-msg-short">Message us</span>
+        <span class="hn-msg-long">Get a free estimate</span><span class="hn-msg-short">Free estimate</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
       <a class="hn-btn hn-btn-ghost" href="mailto:info@happyroof.com"><span class="hn-email-long">Email info@happyroof.com</span><span class="hn-email-short">Email us</span></a>
@@ -87,6 +87,7 @@ const messageHref = '/contact#estimate-form';
     </div>
   );
 })}
+{closures.length > 0 && <script is:inline>window.HR_SWEEP && window.HR_SWEEP();</script>}
 
 <style is:global>
   /* While the band shows, the section it stands in for (homepage Pensacola band) steps aside. */
@@ -135,7 +136,7 @@ const messageHref = '/contact#estimate-form';
     color: #FFFFFF; margin: 0; text-wrap: balance;
   }
   .hn-dates { color: var(--hn-yellow); white-space: nowrap; }
-  .hn-lead { font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,.84); margin: .6rem 0 0; max-width: 34em; }
+  .hn-lead { font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,.84); margin: .6rem 0 0; max-width: 34em; text-wrap: pretty; }
 
   /* ── shared card (elevated surface) ── */
   .hn-card {
@@ -153,7 +154,7 @@ const messageHref = '/contact#estimate-form';
     font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: .82rem;
     letter-spacing: .12em; text-transform: uppercase; color: var(--hn-ink); margin: .1rem 0 .1rem; line-height: 1.2;
   }
-  .hn-text { font-size: .92rem; line-height: 1.6; color: var(--hn-body); margin: 0; }
+  .hn-text { font-size: .92rem; line-height: 1.6; color: var(--hn-body); margin: 0; text-wrap: pretty; }
   .hn-ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.15rem; padding-top: 1.15rem; border-top: 1px solid #EDEDED; }
   .hn-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
