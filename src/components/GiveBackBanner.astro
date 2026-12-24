@@ -1,13 +1,16 @@
 ---
-import { closureShowing, upcomingClosures } from '../data/holiday-closure';
+import { CLOSURE_BAR_NOTE, closureShowing, upcomingClosures } from '../data/holiday-closure';
 const closures = upcomingClosures();
+// The closure notice links to the holiday-hours section (components/HolidayNotice.astro):
+// the band on the homepage, the card on /contact everywhere else.
+const detailsHref = Astro.url.pathname === '/' ? '#holiday-hours' : '/contact#holiday-hours';
 ---
 <!-- ══ PROMO BANNER ══ -->
 <style>
   @media (max-width: 767px) {
     #give-back-bar .banner-extra { display: none !important; }
     #give-back-bar { padding: .45rem 1rem; gap: 0; justify-content: center; flex-wrap: nowrap; }
-    #give-back-bar a:first-of-type span { font-size: .82rem; }
+    #give-back-bar .bar-promo span { font-size: .82rem; }
   }
 
   /* Tablets: Hero Discount steps aside so the bar stays on one line (the
@@ -16,41 +19,56 @@ const closures = upcomingClosures();
     #give-back-bar .tablet-hide { display: none !important; }
   }
 
-  /* Insurance limits ride along where the one-line bar has room: from 1280px,
-     or 1366px while a closure notice shows. Narrower screens see the terms when
-     the code is applied (promo-codes.json) and on /terms. */
+  /* Insurance limits ride along where the one-line bar has room: from 1280px.
+     Narrower screens see the terms when the code is applied (promo-codes.json)
+     and on /terms. */
   .bar-terms { display: none; font-weight: 500; opacity: .8; }
   @media (min-width: 1280px) { #give-back-bar .bar-terms { display: inline; } }
-  @media (max-width: 1365px) { #give-back-bar .hr-holiday:not([hidden]) ~ a .bar-terms { display: none; } }
 
-  /* A showing closure notice leads the bar. Everything after it that would
-     push the bar onto a second line steps aside (the nav is pinned at
-     top:40px), and comes back once the notice is hidden or removed. */
-  .hr-holiday { display: flex; align-items: center; gap: .5rem; margin: 0; color: #FFFFFF; font-size: .95rem; font-weight: 600; font-family: 'Nunito', sans-serif; letter-spacing: .02em; white-space: nowrap; }
-  .hr-holiday strong { color: #E6A817; font-weight: 800; }
-  .hr-holiday-short { display: none; }
-  .hr-holiday-sep { display: none; }
-  .hr-holiday:not([hidden]) ~ .hr-holiday-sep { display: inline; }
+  /* A showing closure notice takes over the bar: it turns yellow (global rules
+     below), links to the holiday-hours details, and everything after it steps
+     aside until the notice is hidden or removed. The bar stays one line (the
+     nav is pinned under it at top:40px), so the wording shortens with width. */
+  .hr-holiday { display: flex; align-items: center; gap: .5rem; margin: 0; color: #FFFFFF; font-size: .95rem; font-weight: 700; font-family: 'Nunito', sans-serif; letter-spacing: .01em; white-space: nowrap; text-decoration: none; border-radius: 6px; }
   .hr-holiday:not([hidden]) ~ .holiday-hide { display: none !important; }
-  @media (max-width: 1199px) {
-    .hr-holiday:not([hidden]) ~ .holiday-wide-only { display: none !important; }
-  }
+  .hrh-dates { display: inline-block; background: #E6A817; color: #1A1A1A; font-weight: 800; padding: .02rem .5rem; border-radius: 6px; line-height: 1.35; }
+  .hrh-lead-m, .hrh-ds { display: none; }
+  .hrh-note { font-weight: 600; opacity: .85; }
+  .hrh-more { display: inline-flex; align-items: center; gap: .1rem; font-weight: 800; }
+  .hrh-more-word { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .hrh-more svg { transition: transform .22s cubic-bezier(.34,1.56,.64,1); }
+  .hr-holiday:hover .hrh-more-word { text-decoration-thickness: 2.5px; }
+  .hr-holiday:hover .hrh-more svg { transform: translateX(3px); }
+  .hr-holiday:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .hr-holiday:active { opacity: .75; }
+  @media (prefers-reduced-motion: reduce) { .hrh-more svg { transition: none; } .hr-holiday:hover .hrh-more svg { transform: none; } }
+  @media (max-width: 1279px) { .hrh-note { display: none; } }
+  @media (max-width: 1023px) { .hrh-for { display: none; } }
   @media (max-width: 767px) {
-    .hr-holiday { font-size: .82rem; }
-    .hr-holiday-long { display: none; }
-    .hr-holiday-short { display: inline; }
+    .hr-holiday { font-size: .82rem; gap: .4rem; }
+    .hrh-lead, .hrh-dl, .hrh-back, .hrh-more-word { display: none; }
+    .hrh-lead-m, .hrh-ds, .hrh-for { display: inline; }
   }
+  @media (max-width: 359px) { .hrh-for { display: none; } }
+</style>
+<style is:global>
+  /* Yellow while a closure notice shows. Browsers without :has() keep the
+     dark bar, and the scoped colors above still read on it. */
+  #give-back-bar:has(> .hr-holiday:not([hidden])) { background: #F5B800 !important; border-bottom-color: rgba(26,26,26,.2) !important; }
+  #give-back-bar:has(> .hr-holiday:not([hidden])) .hr-holiday { color: #1A1A1A; }
+  #give-back-bar:has(> .hr-holiday:not([hidden])) .hrh-dates { background: #1A1A1A; color: #F5B800; }
+  /* global.css shrinks every bar link to .68rem on phones; the closure notice keeps its size. */
+  @media (max-width: 767px) { #give-back-bar a.hr-holiday { font-size: .82rem !important; } }
 </style>
 <div id="give-back-bar" style="background:#1A1A1A;border-bottom:1px solid #333;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;position:fixed;top:0;left:0;right:0;z-index:60">
   {closures.map((c) => (
-    <p class="hr-holiday" data-hr-from={c.showFrom} data-hr-until={c.endsAt} hidden={!closureShowing(c)}>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="2.5" style="flex-shrink:0" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span class="hr-holiday-long">{c.greeting} We're closed <strong>{c.datesLong}</strong>. Back {c.reopens}.</span>
-      <span class="hr-holiday-short">Closed <strong>{c.datesShort}</strong> for {c.occasion}</span>
-    </p>
+    <a class="hr-holiday" href={detailsHref} data-hr-from={c.showFrom} data-hr-until={c.endsAt} hidden={!closureShowing(c)}>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="hrh-msg"><span class="hrh-lead">We're closed</span><span class="hrh-lead-m">Closed</span><span class="hrh-for"> for {c.occasion}</span> <strong class="hrh-dates"><span class="hrh-dl">{c.datesLong}</span><span class="hrh-ds">{c.datesShort}</span></strong><span class="hrh-back">. Back {c.reopens}.</span><span class="hrh-note"> {CLOSURE_BAR_NOTE}</span></span>
+      <span class="hrh-more"><span class="hrh-more-word">Details</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+    </a>
   ))}
-  {closures.length > 0 && <span class="hr-holiday-sep banner-extra holiday-wide-only" style="color:#444;font-size:1rem;line-height:1">·</span>}
-  <a class="holiday-wide-only" href="/contact?promo=POSTCARD26#estimate-form" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#E6A817;font-size:.95rem;font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:.02em;transition:opacity .15s ease" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+  <a class="bar-promo holiday-hide" href="/contact?promo=POSTCARD26#estimate-form" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#E6A817;font-size:.95rem;font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:.02em;transition:opacity .15s ease" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E6A817" stroke-width="2.5" style="flex-shrink:0"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
     <span><strong>10% OFF</strong> Your Roofing Job | Code <strong>POSTCARD26</strong><span class="bar-terms"> · Excludes insurance work</span></span>
   </a>

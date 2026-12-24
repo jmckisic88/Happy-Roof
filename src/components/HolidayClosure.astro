@@ -10,7 +10,7 @@ const forClient = closures.map((c) => ({ ...c, phoneNote: CLOSURE_PHONE_NOTE }))
 ---
 {strip && closures.map((c) => (
   <div class="hr-holiday-strip" data-hr-from={c.showFrom} data-hr-until={c.endsAt} hidden={!closureShowing(c)}>
-    {c.greeting} We're closed <strong>{c.datesLong}</strong> and back <span class="hr-nowrap">{c.reopens}</span>. <span class="hr-holiday-strip-phone">{CLOSURE_PHONE_NOTE}</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="hr-holiday-strip-icon" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><strong class="hr-holiday-strip-lead">We're closed for {c.occasion}{' '}<span class="hr-holiday-strip-dates">{c.datesLong}</span></strong> and back <span class="hr-nowrap">{c.reopens}</span>. <span class="hr-holiday-strip-phone">{CLOSURE_PHONE_NOTE}</span>
   </div>
 ))}
 {closures.length > 0 && (
@@ -40,20 +40,22 @@ const forClient = closures.map((c) => ({ ...c, phoneNote: CLOSURE_PHONE_NOTE }))
 <style is:global>
   [data-hr-until][hidden] { display: none !important; }
   .hr-holiday-strip {
-    background: #1A1A1A;
-    color: #FFFFFF;
-    border-bottom: 2px solid #E6A817;
-    padding: .6rem 1rem;
+    background: #F5B800;
+    color: #1A1A1A;
+    border-bottom: 1px solid rgba(26,26,26,.2);
+    padding: .75rem 1rem;
     text-align: center;
     font-family: 'Nunito', sans-serif;
-    font-size: .9rem;
+    font-size: .95rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.55;
     letter-spacing: .01em;
   }
-  .hr-holiday-strip strong { color: #E6A817; font-weight: 800; white-space: nowrap; }
+  .hr-holiday-strip-icon { display: inline-block; vertical-align: -2px; margin-right: .4rem; }
+  .hr-holiday-strip-lead { font-weight: 800; }
+  .hr-holiday-strip-dates { background: #1A1A1A; color: #F5B800; padding: .05rem .5rem; border-radius: 6px; white-space: nowrap; }
   .hr-holiday-strip .hr-nowrap { white-space: nowrap; }
-  .hr-holiday-strip-phone { color: rgba(255,255,255,.75); font-weight: 500; }
-  @media (max-width: 767px) { .hr-holiday-strip { font-size: .82rem; padding: .5rem .85rem; } }
+  .hr-holiday-strip-phone { color: rgba(26,26,26,.82); }
+  @media (max-width: 767px) { .hr-holiday-strip { font-size: .86rem; padding: .65rem .85rem; } }
   @media print { [data-hr-until] { display: none !important; } }
 </style>

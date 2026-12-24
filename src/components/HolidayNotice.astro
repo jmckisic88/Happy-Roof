@@ -1,0 +1,202 @@
+---
+/* Holiday-hours section: when we're closed and how to reach us meanwhile
+   (email and messages are checked, phone calls are not answered).
+   - variant "band": the homepage, in the Pensacola band's slot (it clears the
+     fixed header). While it shows, any later sibling with .holiday-hide steps aside.
+   - variant "card": a card, e.g. in the /contact hero. It is a div, not a
+     section, so global.css's section:first-of-type header padding skips it.
+   Dates come from src/data/holiday-closure.ts. Like the other closure notices,
+   it carries data-hr-from / data-hr-until, so components/HolidayClosure.astro
+   reveals it on schedule and removes it when the closure ends. The top bar's
+   closure link points at #holiday-hours. */
+import { closureShowing, upcomingClosures } from '../data/holiday-closure';
+
+interface Props {
+  variant?: 'band' | 'card';
+}
+const { variant = 'band' } = Astro.props;
+const closures = upcomingClosures();
+const messageHref = '/contact#estimate-form';
+---
+{closures.map((c, i) => {
+  const titleId = `hn-title-${variant}-${i}`;
+  const status = (
+    <ul class="hn-status">
+      <li>
+        <span class="hn-chip hn-chip-on" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </span>
+        <div>
+          <p class="hn-label">Email &amp; messages</p>
+          <p class="hn-text">We're checking email, texts and website messages throughout the break.</p>
+        </div>
+      </li>
+      <li>
+        <span class="hn-chip hn-chip-off" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
+        </span>
+        <div>
+          <p class="hn-label">Phone calls</p>
+          <p class="hn-text">No one will be answering calls until <span class="hn-nowrap">{c.reopens}</span>.</p>
+        </div>
+      </li>
+    </ul>
+  );
+  const ctas = (
+    <div class="hn-ctas">
+      <a class="hn-btn hn-btn-primary" href={messageHref}>
+        <span class="hn-msg-long">Send us a message</span><span class="hn-msg-short">Message us</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a class="hn-btn hn-btn-ghost" href="mailto:info@happyroof.com"><span class="hn-email-long">Email info@happyroof.com</span><span class="hn-email-short">Email us</span></a>
+    </div>
+  );
+  const calendar = (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  );
+  return variant === 'band' ? (
+    <section id={i === 0 ? 'holiday-hours' : undefined} class="hn hn-band" aria-labelledby={titleId} data-hr-from={c.showFrom} data-hr-until={c.endsAt} hidden={!closureShowing(c)}>
+      <div class="hn-inner max-w-7xl mx-auto px-5">
+        <div class="hn-main">
+          <div class="hn-icon">{calendar}</div>
+          <div>
+            <p class="hn-eyebrow">Holiday hours</p>
+            <h2 class="hn-title" id={titleId}>We're closed <span class="hn-dates">{c.datesLong}</span>.</h2>
+            <p class="hn-lead">{c.greeting} We're back <span class="hn-nowrap">{c.reopens}</span>.</p>
+          </div>
+        </div>
+        <div class="hn-card">
+          {status}
+          {ctas}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <div id={i === 0 ? 'holiday-hours' : undefined} class="hn hn-solo" role="region" aria-labelledby={titleId} data-hr-from={c.showFrom} data-hr-until={c.endsAt} hidden={!closureShowing(c)}>
+      <div class="hn-card">
+        <div class="hn-card-head">
+          <div class="hn-icon hn-icon-sm">{calendar}</div>
+          <div>
+            <p class="hn-eyebrow">Holiday hours</p>
+            <h2 class="hn-card-title" id={titleId}>Closed <span class="hn-nowrap">{c.datesLong}</span>. Back <span class="hn-nowrap">{c.reopens}</span>.</h2>
+          </div>
+        </div>
+        {status}
+        {ctas}
+      </div>
+    </div>
+  );
+})}
+
+<style is:global>
+  /* While the band shows, the section it stands in for (homepage Pensacola band) steps aside. */
+  .hn-band:not([hidden]) ~ .holiday-hide { display: none !important; }
+
+  .hn { --hn-yellow: #F5B800; --hn-ink: #1A1A1A; --hn-body: #555555; --hn-blue: #2B87BE; --hn-red: #C13246; }
+  .hn-nowrap { white-space: nowrap; }
+
+  /* ── band (homepage) ── */
+  .hn-band {
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 0 2.25rem;
+    color: #FFFFFF;
+    background:
+      radial-gradient(55% 120% at 92% 0%, rgba(245,184,0,.20) 0%, transparent 62%),
+      radial-gradient(45% 90% at 0% 100%, rgba(59,159,217,.14) 0%, transparent 60%),
+      radial-gradient(30% 60% at 55% 30%, rgba(255,255,255,.04) 0%, transparent 70%),
+      #1A1A1A;
+    border-bottom: 3px solid var(--hn-yellow);
+  }
+  .hn-band::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hn-inner {
+    position: relative; z-index: 1;
+    display: grid; gap: 1.75rem; align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 960px) { .hn-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.25rem; } }
+  .hn-main { display: flex; align-items: flex-start; gap: 1.1rem; min-width: 0; }
+  .hn-icon {
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--hn-yellow); color: var(--hn-ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 26px -10px rgba(245,184,0,.55);
+  }
+  .hn-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: .78rem;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--hn-yellow); margin: 0 0 .3rem;
+  }
+  .hn-title {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+    font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: .98; letter-spacing: -.02em;
+    color: #FFFFFF; margin: 0; text-wrap: balance;
+  }
+  .hn-dates { color: var(--hn-yellow); white-space: nowrap; }
+  .hn-lead { font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,.84); margin: .6rem 0 0; max-width: 34em; }
+
+  /* ── shared card (elevated surface) ── */
+  .hn-card {
+    background: #FFFFFF; color: var(--hn-ink); border-radius: 16px;
+    border: 1px solid rgba(26,26,26,.06);
+    padding: 1.25rem 1.25rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(26,26,26,.18), 0 8px 18px -8px rgba(26,26,26,.28), 0 24px 48px -20px rgba(245,184,0,.32);
+  }
+  .hn-status { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .hn-status li { display: flex; align-items: flex-start; gap: .85rem; margin: 0; }
+  .hn-chip { width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .hn-chip-on { background: rgba(59,159,217,.13); color: var(--hn-blue); }
+  .hn-chip-off { background: rgba(193,50,70,.10); color: var(--hn-red); }
+  .hn-label {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: .82rem;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--hn-ink); margin: .1rem 0 .1rem; line-height: 1.2;
+  }
+  .hn-text { font-size: .92rem; line-height: 1.6; color: var(--hn-body); margin: 0; }
+  .hn-ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.15rem; padding-top: 1.15rem; border-top: 1px solid #EDEDED; }
+  .hn-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: .95rem; letter-spacing: .05em; text-transform: uppercase;
+    padding: .7rem 1.15rem; border-radius: 10px; text-decoration: none; line-height: 1.1;
+    transition: transform .22s cubic-bezier(.34,1.56,.64,1), opacity .18s ease;
+  }
+  .hn-btn-primary { background: var(--hn-yellow); color: var(--hn-ink); box-shadow: 0 1px 2px rgba(26,26,26,.2), 0 8px 18px -8px rgba(245,184,0,.7); }
+  .hn-btn-primary:hover { background: #FFC61A; transform: translateY(-2px); }
+  .hn-btn-ghost { background: #FFFFFF; color: var(--hn-ink); border: 1.5px solid #DADADA; text-transform: none; letter-spacing: .01em; font-weight: 700; }
+  .hn-btn-ghost:hover { border-color: var(--hn-ink); transform: translateY(-2px); }
+  .hn-email-short, .hn-msg-short { display: none; }
+  .hn-btn:focus-visible { outline: 3px solid var(--hn-ink); outline-offset: 3px; }
+  .hn-btn:active { transform: translateY(0) scale(.98); opacity: .9; }
+  @media (prefers-reduced-motion: reduce) { .hn-btn { transition: none; } .hn-btn:hover, .hn-btn:active { transform: none; } }
+
+  /* ── card variant (e.g. /contact hero) ── */
+  .hn-solo { max-width: 38rem; margin: 2rem auto 0; text-align: left; }
+  .hn-solo .hn-card { border: 1px solid rgba(26,26,26,.08); }
+  .hn-card-head { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.1rem; padding-bottom: 1.1rem; border-bottom: 1px solid #EDEDED; }
+  .hn-icon-sm { width: 46px; height: 46px; border-radius: 12px; }
+  .hn-solo .hn-eyebrow { color: #8B6914; margin-bottom: .2rem; }
+  .hn-card-title {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(1.35rem, 3vw, 1.7rem);
+    line-height: 1.05; letter-spacing: -.01em; color: var(--hn-ink); margin: 0; text-wrap: balance;
+  }
+
+  @media (max-width: 720px) {
+    .hn-band { padding: 7rem 0 1.5rem; }
+    .hn-inner { gap: 1.25rem; }
+    .hn-main { gap: .85rem; }
+    .hn-icon { width: 46px; height: 46px; border-radius: 12px; }
+    .hn-title { font-size: clamp(1.75rem, 7.4vw, 2.2rem); }
+    .hn-lead { font-size: .95rem; margin-top: .45rem; }
+    .hn-card { padding: 1.05rem; }
+    .hn-status { gap: .75rem; }
+    .hn-chip { width: 36px; height: 36px; border-radius: 10px; }
+    .hn-text { font-size: .9rem; line-height: 1.55; }
+    .hn-ctas { margin-top: .9rem; padding-top: .9rem; gap: .5rem; flex-wrap: nowrap; }
+    .hn-btn { flex: 1 1 0; min-width: 0; padding: .7rem .6rem; font-size: .9rem; }
+    .hn-btn-primary { flex-grow: 1.35; }
+    .hn-email-long, .hn-msg-long { display: none; }
+    .hn-email-short, .hn-msg-short { display: inline; }
+  }
+  @media print { .hn { display: none !important; } }
+</style>
