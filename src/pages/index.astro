@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TurnstileWidget from '../components/TurnstileWidget.astro';
 import { pensacolaOfficeSchema } from '../data/offices';
 import ClaimNotice from '../components/ClaimNotice.astro';
+import HolidayNotice from '../components/HolidayNotice.astro';
 import { getGoogleReviews } from '../data/google-reviews';
 
 /* ── Live Google reviews (src/data/google-reviews.ts) ──
@@ -351,8 +352,11 @@ const schema = `[{
     }
 </style>
 
+<!-- ══════════════════════ HOLIDAY HOURS (while a closure shows, it takes the Pensacola band's slot) ══════════════════════ -->
+<HolidayNotice variant="band" />
+
 <!-- ══════════════════════ PENSACOLA OFFICE ANNOUNCEMENT ══════════════════════ -->
-<section class="pensa-band" aria-label="Pensacola office now open">
+<section class="pensa-band holiday-hide" aria-label="Pensacola office now open">
   <div class="pensa-inner max-w-7xl mx-auto px-5">
     <div class="pensa-row">
       <div class="pensa-left">

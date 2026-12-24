@@ -5,6 +5,7 @@ import TurnstileWidget from '../components/TurnstileWidget.astro';
 import { CLOSURE_PHONE_NOTE, closureShowing, upcomingClosures } from '../data/holiday-closure';
 import { OFFICES, fullAddress, pensacolaOfficeSchema } from '../data/offices';
 import ClaimNotice from '../components/ClaimNotice.astro';
+import HolidayNotice from '../components/HolidayNotice.astro';
 const closures = upcomingClosures();
 
 const googleReviews = await getGoogleReviews(); /* live Google rating + count, see src/data/google-reviews.ts */
@@ -140,6 +141,7 @@ const schema = `[{
     <p class="max-w-xl mx-auto" style="color:#555555;font-size:1.05rem;line-height:1.75">
       No call centers. No automated responses. Fill out the form or call us directly, and a real person from our team will get back to you within 24 hours.
     </p>
+    <HolidayNotice variant="card" />
   </div>
 </section>
 

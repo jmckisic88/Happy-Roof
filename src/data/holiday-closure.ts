@@ -1,5 +1,7 @@
-// Office closures shown in the top promo bar, the landing-page layout, the
-// contact page hours, and the chat widget. Each notice appears at `showFrom`
+// Office closures shown in the top promo bar (it turns yellow and links to the
+// details), the holiday-hours section (homepage band + /contact card, see
+// components/HolidayNotice.astro), the landing-page strip, the contact page
+// hours, and the chat widget. Each notice appears at `showFrom`
 // and disappears at `endsAt` (Eastern). Pages built before a window opens
 // carry the notice hidden; the browser reveals it on schedule and removes it
 // when it ends (see components/HolidayClosure.astro). Builds after `endsAt`
@@ -35,8 +37,11 @@ export const CLOSURES: Closure[] = [
   },
 ];
 
-// The office checks calls and texts during closures, but nobody answers live.
-export const CLOSURE_PHONE_NOTE = "We'll still check calls and texts, but expect voicemail if you call.";
+// During closures the office checks email, texts and website messages, but
+// no one answers the phone (Josh, 2026-12-24).
+export const CLOSURE_PHONE_NOTE = "We're checking email and messages throughout the break, but no one will be answering phone calls.";
+// Short form for the one-line top bar on wide screens.
+export const CLOSURE_BAR_NOTE = 'Checking email and messages, not answering calls.';
 
 export function upcomingClosures(now: number = Date.now()): Closure[] {
   return CLOSURES.filter((c) => now < Date.parse(c.endsAt));
